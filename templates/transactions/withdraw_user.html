@@ -1,0 +1,672 @@
+{% load static %}
+{% load currency %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>An Benutzer überweisen - ICICI Bank</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, #cc5a00 0%, #ff7a00 100%);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .main-container {
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        
+        .transfer-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .transfer-header {
+            background: linear-gradient(135deg, #ff7a00 0%, #cc5a00 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .transfer-header h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 0;
+        }
+        
+        .transfer-header p {
+            margin: 0.5rem 0 0 0;
+            opacity: 0.9;
+        }
+        
+        .transfer-body {
+            padding: 2rem;
+        }
+        
+        .balance-section {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .balance-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .balance-row:last-child {
+            margin-bottom: 0;
+            padding-top: 1rem;
+            border-top: 1px solid #dee2e6;
+            font-weight: 600;
+        }
+        
+        .balance-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .balance-amount {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .form-section {
+            margin-bottom: 2rem;
+        }
+        
+        .form-section h3 {
+            color: #cc5a00;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .form-section h3 i {
+            margin-right: 0.5rem;
+            color: #ff7a00;
+        }
+        
+        .form-control {
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: #ff7a00;
+            box-shadow: 0 0 0 3px rgba(255, 122, 0, 0.2);
+        }
+        
+        .input-group {
+            position: relative;
+        }
+        
+        .input-group .form-control {
+            padding-left: 2.5rem;
+        }
+        
+        .input-group i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+            z-index: 5;
+        }
+        
+        .amount-input {
+            position: relative;
+        }
+        
+        .amount-input .form-control {
+            font-size: 1.5rem;
+            font-weight: 600;
+            text-align: center;
+            padding: 1rem;
+        }
+        
+        .amount-input .currency-symbol {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #666;
+        }
+        
+        .balance-selection {
+            background: #fff5ec;
+            border: 2px solid #ff7a00;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            display: none;
+        }
+        
+        .balance-option {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .balance-option:hover {
+            border-color: #ff7a00;
+            background: #fff5ec;
+        }
+        
+        .balance-option.selected {
+            border-color: #ff7a00;
+            background: #ffe8d6;
+        }
+        
+        .balance-option:last-child {
+            margin-bottom: 0;
+        }
+        
+        .balance-info {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .balance-name {
+            font-weight: 600;
+            color: #cc5a00;
+        }
+        
+        .balance-available {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .insufficient-notice {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+            color: #856404;
+            display: none;
+        }
+        
+        .insufficient-notice i {
+            color: #ffc107;
+            margin-right: 0.5rem;
+        }
+        
+        .request-friend-notice {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+            color: #0c5460;
+            display: none;
+        }
+        
+        .request-friend-notice i {
+            color: #17a2b8;
+            margin-right: 0.5rem;
+        }
+        
+        .btn-transfer {
+            background: linear-gradient(135deg, #ff7a00 0%, #cc5a00 100%);
+            border: none;
+            border-radius: 8px;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-transfer:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 122, 0, 0.3);
+        }
+        
+        .btn-request {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            border: none;
+            border-radius: 8px;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-request:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(40, 167, 69, 0.3);
+            color: white;
+            text-decoration: none;
+        }
+        
+        .security-notice {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #856404;
+        }
+        
+        .security-notice i {
+            color: #ffc107;
+            margin-right: 0.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .main-container {
+                margin: 1rem auto;
+                padding: 0 0.5rem;
+            }
+            
+            .transfer-header {
+                padding: 1.5rem;
+            }
+            
+            .transfer-header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .transfer-body {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{% url 'transactions:withdraw' %}">
+                <i class="fas fa-arrow-left me-2"></i>
+                An Benutzer überweisen
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="{% url 'wallet:dashboard' %}">
+                    <i class="fas fa-home me-1"></i> Startseite
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <div class="transfer-card">
+            <div class="transfer-header">
+                <h1><i class="fas fa-user-friends me-2"></i>An Benutzer überweisen</h1>
+                <p>Sofortige Überweisung an einen anderen ICICI BANK-Nutzer</p>
+            </div>
+            
+            <div class="transfer-body">
+                {% if messages %}
+                <div class="mb-3">
+                    {% for message in messages %}
+                        <div class="alert 
+                            {% if 'error' in message.tags %}alert-danger
+                            {% elif 'warning' in message.tags %}alert-warning
+                            {% elif 'success' in message.tags %}alert-success
+                            {% elif 'info' in message.tags %}alert-info
+                            {% else %}alert-secondary{% endif %}
+                            alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                <!-- Balance Display -->
+                <div class="balance-section">
+                    <div class="balance-row">
+                        <span class="balance-label">ICICI Bank Balance</span>
+                        <span class="balance-amount">{% money wallet.icici_balance %}</span>
+                    </div>
+                    <div class="balance-row">
+                        <span class="balance-label">Reward Balance</span>
+                        <span class="balance-amount">{% money wallet.reward_balance %}</span>
+                    </div>
+                </div>
+                
+                <form method="POST" id="transferForm">
+                    {% csrf_token %}
+                    <input type="hidden" name="selected_balance" id="selectedBalanceInput" value="paypal">
+                    
+                    <!-- Recipient Section -->
+                    <div class="form-section">
+                        <h3><i class="fas fa-user"></i>An wen möchten Sie Geld senden?</h3>
+                        <div class="input-group">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" class="form-control" name="email" placeholder="E-Mail-Adresse des Empfängers eingeben" required>
+                        </div>
+                    </div>
+                    
+                    <!-- Amount Section -->
+                    <div class="form-section">
+                        <h3><i class="fas fa-euro-sign"></i>Wie viel möchten Sie senden?</h3>
+                        <div class="amount-input">
+                            <span class="currency-symbol">{% currency_symbol %}</span>
+                            <input type="number" class="form-control" name="amount" placeholder="0.00" step="0.01" min="0.01" required>
+                        </div>
+                        
+                        <!-- Currency Converter -->
+                        <div class="currency-converter" id="currencyConverter" style="background: #f0f8ff; border: 2px solid #0070ba; border-radius: 12px; padding: 1.5rem; margin-top: 1rem; display: none;">
+                            <div class="currency-selector" style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                                <div class="currency-flag" style="width: 32px; height: 24px; border-radius: 4px; background: #f0f0f0; display: flex; align-items: center; justify-content: center; font-size: 0.8rem;">🇺🇸</div>
+                                <div class="currency-dropdown" style="position: relative;">
+                                    <div class="currency-btn" onclick="toggleCurrencyDropdown()" style="background: white; border: 2px solid #e1e5e9; border-radius: 8px; padding: 0.75rem 1rem; cursor: pointer; display: flex; align-items: center; gap: 0.5rem;">
+                                        <span id="selectedCurrency">USD - US Dollar</span>
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                    <div class="currency-options" id="currencyOptions" style="position: absolute; top: 100%; left: 0; right: 0; background: white; border: 2px solid #e1e5e9; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); z-index: 10; display: none; max-height: 200px; overflow-y: auto;">
+                                        <div class="currency-option" onclick="selectCurrency('USD', '🇺🇸', 'US Dollar', 1)" style="padding: 0.75rem 1rem; cursor: pointer; display: flex; align-items: center; gap: 0.5rem;">
+                                            <span>🇺🇸</span>
+                                            <span>USD - US Dollar</span>
+                                        </div>
+                                        <div class="currency-option" onclick="selectCurrency('EUR', '🇪🇺', 'Euro', 0.85)" style="padding: 0.75rem 1rem; cursor: pointer; display: flex; align-items: center; gap: 0.5rem;">
+                                            <span>🇪🇺</span>
+                                            <span>EUR - Euro</span>
+                                        </div>
+                                        <div class="currency-option" onclick="selectCurrency('GBP', '🇬🇧', 'British Pound', 0.73)" style="padding: 0.75rem 1rem; cursor: pointer; display: flex; align-items: center; gap: 0.5rem;">
+                                            <span>🇬🇧</span>
+                                            <span>GBP - British Pound</span>
+                                        </div>
+                                        <div class="currency-option" onclick="selectCurrency('CAD', '🇨🇦', 'Canadian Dollar', 1.25)" style="padding: 0.75rem 1rem; cursor: pointer; display: flex; align-items: center; gap: 0.5rem;">
+                                            <span>🇨🇦</span>
+                                            <span>CAD - Canadian Dollar</span>
+                                        </div>
+                                        <div class="currency-option" onclick="selectCurrency('AUD', '🇦🇺', 'Australian Dollar', 1.35)" style="padding: 0.75rem 1rem; cursor: pointer; display: flex; align-items: center; gap: 0.5rem;">
+                                            <span>🇦🇺</span>
+                                            <span>AUD - Australian Dollar</span>
+                                        </div>
+                                        <div class="currency-option" onclick="selectCurrency('JPY', '🇯🇵', 'Japanese Yen', 110)" style="padding: 0.75rem 1rem; cursor: pointer; display: flex; align-items: center; gap: 0.5rem;">
+                                            <span>🇯🇵</span>
+                                            <span>JPY - Japanese Yen</span>
+                                        </div>
+                                        <div class="currency-option" onclick="selectCurrency('CHF', '🇨🇭', 'Swiss Franc', 0.92)" style="padding: 0.75rem 1rem; cursor: pointer; display: flex; align-items: center; gap: 0.5rem;">
+                                            <span>🇨🇭</span>
+                                            <span>CHF - Swiss Franc</span>
+                                        </div>
+                                        <div class="currency-option" onclick="selectCurrency('CNY', '🇨🇳', 'Chinese Yuan', 6.45)" style="padding: 0.75rem 1rem; cursor: pointer; display: flex; align-items: center; gap: 0.5rem;">
+                                            <span>🇨🇳</span>
+                                            <span>CNY - Chinese Yuan</span>
+                                        </div>
+                                        <div class="currency-option" onclick="selectCurrency('INR', '🇮🇳', 'Indian Rupee', 75.5)" style="padding: 0.75rem 1rem; cursor: pointer; display: flex; align-items: center; gap: 0.5rem;">
+                                            <span>🇮🇳</span>
+                                            <span>INR - Indian Rupee</span>
+                                        </div>
+                                        <div class="currency-option" onclick="selectCurrency('BRL', '🇧🇷', 'Brazilian Real', 5.2)" style="padding: 0.75rem 1rem; cursor: pointer; display: flex; align-items: center; gap: 0.5rem;">
+                                            <span>🇧🇷</span>
+                                            <span>BRL - Brazilian Real</span>
+                                        </div>
+                                        <div class="currency-option" onclick="selectCurrency('MXN', '🇲🇽', 'Mexican Peso', 20.1)" style="padding: 0.75rem 1rem; cursor: pointer; display: flex; align-items: center; gap: 0.5rem;">
+                                            <span>🇲🇽</span>
+                                            <span>MXN - Mexican Peso</span>
+                                        </div>
+                                        <div class="currency-option" onclick="selectCurrency('KRW', '🇰🇷', 'South Korean Won', 1180)" style="padding: 0.75rem 1rem; cursor: pointer; display: flex; align-items: center; gap: 0.5rem;">
+                                            <span>🇰🇷</span>
+                                            <span>KRW - South Korean Won</span>
+                                        </div>
+                                        <div class="currency-option" onclick="selectCurrency('SGD', '🇸🇬', 'Singapore Dollar', 1.35)" style="padding: 0.75rem 1rem; cursor: pointer; display: flex; align-items: center; gap: 0.5rem;">
+                                            <span>🇸🇬</span>
+                                            <span>SGD - Singapore Dollar</span>
+                                        </div>
+                                        <div class="currency-option" onclick="selectCurrency('HKD', '🇭🇰', 'Hong Kong Dollar', 7.8)" style="padding: 0.75rem 1rem; cursor: pointer; display: flex; align-items: center; gap: 0.5rem;">
+                                            <span>🇭🇰</span>
+                                            <span>HKD - Hong Kong Dollar</span>
+                                        </div>
+                                        <div class="currency-option" onclick="selectCurrency('NZD', '🇳🇿', 'New Zealand Dollar', 1.42)" style="padding: 0.75rem 1rem; cursor: pointer; display: flex; align-items: center; gap: 0.5rem;">
+                                            <span>🇳🇿</span>
+                                            <span>NZD - New Zealand Dollar</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="converted-amount" style="text-align: center; padding: 1rem; background: white; border-radius: 8px; border: 1px solid #e1e5e9;">
+                                <div class="converted-label" style="color: #666; font-size: 0.9rem; margin-bottom: 0.5rem;">Betrag in <span id="convertedCurrencyName">US-Dollar</span></div>
+                                <div class="converted-value" id="convertedAmount" style="font-size: 1.5rem; font-weight: 600; color: #0070ba;">{% currency_symbol %}0.00</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Balance Selection (shown after amount is entered) -->
+                        <div class="balance-selection" id="balanceSelection">
+                            <h4 style="color: #003087; margin-bottom: 1rem;">Wählen Sie das Guthaben für die Überweisung:</h4>
+                            <div class="balance-option" data-balance="icici" data-amount="{{ wallet.icici_balance|default:0 }}">
+                                <div class="balance-option-header">
+                                    <i class="fas fa-university"></i>
+                                    <h5>ICICI Bank-Guthaben</h5>
+                                    <span class="balance-amount">{% money wallet.icici_balance %}</span>
+                                </div>
+                                <p>Überweisung von Ihrem ICICI Bank-Guthaben</p>
+                            </div>
+                            <div class="balance-option" data-balance="reward" data-amount="{{ wallet.reward_balance|default:'0.00' }}">
+                                <div class="balance-info">
+                                    <div class="balance-name">Prämienpunkte</div>
+                                    <div class="balance-available">Verfügbar: {% money wallet.reward_balance %}</div>
+                                </div>
+                                <div class="balance-amount">{% money wallet.reward_balance %}</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Insufficient Balance Notice -->
+                        <div class="insufficient-notice" id="insufficientNotice">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <strong>Nicht genügend Guthaben:</strong> Sie haben nicht genügend Guthaben auf dem ausgewählten Konto. Bitte wählen Sie ein anderes Konto oder verringern Sie den Betrag.
+                        </div>
+                        
+                        <!-- Request from Friend Notice -->
+                        <div class="request-friend-notice" id="requestFriendNotice">
+                            <i class="fas fa-hand-holding-usd"></i>
+                            <strong>Nicht genügend Guthaben:</strong> Sie haben nicht genügend Guthaben für diese Transaktion. 
+                            <a href="{% url 'transactions:request_money' %}" class="btn-request">
+                                <i class="fas fa-paper-plane me-1"></i>Von Freund anfordern
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Security Notice -->
+                    <div class="security-notice">
+                        <i class="fas fa-shield-alt"></i>
+                        <strong>Sichere Überweisung:</strong> Diese Überweisung wird sofort und sicher verarbeitet. Der Empfänger erhält eine Benachrichtigung und das Geld wird sofort verfügbar sein.
+                    </div>
+                    
+                    <button type="submit" class="btn-transfer mt-3" id="transferBtn">
+                        <i class="fas fa-paper-plane me-2"></i>Geld senden
+                    </button>
+                </form>
+            </div>
+            </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let selectedBalance = null;
+        let transferAmount = 0;
+        let currentCurrency = { code: 'USD', flag: '🇺🇸', name: 'US Dollar', rate: 1 };
+        
+        // Show balance selection when amount is entered
+        document.querySelector('input[name="amount"]').addEventListener('input', function() {
+            const amount = parseFloat(this.value) || 0;
+            transferAmount = amount;
+            
+            if (amount > 0) {
+                document.getElementById('balanceSelection').style.display = 'block';
+                document.getElementById('currencyConverter').style.display = 'block';
+                updateConvertedAmount();
+                checkBalances();
+            } else {
+                document.getElementById('balanceSelection').style.display = 'none';
+                document.getElementById('currencyConverter').style.display = 'none';
+                hideNotices();
+            }
+        });
+        
+        function toggleCurrencyDropdown() {
+            const dropdown = document.getElementById('currencyOptions');
+            dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+        }
+        
+        function selectCurrency(code, flag, name, rate) {
+            currentCurrency = { code, flag, name, rate };
+            document.getElementById('selectedCurrency').textContent = `${code} - ${name}`;
+            document.querySelector('.currency-flag').textContent = flag;
+            document.getElementById('convertedCurrencyName').textContent = name;
+            document.getElementById('currencyOptions').style.display = 'none';
+            updateConvertedAmount();
+        }
+        
+        function updateConvertedAmount() {
+            if (transferAmount > 0) {
+                const converted = transferAmount * currentCurrency.rate;
+                const formatted = new Intl.NumberFormat('en-US', {
+                    style: 'currency',
+                    currency: currentCurrency.code
+                }).format(converted);
+                document.getElementById('convertedAmount').textContent = formatted;
+            }
+        }
+        
+        // Close currency dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.currency-dropdown')) {
+                document.getElementById('currencyOptions').style.display = 'none';
+            }
+        });
+        
+        // Handle balance selection
+        document.querySelectorAll('.balance-option').forEach(option => {
+            option.addEventListener('click', function() {
+                // Remove selected class from all options
+                document.querySelectorAll('.balance-option').forEach(opt => opt.classList.remove('selected'));
+                
+                // Add selected class to clicked option
+                this.classList.add('selected');
+                selectedBalance = this.dataset.balance;
+                
+                // Update hidden input
+                document.getElementById('selectedBalanceInput').value = selectedBalance;
+                
+                checkSelectedBalance();
+            });
+        });
+        
+        function checkBalances() {
+            const iciciBalance = parseFloat(document.querySelector('[data-balance="icici"]').dataset.amount) || 0;
+            const rewardBalance = parseFloat(document.querySelector('[data-balance="reward"]').dataset.amount) || 0;
+            
+            // Hide insufficient notices initially
+            hideNotices();
+            
+            // Check if any balance has enough funds
+            if (transferAmount <= iciciBalance || transferAmount <= rewardBalance) {
+                // At least one balance has enough funds
+                return;
+            } else {
+                // No balance has enough funds
+                showRequestFriendNotice();
+            }
+        }
+        
+        function checkSelectedBalance() {
+            if (!selectedBalance) return;
+            
+            const selectedOption = document.querySelector(`[data-balance="${selectedBalance}"]`);
+            const availableAmount = parseFloat(selectedOption.dataset.amount) || 0;
+            
+            hideNotices();
+            
+            if (transferAmount > availableAmount) {
+                if (selectedBalance === 'icici') {
+                    // Suggest using reward balance
+                    showInsufficientNotice('ICICI Bank Balance', 'Reward Balance');
+                } else {
+                    // Suggest using ICICI balance
+                    showInsufficientNotice('Reward Balance', 'ICICI Bank Balance');
+                }
+            }
+        }
+        
+        function showInsufficientNotice(currentBalance, suggestedBalance) {
+            document.getElementById('insufficientNotice').style.display = 'block';
+            document.getElementById('insufficientNotice').innerHTML = `
+                <i class="fas fa-exclamation-triangle"></i>
+                <strong>Nicht genügend ${currentBalance}:</strong> Sie haben nicht genügend Guthaben in ${currentBalance}. 
+                <a href="#" onclick="selectBalance('${suggestedBalance.toLowerCase().replace(' ', '')}')" style="color: #0070ba; text-decoration: underline;">Verwenden Sie stattdessen ${suggestedBalance}</a>.
+            `;
+        }
+        
+        function showRequestFriendNotice() {
+            document.getElementById('requestFriendNotice').style.display = 'block';
+        }
+        
+        function hideNotices() {
+            document.getElementById('insufficientNotice').style.display = 'none';
+            document.getElementById('requestFriendNotice').style.display = 'none';
+        }
+        
+        function selectBalance(balanceType) {
+            const option = document.querySelector(`[data-balance="${balanceType}"]`);
+            if (option) {
+                option.click();
+            }
+        }
+        
+        // Form submission validation
+        document.getElementById('transferForm').addEventListener('submit', function(e) {
+            if (!selectedBalance) {
+                e.preventDefault();
+                alert('Bitte wählen Sie ein Guthaben für die Überweisung aus.');
+                return;
+            }
+            
+            const selectedOption = document.querySelector(`[data-balance="${selectedBalance}"]`);
+            const availableAmount = parseFloat(selectedOption.dataset.amount) || 0;
+            
+            if (transferAmount <= 0) {
+                e.preventDefault();
+                alert('Bitte geben Sie einen gültigen Betrag ein.');
+                return;
+            }
+            
+            if (transferAmount > availableAmount) {
+                e.preventDefault();
+                alert('Nicht genügend Guthaben für diese Transaktion.');
+                return;
+            }
+        });
+    </script>
+</body>
+</html>

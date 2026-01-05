@@ -1,0 +1,262 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Internationale Gebührenzahlung - ICICI Bank</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); min-height: 100vh; margin: 0; padding: 0; }
+    .navbar { background: linear-gradient(135deg, #cc5a00 0%, #ff7a00 100%); box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    .main-container { max-width: 640px; margin: 2rem auto; padding: 0 1rem; }
+    .cardx { background: #fff; border-radius: 16px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); overflow: hidden; }
+    .header { background: linear-gradient(135deg, #ff7a00 0%, #cc5a00 100%); color: #fff; padding: 2rem; text-align:center; }
+    .header h1 { margin:0; font-size: 1.75rem; font-weight:600; }
+    .body { padding: 2rem; }
+    .progress-box { background:#f8f9fa; border-radius:12px; padding:1rem; display:flex; align-items:center; justify-content:space-between; }
+    .progress-label { color:#666; font-weight:600; }
+    .status-pill { padding: .35rem .75rem; border-radius: 999px; font-size:.9rem; font-weight:700; background:#fff3cd; color:#856404; }
+    .info-box { background:#fff5ec; border:2px solid #ff7a00; border-radius:12px; padding:1rem; margin-top:1rem; }
+    .actions { display:flex; gap:.75rem; margin-top:1.25rem; }
+    .btn-prim { background: linear-gradient(135deg, #ff7a00 0%, #cc5a00 100%); border:none; color:#fff; padding:.75rem 1.25rem; border-radius:8px; font-weight:600; display:inline-flex; align-items:center; gap:.5rem; }
+    .btn-ghost { background:#6c757d; border:none; color:#fff; padding:.75rem 1.25rem; border-radius:8px; font-weight:600; display:none; align-items:center; gap:.5rem; }
+    .btn-outline { background:transparent; border:2px solid #e1e5e9; padding:.75rem 1.25rem; border-radius:8px; font-weight:600; display:none; align-items:center; gap:.5rem; }
+    .muted { color:#6c757d; }
+    .spinner { display:none; color:#6c757d; }
+    @media (max-width:768px){ .body{ padding:1.5rem; } }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="{% url 'transactions:transaction_detail' transaction.id %}"><i class="fas fa-arrow-left me-2"></i>Internationale Gebührenzahlung</a>
+      <div class="navbar-nav ms-auto"><a class="nav-link" href="{% url 'wallet:dashboard' %}"><i class="fas fa-home me-1"></i> Dashboard</a></div>
+    </div>
+  </nav>
+
+  <div class="main-container">
+    <div class="cardx">
+      <div class="header">
+        <h1>Internationale Gebühren <span id="percentComplete">{% if percentage %}{{ percentage }}%{% else %}0%{% endif %}</span> abgeschlossen</h1>
+      </div>
+      <div class="body">
+        <div class="progress-box">
+          <div class="progress-label">Transaktion #{{ transaction.id }} • Betrag: {{ transaction.amount }} €</div>
+          <div class="status-pill" id="feeStatusPill">Ausstehend</div>
+        </div>
+
+        <div class="info-box mt-3">
+          <div class="warning-notice" style="background:#fff3cd;border:1px solid #ffeaa7;border-radius:8px;padding:12px;margin:0;">
+            <i class="fas fa-exclamation-triangle" style="color:#ffc107;margin-right:8px;"></i>
+            <div style="display:inline-block;vertical-align:top;">
+              <div><strong>Auszahlung ausstehend.</strong></div>
+              <div>Bezahlen Sie Ihre internationale Zahlungsgebühr entweder mit einem <strong>Gutschein</strong> oder <strong>Bitcoin</strong> innerhalb von <strong>10 Minuten</strong>.</div>
+              <div>Alle Gebühren können auf einmal oder in Raten gezahlt werden.</div>
+              <div>Bitten Sie die Person oder den <strong>Mitarbeiter</strong>, der Sie verwiesen hat, um Anleitung, falls Sie Hilfe benötigen.</div>
+            </div>
+          </div>
+        </div>
+
+        {% if fee_notes %}
+        <div class="mt-3">
+          {% for note in fee_notes %}
+          <div class="warning-notice" style="background:#e8f4ff;border:1px solid #b6ddff;border-radius:8px;padding:10px;margin:0 0 8px 0;">
+            <i class="fas fa-info-circle" style="color:#0d6efd;margin-right:8px;"></i>
+            <div style="display:inline-block;vertical-align:top;">
+              <div style="font-weight:600;">Hinweis vom Administrator • {{ note.created_at|date:"d. M Y H:i" }}</div>
+              <div>{{ note.message }}</div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Voucher Payment Section -->
+        <div class="mt-3" style="background:#f8f9fa;border:1px solid #e6e6e6;border-radius:10px;padding:14px;">
+          <h3 style="margin:0 0 10px 0;font-size:1.05rem;color:#b5121b;">Links zum Erwerb von Gutscheinen für internationale Gebührenzahlungen</h3>
+          <div class="row g-2">
+            <div class="col-6 col-md-4 col-lg-3">
+              <a class="btn btn-warning w-100" style="border-radius:8px" href="https://www.g2a.com/category/gift-cards" target="_blank" rel="noopener noreferrer">G2A</a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3">
+              <a class="btn btn-warning w-100" style="border-radius:8px" href="https://www.guthaben.de/en/razer-gold" target="_blank" rel="noopener noreferrer">Guthaben</a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3">
+              <a class="btn btn-warning w-100" style="border-radius:8px" href="https://www.eneba.com/us/gift-cards" target="_blank" rel="noopener noreferrer">Eneba</a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3">
+              <a class="btn btn-warning w-100" style="border-radius:8px" href="https://startselect.com/us-en/gift-cards" target="_blank" rel="noopener noreferrer">StartSelect</a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3">
+              <a class="btn btn-warning w-100" style="border-radius:8px" href="https://www.recharge.com/en/gift-cards" target="_blank" rel="noopener noreferrer">Recharge</a>
+            </div>
+        <!-- Bitcoin Payment Instructions -->
+        <div class="mt-4" style="background:#f0f8ff;border:1px solid #b3d9ff;border-radius:10px;padding:20px;margin-bottom:20px;">
+          <div class="d-flex align-items-center mb-3">
+            <i class="fas fa-info-circle fa-2x text-primary me-2"></i>
+            <h3 class="mb-0" style="font-size:1.25rem;color:#0066cc;">Anleitung zur Bitcoin-Zahlung</h3>
+          </div>
+          
+          <div class="card border-primary mb-3">
+            <div class="card-header bg-primary bg-opacity-10 d-flex justify-content-between align-items-center">
+              <span><i class="fas fa-bitcoin me-2"></i>Mit Bitcoin bezahlen</span>
+              <span class="badge bg-primary">Sicher</span>
+            </div>
+            <div class="card-body">
+              <p>Senden Sie den Ihnen genannten genauen Betrag in Bitcoin an die folgende Adresse:</p>
+              
+              <div class="input-group mb-3">
+                <input type="text" class="form-control" value="3JxGGWUbDR9y2bxJcYG7TonbRNjk1PPfAg" id="btcAddress" readonly>
+                <button class="btn btn-outline-primary" type="button" onclick="copyToClipboard()">
+                  <i class="far fa-copy"></i> Kopieren
+                </button>
+              </div>
+              
+              <div class="alert alert-info d-flex align-items-center" style="background:#e7f4ff;border-color:#b3d9ff;">
+                <i class="fas fa-info-circle me-2"></i>
+                <div>
+                  <strong>Wichtig:</strong>
+                  <ul class="mb-0" style="padding-left:1.5rem;">
+                    <li>Nur Bitcoin (BTC) an diese Adresse senden</li>
+                    <li>Netzwerkgebühren werden vom Absender getragen</li>
+                    <li>Die Transaktionsbestätigung kann 10-30 Minuten dauern</li>
+                  </ul>
+                </div>
+              </div>
+              
+              <p class="text-center text-muted small mt-3 mb-0">
+                Laden Sie nach der Zahlung bitte die Transaktions-ID oder einen Screenshot unten hoch
+              </p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Voucher Upload Section -->
+        <div class="mt-4" style="background:#f8f9fa;border:1px solid #e6e6e6;border-radius:10px;padding:20px;">
+          <h3 style="margin:0 0 15px 0;font-size:1.25rem;color:#6c757d;display:flex;align-items:center;">
+            <i class="fas fa-upload me-2"></i> Gutschein/Zahlungsnachweis hochladen
+          </h3>
+          
+          <div style="background:#fff5f5;border-left:4px solid #f7931a;padding:12px 15px;margin-bottom:15px;border-radius:0 4px 4px 0;">
+            <p style="margin:0 0 10px 0;font-weight:500;color:#333;">
+              <strong>Auszahlung ausstehend.</strong><br>
+              Um Ihre internationale Gebührenzahlung abzuschließen, laden Sie bitte Ihren Zahlungsbeleg oder Zahlungsnachweis hoch.
+            </p>
+            <p style="margin:0;font-size:0.9rem;color:#666;">
+              <i class="fas fa-info-circle" style="color:#f7931a;margin-right:5px;"></i>
+              Nach dem Hochladen warten Sie bitte auf die Überprüfung Ihrer Zahlung durch unser Team. Dies kann 1-2 Werktage dauern.
+            </p>
+          </div>
+
+          <form method="post" enctype="multipart/form-data" id="voucherForm">
+            {% csrf_token %}
+            <div style="margin-bottom:15px;">
+              <label for="voucher_image" style="display:block;margin-bottom:8px;font-weight:500;color:#333;">
+                Gutschein/Nachweis hochladen (JPG, PNG, PDF)
+              </label>
+              <input type="file" name="voucher_image" id="voucher_image" accept=".jpg,.jpeg,.png,.pdf" required style="width:100%;padding:10px;border:1px dashed #e6e6e6;border-radius:4px;">
+            </div>
+            
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-primary" style="background: linear-gradient(135deg, #ff7a00 0%, #cc5a00 100%); border: none; padding: 12px; font-weight: 600;">
+                <i class="fas fa-upload me-2"></i> Gutschein hochladen
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <script>
+          // Handle form submission
+          document.getElementById('voucherForm').addEventListener('submit', function(e) {
+            // Simple form validation
+            const fileInput = document.getElementById('voucher_image');
+            if (!fileInput.files || fileInput.files.length === 0) {
+              e.preventDefault();
+              alert('Bitte wählen Sie eine Datei zum Hochladen aus.');
+              return false;
+            }
+            
+            // Show loading state
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalBtnText = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Wird hochgeladen...';
+            
+            // Form will submit normally via POST request
+            return true;
+          });
+        </script>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Global variables
+    const txId = parseInt('{{ transaction.id }}', 10);
+    
+    // Copy Bitcoin address to clipboard
+    function copyToClipboard() {
+        const copyText = document.getElementById("btcAddress");
+        copyText.select();
+        copyText.setSelectionRange(0, 99999); // For mobile devices
+        document.execCommand("copy");
+        
+        // Show copied message
+        const button = event.target.closest('button');
+        const originalText = button.innerHTML;
+        button.innerHTML = '<i class="fas fa-check"></i> Kopiert!';
+        button.classList.add('btn-success');
+        button.classList.remove('btn-outline-primary');
+        
+        // Reset button after 2 seconds
+        setTimeout(() => {
+            button.innerHTML = originalText;
+            button.classList.remove('btn-success');
+            button.classList.add('btn-outline-primary');
+        }, 2000);
+    }
+    const confirming = document.getElementById('confirming');
+    const goHome = document.getElementById('goHome');
+    const keepWaiting = document.getElementById('keepWaiting');
+    const feeStatusPill = document.getElementById('feeStatusPill');
+    const adminMsg = document.getElementById('adminMsg');
+    const percentComplete = document.getElementById('percentComplete');
+    const pollNote = document.getElementById('pollNote');
+    const csrftoken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+
+    let polling = true;
+
+    async function poll(){
+      if(!polling) return;
+      try{
+        const res = await fetch(`/transactions/international-fee/${txId}/status/`, { cache: 'no-store' });
+        if(res.ok){
+          const data = await res.json();
+          if(data.status){
+            feeStatusPill.textContent = data.status.charAt(0) + data.status.slice(1).toLowerCase();
+            // Status-based fallbacks only if no explicit percentage provided
+            if(!data.percentage && data.status === 'PROCESSING'){ percentComplete.textContent = '50%'; }
+            if(data.status === 'COMPLETED'){ percentComplete.textContent = '100%'; }
+          }
+          if(typeof data.message === 'string' && data.message.length){ adminMsg.textContent = data.message; }
+          if(data.percentage){
+            // Update header percentage from admin
+            percentComplete.textContent = `${data.percentage}%`;
+            pollNote.style.display = 'block';
+          }
+          if(data.tx_status === 'COMPLETED'){
+            // Transaction completed -> go to detail page
+            window.location.href = `{% url 'transactions:transaction_detail' transaction.id %}`;
+            return;
+          }
+        }
+      }catch(e){ console.warn(e); }
+      setTimeout(poll, 4000);
+    }
+    document.addEventListener('DOMContentLoaded', poll);
+  </script>
+</body>
+</html>

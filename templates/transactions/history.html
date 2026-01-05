@@ -1,0 +1,386 @@
+{% load static %}
+{% load currency %}
+{% load i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+<!DOCTYPE html>
+<html lang="{{ request.LANGUAGE_CODE|default:'en' }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% trans "Transaktionsverlauf - ICICI Bank" %}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb;
+            color: #1e1e1e;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 40px auto;
+            background-color: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            padding: 30px 40px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .header h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #cc5a00;
+        }
+
+        .balance {
+            font-size: 1rem;
+            color: #555;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 14px 12px;
+            border-bottom: 1px solid #e4e4e4;
+        }
+
+        th {
+            background-color: #f1f5f9;
+            font-weight: 600;
+            color: #333;
+        }
+
+        tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .status {
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 20px;
+            text-align: center;
+            display: inline-block;
+        }
+
+        .status-pending {
+            background-color: #fff7e6;
+            color: #b58900;
+        }
+
+        .status-success {
+            background-color: #e6f7e9;
+            color: #0f9d58;
+        }
+
+        .status-declined {
+            background-color: #fdecea;
+            color: #d93025;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+        }
+
+        .btn-back {
+            display: inline-block;
+            margin-top: 20px;
+            background: linear-gradient(135deg, #ff7a00 0%, #cc5a00 100%);
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .btn-back:hover {
+            box-shadow: 0 4px 12px rgba(255, 122, 0, 0.3);
+        }
+
+        /* Orange overrides for Bootstrap buttons on this page */
+        .btn-primary { background: linear-gradient(135deg, #ff7a00 0%, #cc5a00 100%); border: none; }
+        .btn-primary:hover, .btn-primary:focus { box-shadow: 0 4px 12px rgba(255,122,0,0.3); }
+        .btn-outline-primary { border-color: #ff7a00; color: #ff7a00; }
+        .btn-outline-primary:hover, .btn-outline-primary:focus { background-color: #ff7a00; color: #fff; }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(135deg, #cc5a00 0%, #ff7a00 100%);">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{% url 'wallet:dashboard' %}">
+                <i class="fas fa-arrow-left me-2"></i>
+                {% trans "Zurück zum Dashboard" %}
+            </a>
+            <div class="navbar-nav ms-auto">
+                <span class="nav-link">
+                    <i class="fas fa-wallet me-1"></i>
+                    {% trans "Kontostand" %}: {{ user.wallet.balance|floatformat:2 }} €
+                </span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid mt-4">
+        <div class="row">
+            <!-- Filters Sidebar -->
+            <div class="col-md-3">
+                <div class="card">
+                    <div class="card-header bg-white border-0">
+                        <h5 class="mb-0">{% trans "Filter" %}</h5>
+                    </div>
+                    <div class="card-body">
+                        <form method="GET" id="filterForm">
+                            <div class="mb-3">
+                                <label class="form-label">{% trans "Zeitraum" %}</label>
+                                <select class="form-select" name="date_range">
+                                    <option value="">{% trans "Gesamter Zeitraum" %}</option>
+                                    <option value="today">{% trans "Heute" %}</option>
+                                    <option value="week">{% trans "Diese Woche" %}</option>
+                                    <option value="month">{% trans "Diesen Monat" %}</option>
+                                    <option value="year">{% trans "Dieses Jahr" %}</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">{% trans "Transaktionstyp" %}</label>
+                                <select class="form-select" name="tx_type">
+                                    <option value="">{% trans "Alle Typen" %}</option>
+                                    <option value="SEND">{% trans "Geld senden" %}</option>
+                                    <option value="RECEIVE">{% trans "Geld empfangen" %}</option>
+                                    <option value="WITHDRAW">{% trans "Auszahlung" %}</option>
+                                    <option value="DEPOSIT">{% trans "Einzahlung" %}</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">{% trans "Status" %}</label>
+                                <select class="form-select" name="status">
+                                    <option value="">{% trans "Alle Status" %}</option>
+                                    <option value="PENDING">{% trans "Ausstehend" %}</option>
+                                    <option value="COMPLETED">{% trans "Abgeschlossen" %}</option>
+                                    <option value="DECLINED">{% trans "Abgelehnt" %}</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">{% trans "Betrag" %}</label>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <input type="number" class="form-control" name="min_amount" placeholder="{% trans "Min" %}" step="0.01">
+                                    </div>
+                                    <div class="col-6">
+                                        <input type="number" class="form-control" name="max_amount" placeholder="{% trans "Max" %}" step="0.01">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="fas fa-filter me-2"></i> Filter anwenden
+                                <i class="fas fa-search me-1"></i> Filter anwenden
+                            </button>
+                            <a href="{% url 'transactions:transaction_history' %}" class="btn btn-outline-secondary w-100 mt-2">
+                                <i class="fas fa-times me-1"></i> Filter zurücksetzen
+                            </a>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transaction List -->
+            <div class="col-md-9">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">
+                            <i class="fas fa-list me-2"></i>{% trans "Transaktionsverlauf" %}
+                            <span class="badge bg-secondary ms-2">{{ transactions|length }}</span>
+                        </h5>
+                        <div class="btn-group" role="group">
+                            <button type="button" class="btn btn-outline-primary btn-sm" onclick="exportTransactions()">
+                                <i class="fas fa-download me-1"></i> {% trans "Exportieren" %}
+                            </button>
+                            <button type="button" class="btn btn-outline-primary btn-sm" onclick="printTransactions()">
+                                <i class="fas fa-print me-1"></i> {% trans "Drucken" %}
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body p-0">
+        {% if transactions %}
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>{% trans "Datum" %}</th>
+                                <th>{% trans "Beschreibung" %}</th>
+                        <th>{% trans "Typ" %}</th>
+                        <th>{% trans "Betrag" %}</th>
+                        <th>{% trans "Status" %}</th>
+                        <th>{% trans "Aktionen" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for tx in transactions %}
+                    <tr>
+                                        <td>
+                                            <div>
+                                                <strong>{{ tx.created_at|date:"M d, Y" }}</strong>
+                                                <br>
+                                                <small class="text-muted">{{ tx.created_at|time:"H:i" }}</small>
+                                            </div>
+                                        </td>
+                                        <td>
+                                                <span class="text-truncate d-inline-block" style="max-width: 200px;" title="{{ tx.description|default:_('Keine Beschreibung') }}">
+                                                {{ tx.description|default:_("—") }}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-info">
+                                                <i class="fas fa-{% if tx.tx_type == 'SEND' %}arrow-up{% elif tx.tx_type == 'RECEIVE' %}arrow-down{% elif tx.tx_type == 'WITHDRAW' %}minus{% else %}plus{% endif %} me-1"></i>
+                                                {% if tx.tx_type == 'SEND' %}{% trans "Überweisung" %}{% elif tx.tx_type == 'RECEIVE' %}{% trans "Geldeingang" %}{% elif tx.tx_type == 'WITHDRAW' %}{% trans "Auszahlung" %}{% elif tx.tx_type == 'DEPOSIT' %}{% trans "Einzahlung" %}{% else %}{{ tx.tx_type }}{% endif %}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <span class="fw-bold {% if tx.tx_type == 'SEND' or tx.tx_type == 'WITHDRAW' %}text-danger{% else %}text-success{% endif %}">
+                                                {% if tx.tx_type == 'SEND' or tx.tx_type == 'WITHDRAW' %}-{% else %}+{% endif %}{% money tx.amount %}
+                                            </span>
+                                        </td>
+                        <td>
+                            {% if tx.status == 'PENDING' %}
+                                                <span class="badge bg-warning">
+                                                    <i class="fas fa-clock me-1"></i> {% trans "Ausstehend" %}
+                                                </span>
+                                            {% elif tx.status == 'COMPLETED' %}
+                                                <span class="badge bg-success">
+                                                    <i class="fas fa-check me-1"></i> {% trans "Abgeschlossen" %}
+                                                </span>
+                            {% elif tx.status == 'DECLINED' %}
+                                                <span class="badge bg-danger">
+                                                    <i class="fas fa-times me-1"></i> {% trans "Abgelehnt" %}
+                                                </span>
+                            {% else %}
+                                                <span class="badge bg-primary">{% trans "SEND" %}</span>
+                            {% endif %}
+                        </td>
+                                        <td>
+                                            <div class="btn-group btn-group-sm" role="group">
+                                                <button class="btn btn-sm btn-outline-primary" onclick="viewTransaction('{{ tx.id }}')">
+                                                    <i class="fas fa-eye me-1"></i> {% trans "Ansehen" %}
+                                                </button>
+                                                {% if tx.tx_type == 'REQUEST' and tx.status == 'PENDING' and tx.user == request.user %}
+                                                <a href="{% url 'transactions:accept_money_request' tx.id %}" class="btn btn-outline-success" title="{% trans "Anfrage annehmen" %}" data-confirm="{% trans "Möchten Sie diese Anfrage wirklich annehmen?" %}" onclick="return confirm(this.getAttribute('data-confirm'))">
+                                                    <i class="fas fa-check"></i>
+                                                </a>
+                                                <a href="{% url 'transactions:decline_money_request' tx.id %}" class="btn btn-outline-danger" title="{% trans "Anfrage ablehnen" %}" data-confirm="{% trans "Möchten Sie diese Anfrage wirklich ablehnen?" %}" onclick="return confirm(this.getAttribute('data-confirm'))">
+                                                    <i class="fas fa-times"></i>
+                                                </a>
+                                                {% endif %}
+                                            </div>
+                                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+                        <div class="text-center py-5">
+                            <i class="fas fa-receipt text-muted" style="font-size: 4rem;"></i>
+                            <h4 class="mt-3 text-muted">{% trans "Keine Transaktionen gefunden" %}</h4>
+                            <p class="text-muted">{% trans "Ihr Transaktionsverlauf wird hier angezeigt" %}</p>
+                            <a href="{% url 'wallet:dashboard' %}" class="btn btn-primary mt-2">
+                                <i class="fas fa-arrow-left me-2"></i> {% trans "Zurück zum Dashboard" %}
+                            </a>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Transaction Details Modal -->
+    <div class="modal fade" id="transactionModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                            <h5 class="modal-title">Transaktionsdetails</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="transactionDetails">
+                    <!-- Transaction details will be loaded here -->
+                    <div class="text-center my-5">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Wird geladen...</span>
+                            <span class="visually-hidden">{% trans "Wird geladen" %}...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function viewTransaction(txId) {
+            // In a real app, you'd fetch transaction details via AJAX
+            document.getElementById('transactionDetails').innerHTML = `
+                <div class="text-center">
+                    <i class="fas fa-spinner fa-spin fa-2x"></i>
+                    <p class="mt-2">Transaktionsdetails werden geladen...</p>
+                </div>
+            `;
+            new bootstrap.Modal(document.getElementById('transactionModal')).show();
+        }
+        
+        function approveTransaction(txId) {
+            if (confirm('Möchten Sie diese Transaktion wirklich genehmigen?')) {
+                // In a real app, you'd make an AJAX request
+                alert('Transaktion genehmigt!');
+                location.reload();
+            }
+        }
+        
+        function declineTransaction(txId) {
+            if (confirm('Möchten Sie diese Transaktion wirklich ablehnen?')) {
+                // In a real app, you'd make an AJAX request
+                alert('Transaktion abgelehnt!');
+                location.reload();
+            }
+        }
+        
+        function exportTransactions() {
+            // In a real app, you'd generate and download a CSV/PDF
+            alert('Exportfunktion würde hier implementiert werden');
+        }
+        
+        function printTransactions() {
+            window.print();
+        }
+    </script>
+    
+    <!-- Include Footer -->
+    {% include 'partials/footer.html' %}
+</body>
+</html>

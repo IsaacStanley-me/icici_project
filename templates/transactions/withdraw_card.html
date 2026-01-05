@@ -1,0 +1,672 @@
+{% load static %}
+{% load currency %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geld auf Karte auszahlen - ICICI Bank</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+        .navbar { background: linear-gradient(135deg, #cc5a00 0%, #ff7a00 100%); box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .main-container { max-width: 600px; margin: 2rem auto; padding: 0 1rem; }
+        .withdraw-card { background: white; border-radius: 16px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); overflow: hidden; }
+        .withdraw-header { background: linear-gradient(135deg, #ff7a00 0%, #cc5a00 100%); color: white; padding: 2rem; text-align: center; }
+        .withdraw-header h1 { font-size: 2rem; font-weight: 600; margin: 0; }
+        .withdraw-header p { margin: 0.5rem 0 0 0; opacity: 0.9; }
+        .withdraw-body { padding: 2rem; }
+        .balance-section { background: #f8f9fa; border-radius: 12px; padding: 1.5rem; margin-bottom: 2rem; }
+        .balance-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+        .balance-row:last-child { margin-bottom: 0; padding-top: 1rem; border-top: 1px solid #dee2e6; font-weight: 600; }
+        .balance-label { color: #666; font-size: 0.9rem; }
+        .balance-amount { font-weight: 600; color: #333; }
+        .form-section { margin-bottom: 2rem; }
+        .form-section h3 { color: #cc5a00; font-size: 1.2rem; font-weight: 600; margin-bottom: 1rem; display: flex; align-items: center; }
+        .form-section h3 i { margin-right: 0.5rem; color: #ff7a00; }
+        .form-control { border: 2px solid #e1e5e9; border-radius: 8px; padding: 0.75rem 1rem; font-size: 1rem; transition: all 0.3s ease; }
+        .form-control:focus { border-color: #ff7a00; box-shadow: 0 0 0 3px rgba(255, 122, 0, 0.2); }
+        .amount-input { position: relative; }
+        .amount-input .form-control { font-size: 1.5rem; font-weight: 600; text-align: center; padding: 1rem; }
+        .amount-input .currency-symbol { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); font-size: 1.2rem; font-weight: 600; color: #666; }
+        .btn-withdraw { background: linear-gradient(135deg, #ff7a00 0%, #cc5a00 100%); border: none; border-radius: 8px; padding: 1rem 2rem; font-size: 1.1rem; font-weight: 600; color: white; width: 100%; transition: all 0.3s ease; }
+        .btn-withdraw:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(255, 122, 0, 0.3); }
+        .security-notice { background: #fff3cd; border: 1px solid #ffeaa7; border-radius: 8px; padding: 1rem; margin-top: 1rem; font-size: 0.9rem; color: #856404; }
+        .error-message { margin-top: 1rem; }
+        .security-notice i { color: #ffc107; margin-right: 0.5rem; }
+        
+        /* Currency Converter Styles */
+        .currency-converter {
+            margin-top: 1rem;
+        }
+        
+        .currency-selector {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .currency-flag {
+            font-size: 1.5rem;
+            margin-right: 0.5rem;
+        }
+        
+        .currency-dropdown {
+            position: relative;
+            flex-grow: 1;
+        }
+        
+        .currency-btn {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            border: 1px solid #e1e5e9;
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .currency-btn:hover {
+            border-color: #ff7a00;
+        }
+        
+        .currency-options {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid #e1e5e9;
+            border-radius: 8px;
+            max-height: 300px;
+            overflow-y: auto;
+            z-index: 1000;
+            margin-top: 0.25rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .currency-option {
+            padding: 0.75rem 1rem;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .currency-option:hover {
+            background: #f8f9fa;
+        }
+        
+        .converted-amount {
+            text-align: center;
+            padding: 1rem;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e1e5e9;
+            margin-top: 0.5rem;
+        }
+        
+        .converted-label {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .converted-value {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #ff7a00;
+        }
+        
+        @media (max-width: 768px) { 
+            .main-container { margin: 1rem auto; padding: 0 0.5rem; } 
+            .withdraw-header { padding: 1.5rem; } 
+            .withdraw-header h1 { font-size: 1.5rem; } 
+            .withdraw-body { padding: 1.5rem; } 
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{% url 'transactions:withdraw' %}">
+                <i class="fas fa-arrow-left me-2"></i>
+                Geld auf Karte auszahlen
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="{% url 'wallet:dashboard' %}">
+                    <i class="fas fa-home me-1"></i> Dashboard
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <div class="withdraw-card">
+            <div class="withdraw-header">
+                <h1><i class="fas fa-credit-card me-2"></i>Geld auf Karte auszahlen</h1>
+                <p>Direkte Auszahlung auf Ihre Visa/MasterCard</p>
+            </div>
+            <div class="withdraw-body">
+                <!-- Balance Display -->
+                <div class="balance-section">
+                    <div class="balance-row">
+                        <span class="balance-label">ICICI Bankguthaben</span>
+                        <span class="balance-amount" id="balanceAmount">{{ wallet.icici_balance|default:"0.00"|floatformat:2 }}</span>
+                    </div>
+                    <div class="balance-row">
+                        <span class="balance-label">Verfügbares Guthaben</span>
+                        <span class="balance-amount">{{ wallet.available_balance|default:"0.00"|floatformat:2 }}</span>
+                    </div>
+                </div>
+
+                <form method="POST" id="withdrawCardForm" action="{% url 'transactions:withdraw_card' %}">
+                    {% csrf_token %}
+
+                    <!-- Amount Section -->
+                    <div class="form-section">
+                        <h3><i class="fas fa-euro-sign"></i>Wie viel möchten Sie abheben?</h3>
+                        <div class="amount-input">
+                            <span class="currency-symbol">{% currency_symbol %}</span>
+                            <input type="number" class="form-control" id="amountInput" name="amount" placeholder="0.00" step="0.01" min="0.01" required oninput="checkBalance()">
+                        </div>
+                        
+                        <!-- Insufficient Balance Notice -->
+                        <div class="insufficient-notice" id="insufficientNotice" style="display: none; margin-top: 1rem; padding: 0.75rem; background-color: #fff8f8; border: 1px solid #ffebee; border-radius: 8px; color: #d32f2f;">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            Nicht genügend Guthaben. Bitte geben Sie einen niedrigeren Betrag ein.
+                        </div>
+                        
+                        <!-- Currency Converter -->
+                        <div class="currency-converter" id="currencyConverter">
+                            <div class="currency-selector">
+                                <div class="currency-flag">{% currency_symbol %}</div>
+                                <div class="currency-dropdown">
+                                    {% with currency_name=current_currency|default:"USD" %}
+                                    {% with display_name=current_currency|stringformat:"s"|default:"USD" %}
+                                    <div class="currency-btn" onclick="toggleCurrencyDropdown()">
+                                        <span id="selectedCurrency">{{ currency_name }} - 
+                                            {% if currency_name == 'USD' %}US Dollar
+                                            {% elif currency_name == 'EUR' %}Euro
+                                            {% elif currency_name == 'GBP' %}British Pound
+                                            {% elif currency_name == 'JPY' %}Japanese Yen
+                                            {% else %}{{ currency_name }}
+                                            {% endif %}
+                                        </span>
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                    <div class="currency-options" id="currencyOptions" style="display: none;">
+                                        {% for code, rate in exchange_rates.items %}
+                                        {% with currency_name=code|currency_name|default:code %}
+                                        <div class="currency-option" 
+                                             data-currency="{{ code }}" 
+                                             data-symbol="{{ code|currency_symbol }}"
+                                             data-rate="{{ rate }}"
+                                             data-name="{{ currency_name }}">
+                                            <span>{{ code|currency_symbol }}</span>
+                                            <span>{{ code }} - {{ currency_name }}</span>
+                                        </div>
+                                        {% endwith %}
+                                        {% endfor %}
+                                        </div>
+                                        <div class="currency-option" onclick="selectCurrency('USD', '$', 'US-Dollar', 1.19)">
+                                            <span>$</span>
+                                            <span>USD - US-Dollar</span>
+                                        </div>
+                                        <div class="currency-option" onclick="selectCurrency('GBP', '£', 'Britisches Pfund', 0.86)">
+                                            <span>£</span>
+                                            <span>GBP - Britisches Pfund</span>
+                                        </div>
+                                        <div class="currency-option" onclick="selectCurrency('JPY', '¥', 'Japanischer Yen', 134.36)">
+                                            <span>¥</span>
+                                            <span>JPY - Japanischer Yen</span>
+                                        </div>
+                                        <div class="currency-option" onclick="selectCurrency('AUD', 'A$', 'Australischer Dollar', 1.62)">
+                                            <span>A$</span>
+                                            <span>AUD - Australischer Dollar</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="converted-amount">
+                                <div class="converted-label">Betrag in <span id="convertedCurrencyName">Euro</span></div>
+                                <div class="converted-value" id="convertedAmount">{% currency_symbol %}0.00</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Details Section -->
+                    <div class="form-section">
+                        <h3><i class="fas fa-credit-card"></i>Kartendetails</h3>
+
+                        <!-- Card Number -->
+                        <div class="mb-3">
+                            <label for="cardNumber" class="form-label">Kartennummer</label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i id="cardTypeIcon" class="far fa-credit-card" title="Card"></i>
+                                </span>
+                                <input type="text" class="form-control" id="cardNumber" name="card_number" 
+                                       placeholder="1234 5678 9012 3456" pattern="[0-9\s]{13,19}" 
+                                       maxlength="19" required>
+                            </div>
+                            <div class="form-text">13-16-stellige Kartennummer eingeben</div>
+                        </div>
+
+                        <!-- Cardholder Name -->
+                        <div class="mb-3">
+                            <label for="cardName" class="form-label">Karteninhaber Name</label>
+                            <input type="text" class="form-control" id="cardName" name="card_holder" 
+                                   placeholder="Wie auf der Karte angegeben" required>
+                        </div>
+
+                        <div class="row">
+                            <!-- Expiry Date -->
+                            <div class="col-md-6 mb-3">
+                                <label for="expiryDate" class="form-label">Ablaufdatum</label>
+                                <input type="text" class="form-control" id="expiryDate" name="card_expiry" 
+                                       placeholder="MM/YY" pattern="(0[1-9]|1[0-2])\/([0-9]{2})" 
+                                       title="Bitte geben Sie ein gültiges Ablaufdatum im Format MM/YY ein">
+                            </div>
+                            
+                            <!-- CVV -->
+                            <div class="col-md-3 mb-3">
+                                <label for="cvv" class="form-label">Prüfziffer</label>
+                                <div class="input-group">
+                                    <input type="password" class="form-control" id="cvv" name="card_cvv" 
+                                           placeholder="123" pattern="[0-9]{3,4}" maxlength="4" required>
+                                    <span class="input-group-text" id="cvvHelp" data-bs-toggle="tooltip" 
+                                          title="3 oder 4-stelliger Sicherheitscode auf der Rückseite Ihrer Karte">
+                                        <i class="fas fa-question-circle"></i>
+                                    </span>
+                                </div>
+                            </div>
+                            
+                            <!-- Card PIN -->
+                            <div class="col-md-3 mb-3">
+                                <label for="cardPin" class="form-label">Karten-PIN</label>
+                                <div class="input-group">
+                                    <input type="password" class="form-control" id="cardPin" name="card_pin" 
+                                           placeholder="••••" pattern="[0-9]{4}" maxlength="4" required>
+                                    <span class="input-group-text" id="pinHelp" data-bs-toggle="tooltip" 
+                                          title="4-stelliger PIN für Ihre Karte">
+                                        <i class="fas fa-lock"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Billing Address -->
+                        <div class="mb-3">
+                            <label for="billingAddress" class="form-label">Rechnungsadresse</label>
+                            <textarea class="form-control mb-2" id="billingAddress" name="billing_address" 
+                                   placeholder="Straßenadresse" rows="3" required></textarea>
+                            <div class="row">
+                                <div class="col-md-6 mb-2">
+                                    <input type="text" class="form-control" name="billing_city" placeholder="Stadt" required>
+                                </div>
+                                <div class="col-md-6 mb-2">
+                                    <input type="text" class="form-control" name="billing_postal_code" placeholder="Postleitzahl" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Kartenmarke</label>
+                                    <input type="text" class="form-control" name="card_brand" placeholder="Visa, MasterCard" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Letzte 4 Ziffern der Karte</label>
+                                    <input type="text" class="form-control" name="card_last4" maxlength="4" pattern="\d{4}" placeholder="1234" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Name des Karteninhabers</label>
+                            <input type="text" class="form-control" name="card_holder" placeholder="Vollständiger Name wie auf der Karte" required>
+                        </div>
+                    </div>
+
+                    <!-- Withdrawal Notice -->
+                    <div class="security-notice" style="background: #fff3cd; border: 1px solid #ffeaa7; color: #856404;">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <strong>Wichtig:</strong> Die Auszahlung bleibt ausstehend, bis Sie die INTERNATIONALEN Gebühren bezahlt und die Genehmigung der ICICI Bank erhalten haben.
+                    </div>
+
+                    <!-- Security Notice -->
+                    <div class="security-notice">
+                        <i class="fas fa-shield-alt"></i>
+                        <strong>Sichere Auszahlung:</strong> Kartenauszahlungen werden sicher verarbeitet. Es können internationale Gebühren anfallen. Sie werden auf der nächsten Seite benachrichtigt.
+                    </div>
+
+                    <button type="submit" class="btn-withdraw mt-3" id="withdrawBtn">
+                        <i class="fas fa-credit-card me-2"></i>Auf Karte auszahlen
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Global variables
+        // Initialize current currency with user's selected currency
+        let currentCurrency = {
+            code: '{{ current_currency|default:"USD" }}',
+            flag: '{% if current_currency == "USD" %}🇺🇸{% elif current_currency == "EUR" %}🇪🇺{% elif current_currency == "GBP" %}🇬🇧{% elif current_currency == "JPY" %}🇯🇵{% else %}💵{% endif %}',
+            name: '{% if current_currency == "USD" %}US Dollar{% elif current_currency == "EUR" %}Euro{% elif current_currency == "GBP" %}British Pound{% elif current_currency == "JPY" %}Japanese Yen{% else %}{{ current_currency }}{% endif %}',
+            rate: 1
+        };
+        
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize Bootstrap tooltips
+            const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            tooltipTriggerList.forEach(function(tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+
+            // Format card number
+            const cardNumberInput = document.getElementById('cardNumber');
+            if (cardNumberInput) {
+                function updateCardType(cardNumber) {
+                    const cardTypeIcon = document.getElementById('cardTypeIcon');
+                    if (!cardTypeIcon) return;
+                    
+                    // Simple card type detection
+                    if (/^4/.test(cardNumber)) {
+                        cardTypeIcon.className = 'fab fa-cc-visa';
+                    } else if (/^5[1-5]/.test(cardNumber)) {
+                        cardTypeIcon.className = 'fab fa-cc-mastercard';
+                    } else if (/^3[47]/.test(cardNumber)) {
+                        cardTypeIcon.className = 'fab fa-cc-amex';
+                    } else if (/^6(?:011|5)/.test(cardNumber)) {
+                        cardTypeIcon.className = 'fab fa-cc-discover';
+                    } else {
+                        cardTypeIcon.className = 'far fa-credit-card';
+                    }
+                }
+
+                cardNumberInput.addEventListener('input', function(e) {
+                    // Remove all non-digits
+                    let value = e.target.value.replace(/\D/g, '');
+                    
+                    // Update card type icon
+                    updateCardType(value);
+                    
+                    // Add a space after every 4 digits
+                    let formattedValue = '';
+                    for (let i = 0; i < value.length; i++) {
+                        if (i > 0 && i % 4 === 0) {
+                            formattedValue += ' ';
+                        }
+                        formattedValue += value[i];
+                    }
+                    e.target.value = formattedValue.trim();
+                });
+            }
+        // Format and validate expiry date
+        document.addEventListener('DOMContentLoaded', function() {
+
+            const expiryInput = document.getElementById('expiryDate');
+            if (expiryInput) {
+                // Format as user types
+                expiryInput.addEventListener('input', function(e) {
+                    let value = e.target.value.replace(/\D/g, '');
+                    
+                    // Only allow 4 digits (MMYY)
+                    if (value.length > 4) {
+                        value = value.substring(0, 4);
+                    }
+                    
+                    // Add slash after 2 digits
+                    if (value.length > 2) {
+                        value = value.substring(0, 2) + '/' + value.substring(2, 4);
+                    }
+                    
+                    e.target.value = value;
+                    
+                    // Validate as user types
+                    const pattern = /^(0[1-9]|1[0-2])\/([0-9]{2})$/;
+                    if (value.length === 5 && !pattern.test(value)) { // 5 because of the slash
+                        e.target.setCustomValidity('Bitte geben Sie ein gültiges Ablaufdatum im Format MM/YY ein');
+                    } else {
+                        e.target.setCustomValidity('');
+                    }
+                });
+                
+                // Also validate on blur for any remaining cases
+                expiryInput.addEventListener('blur', function(e) {
+                    const value = e.target.value;
+                    const pattern = /^(0[1-9]|1[0-2])\/([0-9]{2})$/;
+                    
+                    if (value && !pattern.test(value)) {
+                        e.target.setCustomValidity('Bitte geben Sie ein gültiges Ablaufdatum im Format MM/YY ein');
+                    } else {
+                        e.target.setCustomValidity('');
+                    }
+                });
+            }
+
+            // Form validation
+            const form = document.getElementById('withdrawCardForm');
+            const amountInput = document.getElementById('amountInput');
+            const withdrawBtn = document.getElementById('withdrawBtn');
+            const iciciBalance = Number('{{ wallet.icici_balance|default:0 }}');
+
+            // Add form submission handler
+            if (form && amountInput) {
+                form.addEventListener('submit', function(e) {
+                    // Validate amount
+                    const amount = parseFloat(amountInput.value);
+                    if (isNaN(amount) || amount <= 0) {
+                        e.preventDefault();
+                        alert('Bitte geben Sie einen gültigen Betrag ein');
+                        return false;
+                    }
+                    
+                    // Validate card number (13-19 digits)
+                    const cardNumber = document.getElementById('cardNumber')?.value.replace(/\s/g, '') || '';
+                    if (cardNumber.length < 13 || cardNumber.length > 19) {
+                        e.preventDefault();
+                        alert('Bitte geben Sie eine gültige Kartennummer (13-19 Ziffern) ein');
+                        return false;
+                    }
+                    
+                    return true;
+                });
+            }
+        });
+        // Function to update converted amount
+        function updateConvertedAmount() {
+            const amountInput = document.getElementById('amountInput');
+            const convertedAmount = document.getElementById('convertedAmount');
+            
+            if (!amountInput || !convertedAmount) return;
+            
+            const amount = parseFloat(amountInput.value) || 0;
+            let formattedAmount;
+            
+            // Format the number with proper currency formatting
+            if (['JPY', 'KRW'].includes(currentCurrency)) {
+                formattedAmount = (amount * currentRate).toFixed(0);
+            } else {
+                formattedAmount = (amount * currentRate).toFixed(2);
+            }
+            
+            // Add currency symbol
+            const symbol = getCurrencySymbol(currentCurrency);
+            convertedAmount.textContent = `${symbol}${formattedAmount}`;
+        }
+        
+        // Get currency symbol based on currency code
+        function getCurrencySymbol(currencyCode) {
+            const symbols = {
+                'USD': '$',
+                'EUR': '€',
+                'GBP': '£',
+                'JPY': '¥',
+                'AUD': 'A$',
+                'CAD': 'C$',
+                'CHF': 'CHF ',
+                'CNY': '¥',
+                'INR': '₹',
+                'BRL': 'R$',
+                'MXN': 'MX$',
+                'KRW': '₩',
+                'SGD': 'S$',
+                'HKD': 'HK$',
+                'NZD': 'NZ$'
+            };
+            return symbols[currencyCode] || `${currencyCode} `;
+        }
+        
+        // Initialize form elements
+        const form = document.getElementById('withdrawCardForm');
+        const amountInput = document.getElementById('amountInput');
+        const withdrawBtn = document.querySelector('button[type="submit"]');
+        const balanceElement = document.getElementById('balanceAmount');
+        const iciciBalance = balanceElement ? parseFloat(balanceElement.textContent.replace(/[^0-9.-]+/g,"")) || 0 : 0;
+        
+        // Currency conversion variables
+        let currentCurrency = 'USD';
+        let currentRate = 1;
+        const exchangeRates = {
+            'USD': 1.0,
+            'EUR': 0.92,
+            'GBP': 0.79,
+            'JPY': 151.36,
+            'AUD': 1.50,
+            'CAD': 1.36,
+            'CHF': 0.90,
+            'CNY': 7.23,
+            'INR': 83.30,
+            'BRL': 5.04,
+            'MXN': 16.83,
+            'KRW': 1342.50,
+            'SGD': 1.35,
+            'HKD': 7.83,
+            'NZD': 1.65
+        };
+        
+        // Toggle currency dropdown
+        function toggleCurrencyDropdown() {
+            const dropdown = document.getElementById('currencyOptions');
+            if (dropdown) {
+                dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+            }
+        }
+        
+        // Select currency
+        function selectCurrency(code, flag, name, rate) {
+            currentCurrency = code;
+            currentRate = rate;
+            
+            const currencyBtn = document.querySelector('.currency-btn');
+            if (currencyBtn) {
+                currencyBtn.innerHTML = `
+                    <span>${code} - ${name}</span>
+                    <i class="fas fa-chevron-down"></i>
+                `;
+            }
+            
+            const options = document.getElementById('currencyOptions');
+            if (options) {
+                options.style.display = 'none';
+            }
+            
+            updateConvertedAmount();
+        }
+        
+        // Add input event listener to the amount field
+        if (amountInput && withdrawBtn) {
+            amountInput.addEventListener('input', function() {
+                const amount = parseFloat(this.value) || 0;
+                
+                // Update converted amount
+                updateConvertedAmount();
+                
+                // Check if amount is valid and less than or equal to balance
+                if (amount > 0 && amount <= iciciBalance) {
+                    withdrawBtn.disabled = false;
+                    // Remove any existing error messages
+                    const existingError = document.querySelector('.error-message');
+                    if (existingError) {
+                        existingError.remove();
+                    }
+                } else if (amount > iciciBalance) {
+                    withdrawBtn.disabled = true;
+                    // Show error message if it doesn't exist
+                    if (!document.querySelector('.error-message')) {
+                        const errorDiv = document.createElement('div');
+                        errorDiv.className = 'error-message alert alert-danger mt-3';
+                        errorDiv.innerHTML = `
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            Insufficient Balance: You don't have enough funds for this withdrawal. 
+                            Your available balance is $${iciciBalance.toFixed(2)}.
+                        `;
+                        if (form && withdrawBtn) {
+                            form.insertBefore(errorDiv, withdrawBtn);
+                        }
+                    }
+                } else {
+                    withdrawBtn.disabled = true;
+                }
+            });
+        }
+        
+        // Add form submission handler
+        if (form && amountInput) {
+            form.addEventListener('submit', function(e) {
+                const amount = parseFloat(amountInput.value) || 0;
+                
+                if (amount > iciciBalance) {
+                    e.preventDefault();
+                    alert(`Insufficient funds. Your available balance is $${iciciBalance.toFixed(2)}.`);
+                    return false;
+                }
+                return true;
+            });
+        }
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const currencyOptions = document.getElementById('currencyOptions');
+            if (currencyOptions && !event.target.closest('.currency-dropdown')) {
+                currencyOptions.style.display = 'none';
+            }
+        });
+        
+        // Initialize converted amount display
+        updateConvertedAmount();
+        
+        // Add event listeners to currency options
+        document.querySelectorAll('.currency-option').forEach(option => {
+            option.addEventListener('click', function() {
+                const currency = this.dataset.currency;
+                const symbol = this.dataset.symbol;
+                const name = this.dataset.name;
+                const rate = parseFloat(this.dataset.rate);
+                selectCurrency(currency, symbol, `${currency} - ${name}`, rate);
+            });
+        });
+    });
+    </script>
+</body>
+</html>

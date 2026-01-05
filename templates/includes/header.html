@@ -1,0 +1,55 @@
+{% load static %}
+{% load i18n %}
+<header class="bg-primary text-white">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'home' %}">
+                <img src="{% static 'images/icici.png' %}" alt="ICICI Bank" height="40">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'wallet:dashboard' %}">{% trans "Dashboard" %}</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'transactions:deposit' %}">{% trans "Einzahlen" %}</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'wallet:wallet' %}"><i class="fas fa-wallet me-1"></i>{% trans "Mein Geldbeutel" %}</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    {% if user.is_authenticated %}
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                                <i class="fas fa-user-circle me-1"></i> {{ user.get_full_name|default:user.username }}
+                            </a>  
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><h6 class="dropdown-header">{{ user.get_full_name|default:user.username }}</h6></li>
+                                <li><div class="dropdown-item-text text-muted small">{{ user.email }}</div></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="{% url 'accounts:profile' %}"><i class="fas fa-user me-2"></i>{% trans "Profil" %}</a></li>
+                                <li><a class="dropdown-item" href="{% url 'wallet:wallet' %}"><i class="fas fa-wallet me-2"></i>{% trans "Mein Geldbeutel" %}</a></li>
+                                <li><a class="dropdown-item" href="{% url 'accounts:settings' %}"><i class="fas fa-cog me-2"></i>{% trans "Einstellungen" %}</a></li>
+                                <li><a class="dropdown-item" href="{% url 'accounts:security' %}"><i class="fas fa-shield-alt me-2"></i>{% trans "Sicherheit" %}</a></li>
+                                <li><a class="dropdown-item" href="{% url 'help:support' %}"><i class="fas fa-question-circle me-2"></i>{% trans "Hilfe" %}</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item text-danger" href="{% url 'accounts:logout' %}"><i class="fas fa-sign-out-alt me-2"></i>{% trans "Abmelden" %}</a></li>
+                            </ul>
+                        </li>
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'accounts:login' %}">{% trans "Anmelden" %}</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'accounts:signup' %}">{% trans "Registrieren" %}</a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>

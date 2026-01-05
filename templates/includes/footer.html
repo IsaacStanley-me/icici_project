@@ -1,0 +1,29 @@
+{% load i18n %}
+<footer class="bg-dark text-white py-4 mt-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4">
+                <h5>{% trans "Über uns" %}</h5>
+                <p>{% trans "ICICI Bank - Ihre vertrauenswürdige Bank für alle Finanzbedürfnisse." %}</p>
+            </div>
+            <div class="col-md-4">
+                <h5>{% trans "Links" %}</h5>
+                <ul class="list-unstyled">
+                    <li><a href="#" class="text-white">{% trans "Hilfe & Kontakt" %}</a></li>
+                    <li><a href="#" class="text-white">{% trans "AGB" %}</a></li>
+                    <li><a href="#" class="text-white">{% trans "Datenschutz" %}</a></li>
+                    <li><a href="#" class="text-white">{% trans "Impressum" %}</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <h5>{% trans "Kontakt" %}</h5>
+                <p>
+                {% trans "E-Mail: icicibankweb@gmail.com" %}</p>
+            </div>
+        </div>
+        <hr>
+        <div class="text-center">
+            <p class="mb-0">&copy; 2024 ICICI Bank. {% trans "Alle Rechte vorbehalten." %}</p>
+        </div>
+    </div>
+</footer>

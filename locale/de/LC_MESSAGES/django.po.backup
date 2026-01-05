@@ -1,0 +1,3557 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-01-05 05:05+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: .\accounts\forms.py:20
+msgid "United States"
+msgstr "Vereinigte Staaten"
+
+#: .\accounts\forms.py:21
+msgid "Canada"
+msgstr "Kanada"
+
+#: .\accounts\forms.py:22
+msgid "United Kingdom"
+msgstr "Vereinigtes Königreich"
+
+#: .\accounts\forms.py:23
+msgid "Germany"
+msgstr "Deutschland"
+
+#: .\accounts\forms.py:24
+msgid "France"
+msgstr "Frankreich"
+
+#: .\accounts\forms.py:25
+msgid "Spain"
+msgstr "Spanien"
+
+#: .\accounts\forms.py:26
+msgid "Italy"
+msgstr "Italien"
+
+#: .\accounts\forms.py:38 .\templates\accounts\signup_country_new.html:250
+#: .\templates\accounts\signup_country_new.html:259
+msgid "Select your country"
+msgstr "Wählen Sie Ihr Land aus"
+
+#: .\accounts\views.py:696
+msgid ""
+"Ihre Live-Chat-Anfrage wurde empfangen. In Kürze wird sich ein Mitarbeiter "
+"bei Ihnen melden."
+msgstr ""
+
+#: .\accounts\views.py:743 .\accounts\views.py:870
+msgid ""
+"Ihr Gesprächspartner ist bereit. Klicken Sie auf 'Chats' um das Gespräch zu "
+"beginnen."
+msgstr ""
+
+#: .\accounts\views.py:747 .\accounts\views.py:810
+#, python-format
+msgid "Sie wurden zugewiesen, %(user_name)s zu unterstützen."
+msgstr ""
+
+#: .\accounts\views.py:765
+msgid ""
+"Ihnen wurde ein Live-Chat zugewiesen. Klicken Sie auf 'Chats' um zu beginnen."
+msgstr ""
+
+#: .\accounts\views.py:770
+msgid "Ihre Live-Chat-Zuweisung wurde von einem Administrator geändert."
+msgstr ""
+
+#: .\accounts\views.py:805
+msgid ""
+"Ein neuer Live-Chat wurde für Sie erstellt. Klicken Sie auf 'Chats' um zu "
+"beginnen."
+msgstr ""
+
+#: .\templates\accounts\admin_chat_management.html:8
+msgid "Chat-Verwaltung - Admin"
+msgstr ""
+
+#: .\templates\accounts\admin_chat_management.html:188
+#: .\templates\accounts\admin_chat_management.html:201
+#: .\templates\wallet\dashboard.html:737
+msgid "Chat-Verwaltung"
+msgstr ""
+
+#: .\templates\accounts\admin_chat_management.html:192
+#: .\templates\notifications\notifications.html:185
+msgid "Übersicht"
+msgstr ""
+
+#: .\templates\accounts\admin_chat_management.html:202
+msgid "Live-Chat-Sitzungen verwalten und Agenten zuweisen"
+msgstr ""
+
+#: .\templates\accounts\admin_chat_management.html:207
+msgid "Neuen Chat erstellen"
+msgstr ""
+
+#: .\templates\accounts\admin_chat_management.html:212
+msgid "Kunde"
+msgstr ""
+
+#: .\templates\accounts\admin_chat_management.html:214
+msgid "Kunden auswählen..."
+msgstr ""
+
+#: .\templates\accounts\admin_chat_management.html:221
+msgid "Mitarbeiter zuweisen (optional)"
+msgstr ""
+
+#: .\templates\accounts\admin_chat_management.html:223
+#: .\templates\accounts\admin_chat_management.html:300
+msgid "Mitarbeiter auswählen..."
+msgstr ""
+
+#: .\templates\accounts\admin_chat_management.html:230
+msgid "Betreff"
+msgstr ""
+
+#: .\templates\accounts\admin_chat_management.html:231
+msgid "Live-Chat"
+msgstr ""
+
+#: .\templates\accounts\admin_chat_management.html:234
+#: .\templates\accounts\admin_chat_management.html:289
+msgid "Erste Nachricht"
+msgstr ""
+
+#: .\templates\accounts\admin_chat_management.html:235
+msgid "Beschreiben Sie den Zweck dieses Chats..."
+msgstr ""
+
+#: .\templates\accounts\admin_chat_management.html:239
+msgid "Chat erstellen"
+msgstr ""
+
+#: .\templates\accounts\admin_chat_management.html:249
+msgid "Gesamte Chats"
+msgstr ""
+
+#: .\templates\accounts\admin_chat_management.html:253
+#: .\templates\accounts\admin_chat_management.html:281
+#: .\templates\accounts\chat_page.html:279
+#: .\templates\transactions\history.html:182
+#: .\templates\transactions\history.html:267
+msgid "Ausstehend"
+msgstr ""
+
+#: .\templates\accounts\admin_chat_management.html:257
+#: .\templates\accounts\admin_chat_management.html:282
+msgid "Aktiv"
+msgstr ""
+
+#: .\templates\accounts\admin_chat_management.html:261
+#: .\templates\accounts\admin_chat_management.html:283
+msgid "Geschlossen"
+msgstr ""
+
+#: .\templates\accounts\admin_chat_management.html:266
+msgid "Chat-Sitzungen"
+msgstr ""
+
+#: .\templates\accounts\admin_chat_management.html:306
+msgid "Mitarbeiter zuweisen"
+msgstr ""
+
+#: .\templates\accounts\admin_chat_management.html:316
+msgid "Kunden neu zuweisen..."
+msgstr ""
+
+#: .\templates\accounts\admin_chat_management.html:322
+msgid "Kunde neu zuweisen"
+msgstr ""
+
+#: .\templates\accounts\admin_chat_management.html:328
+msgid "Chat beitreten"
+msgstr ""
+
+#: .\templates\accounts\admin_chat_management.html:335
+msgid "Chat schließen"
+msgstr ""
+
+#: .\templates\accounts\admin_chat_management.html:345
+msgid "Keine Chat-Sitzungen"
+msgstr ""
+
+#: .\templates\accounts\admin_chat_management.html:346
+msgid "Es wurden noch keine Chat-Sitzungen erstellt."
+msgstr ""
+
+#: .\templates\accounts\admin_contact_management.html:8
+msgid "Contact Management - Admin"
+msgstr ""
+
+#: .\templates\accounts\admin_contact_management.html:205
+#: .\templates\accounts\admin_contact_management.html:218
+msgid "Contact Management"
+msgstr ""
+
+#: .\templates\accounts\admin_contact_management.html:209
+#: .\templates\home\contact_us.html:286 .\templates\home\help_center.html:266
+#: .\templates\includes\header.html:15 .\templates\partials\header.html:18
+#: .\templates\rewards\rewards.html:26
+msgid "Dashboard"
+msgstr ""
+
+#: .\templates\accounts\admin_contact_management.html:219
+msgid "Manage customer support requests and live chat sessions"
+msgstr ""
+
+#: .\templates\accounts\admin_contact_management.html:227
+msgid "Total Requests"
+msgstr ""
+
+#: .\templates\accounts\admin_contact_management.html:231
+#: .\templates\admin\transactions\grouped_by_user.html:18
+#: .\templates\rewards\rewards_dashboard.html:241
+msgid "Pending"
+msgstr ""
+
+#: .\templates\accounts\admin_contact_management.html:235
+msgid "In Progress"
+msgstr ""
+
+#: .\templates\accounts\admin_contact_management.html:239
+msgid "Resolved"
+msgstr ""
+
+#: .\templates\accounts\admin_contact_management.html:244
+msgid "Contact Requests"
+msgstr ""
+
+#: .\templates\accounts\admin_contact_management.html:268
+#: .\templates\accounts\admin_contact_management.html:335
+msgid "Admin Response"
+msgstr ""
+
+#: .\templates\accounts\admin_contact_management.html:280
+msgid "Assign to..."
+msgstr ""
+
+#: .\templates\accounts\admin_contact_management.html:286
+msgid "Assign"
+msgstr ""
+
+#: .\templates\accounts\admin_contact_management.html:293
+msgid "Resolve"
+msgstr ""
+
+#: .\templates\accounts\admin_contact_management.html:303
+msgid "Close"
+msgstr ""
+
+#: .\templates\accounts\admin_contact_management.html:313
+msgid "No Contact Requests"
+msgstr ""
+
+#: .\templates\accounts\admin_contact_management.html:314
+msgid "No contact requests have been submitted yet."
+msgstr ""
+
+#: .\templates\accounts\admin_contact_management.html:326
+msgid "Resolve Contact Request"
+msgstr ""
+
+#: .\templates\accounts\admin_contact_management.html:340
+#: .\templates\home\contact_us.html:474
+msgid "Cancel"
+msgstr ""
+
+#: .\templates\accounts\admin_contact_management.html:341
+msgid "Mark as Resolved"
+msgstr ""
+
+#: .\templates\accounts\basic_info.html:8
+#, fuzzy
+#| msgid "Welcome to ICICI Bank"
+msgid "Basic Information - ICICI Bank"
+msgstr "Willkommen bei der ICICI Bank"
+
+#: .\templates\accounts\basic_info.html:178
+#: .\templates\accounts\signup_steps.html:207
+msgid "Tell us about yourself"
+msgstr ""
+
+#: .\templates\accounts\basic_info.html:179
+#: .\templates\accounts\signup_steps.html:208
+msgid "We'll use this information to set up your account"
+msgstr ""
+
+#: .\templates\accounts\basic_info.html:186
+#: .\templates\accounts\signup_details.html:196
+#: .\templates\accounts\signup_steps.html:211
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1920
+msgid "Email address"
+msgstr ""
+
+#: .\templates\accounts\basic_info.html:194
+#: .\templates\accounts\signup_details.html:204
+#: .\templates\accounts\signup_steps.html:219
+msgid "Username"
+msgstr ""
+
+#: .\templates\accounts\basic_info.html:203
+#: .\templates\accounts\signup_details.html:213
+#: .\templates\accounts\signup_steps.html:228
+msgid "First name"
+msgstr ""
+
+#: .\templates\accounts\basic_info.html:210
+#: .\templates\accounts\signup_details.html:220
+#: .\templates\accounts\signup_steps.html:235
+msgid "Last name"
+msgstr ""
+
+#: .\templates\accounts\basic_info.html:219
+#: .\templates\accounts\signup_country_new.html:271
+#: .\templates\accounts\signup_details.html:179
+#: .\templates\accounts\signup_steps.html:271
+msgid "Back"
+msgstr "Zurück"
+
+#: .\templates\accounts\basic_info.html:220
+#: .\templates\accounts\signup_country_new.html:274
+#: .\templates\accounts\signup_steps.html:272
+msgid "Continue"
+msgstr "Weiter"
+
+#: .\templates\accounts\chat_page.html:266
+msgid "Aktive Chats"
+msgstr ""
+
+#: .\templates\accounts\chat_page.html:324
+#: .\templates\accounts\chat_page.html:329
+msgid "Live-Chat ausstehend"
+msgstr ""
+
+#: .\templates\accounts\chat_page.html:324
+#: .\templates\accounts\chat_page.html:332
+msgid "Keine aktiven Chats"
+msgstr ""
+
+#: .\templates\accounts\chat_page.html:330
+msgid ""
+"Ihre Anfrage wurde empfangen. Ein Mitarbeiter wird sich in Kürze bei Ihnen "
+"melden."
+msgstr ""
+
+#: .\templates\accounts\chat_page.html:333
+msgid "Sie haben derzeit keine aktiven Chat-Sitzungen."
+msgstr ""
+
+#: .\templates\accounts\chat_page.html:335
+msgid "Neuen Chat starten"
+msgstr ""
+
+#: .\templates\accounts\chat_page.html:398
+msgid "Noch keine Nachrichten"
+msgstr ""
+
+#: .\templates\accounts\chat_page.html:398
+msgid "Starten Sie die Unterhaltung!"
+msgstr ""
+
+#: .\templates\accounts\signup.html:8
+#, fuzzy
+#| msgid "ICICI Bank"
+msgid "Sign Up - ICICI Bank"
+msgstr "ICICI Bank"
+
+#: .\templates\accounts\signup.html:16
+#, fuzzy
+#| msgid "Create your PayPal account"
+msgid "Create Your ICICI Bank Account"
+msgstr "Erstellen Sie Ihr PayPal-Konto"
+
+#: .\templates\accounts\signup.html:62
+msgid "Sign Up"
+msgstr ""
+
+#: .\templates\accounts\signup.html:66
+#, fuzzy
+#| msgid "Don't have an account?"
+msgid "Already have an account?"
+msgstr "Kein Konto?"
+
+#: .\templates\accounts\signup.html:66 .\templates\home\index.html:76
+msgid "Log In"
+msgstr "Anmelden"
+
+#: .\templates\accounts\signup_business_info.html:8
+#: .\templates\accounts\signup_country.html:8
+#: .\templates\accounts\signup_email.html:8
+#: .\templates\accounts\signup_password.html:8
+#: .\templates\accounts\signup_phone.html:8
+#, fuzzy
+#| msgid "Do more with ICICI Bank"
+msgid "Konto erstellen - ICICI Bank"
+msgstr "Mehr mit ICICI Bank erreichen"
+
+#: .\templates\accounts\signup_business_info.html:243
+msgid "Geschäftsinformationen"
+msgstr ""
+
+#: .\templates\accounts\signup_business_info.html:244
+msgid "Erzählen Sie uns von Ihrem Unternehmen"
+msgstr ""
+
+#: .\templates\accounts\signup_business_info.html:250
+msgid "Firmenname"
+msgstr ""
+
+#: .\templates\accounts\signup_business_info.html:252
+msgid "Bitte geben Sie Ihren Firmennamen ein"
+msgstr ""
+
+#: .\templates\accounts\signup_business_info.html:256
+msgid "Unternehmensart"
+msgstr ""
+
+#: .\templates\accounts\signup_business_info.html:258
+msgid "Unternehmensart auswählen"
+msgstr ""
+
+#: .\templates\accounts\signup_business_info.html:259
+msgid "Einzelunternehmen"
+msgstr ""
+
+#: .\templates\accounts\signup_business_info.html:260
+msgid "Personengesellschaft"
+msgstr ""
+
+#: .\templates\accounts\signup_business_info.html:261
+msgid "Kapitalgesellschaft"
+msgstr ""
+
+#: .\templates\accounts\signup_business_info.html:262
+msgid "Gesellschaft mit beschränkter Haftung (GmbH)"
+msgstr ""
+
+#: .\templates\accounts\signup_business_info.html:263
+msgid "Gemeinnützige Organisation"
+msgstr ""
+
+#: .\templates\accounts\signup_business_info.html:264
+msgid "Andere"
+msgstr ""
+
+#: .\templates\accounts\signup_business_info.html:266
+msgid "Bitte wählen Sie Ihre Unternehmensart"
+msgstr ""
+
+#: .\templates\accounts\signup_business_info.html:270
+msgid "Geschäftsstandort"
+msgstr ""
+
+#: .\templates\accounts\signup_business_info.html:272
+msgid "Bitte geben Sie Ihren Geschäftsstandort ein"
+msgstr ""
+
+#: .\templates\accounts\signup_business_info.html:276
+msgid "Geschäftsadresse"
+msgstr ""
+
+#: .\templates\accounts\signup_business_info.html:278
+msgid "Bitte geben Sie Ihre Geschäftsadresse ein"
+msgstr ""
+
+#: .\templates\accounts\signup_business_info.html:282
+#, fuzzy
+#| msgid "Address (optional)"
+msgid "Unternehmenswebsite (optional)"
+msgstr "Adresse (optional)"
+
+#: .\templates\accounts\signup_business_info.html:289
+msgid "Ich stimme den"
+msgstr ""
+
+#: .\templates\accounts\signup_business_info.html:289
+msgid "Nutzungsbedingungen für PayPal Business-Konten"
+msgstr ""
+
+#: .\templates\accounts\signup_business_info.html:289
+msgid "und der"
+msgstr ""
+
+#: .\templates\accounts\signup_business_info.html:289
+msgid "Datenschutzerklärung"
+msgstr ""
+
+#: .\templates\accounts\signup_business_info.html:289
+msgid "zu."
+msgstr ""
+
+#: .\templates\accounts\signup_business_info.html:290
+msgid ""
+"Ich stimme außerdem zu, wichtige kontobezogene Mitteilungen per E-Mail und "
+"SMS zu erhalten."
+msgstr ""
+
+#: .\templates\accounts\signup_business_info.html:296
+#: .\templates\accounts\signup_email.html:235
+#: .\templates\accounts\signup_password.html:352
+#: .\templates\accounts\signup_phone.html:351
+msgid "Zurück"
+msgstr ""
+
+#: .\templates\accounts\signup_business_info.html:299
+msgid "Zustimmen und Konto erstellen"
+msgstr ""
+
+#: .\templates\accounts\signup_business_info.html:305
+#: .\templates\accounts\signup_country.html:267
+#: .\templates\accounts\signup_password.html:361
+#: .\templates\accounts\signup_phone.html:360
+msgid "Bereits ein Konto?"
+msgstr ""
+
+#: .\templates\accounts\signup_business_info.html:305
+#: .\templates\accounts\signup_country.html:267
+#: .\templates\accounts\signup_email.html:244
+#: .\templates\accounts\signup_password.html:361
+#: .\templates\accounts\signup_phone.html:360
+#: .\templates\includes\header.html:35
+msgid "Anmelden"
+msgstr ""
+
+#: .\templates\accounts\signup_business_info.html:337
+msgid "Please enter your business name"
+msgstr ""
+
+#: .\templates\accounts\signup_business_info.html:345
+msgid "Please select your business type"
+msgstr ""
+
+#: .\templates\accounts\signup_business_info.html:353
+msgid "Please enter your business location"
+msgstr ""
+
+#: .\templates\accounts\signup_business_info.html:361
+msgid "Please enter your business address"
+msgstr ""
+
+#: .\templates\accounts\signup_business_info.html:369
+msgid ""
+"Bitte stimmen Sie den Allgemeinen Geschäftsbedingungen zu, um fortzufahren"
+msgstr ""
+
+#: .\templates\accounts\signup_country.html:245
+msgid "Wählen Sie Ihr Land aus"
+msgstr ""
+
+#: .\templates\accounts\signup_country.html:246
+msgid "Ihre Sprache wird automatisch basierend auf Ihrem Land eingestellt"
+msgstr ""
+
+#: .\templates\accounts\signup_country.html:252
+msgid "Land oder Region"
+msgstr ""
+
+#: .\templates\accounts\signup_country.html:254
+#: .\templates\accounts\signup_phone.html:333
+msgid "Land auswählen"
+msgstr ""
+
+#: .\templates\accounts\signup_country.html:263
+#: .\templates\accounts\signup_email.html:238
+#: .\templates\accounts\signup_password.html:355
+#: .\templates\accounts\signup_phone.html:354
+msgid "Weiter"
+msgstr ""
+
+#: .\templates\accounts\signup_country.html:275
+#: .\templates\accounts\signup_country.html:276
+#: .\templates\accounts\signup_country.html:277
+#: .\templates\accounts\signup_country.html:282
+#: .\templates\accounts\signup_country.html:286
+msgid "Englisch"
+msgstr ""
+
+#: .\templates\accounts\signup_country.html:278
+msgid "Deutsch"
+msgstr "Deutsch"
+
+#: .\templates\accounts\signup_country.html:279
+msgid "Französisch"
+msgstr ""
+
+#: .\templates\accounts\signup_country.html:280
+#: .\templates\accounts\signup_country.html:285
+msgid "Spanisch"
+msgstr ""
+
+#: .\templates\accounts\signup_country.html:281
+msgid "Italienisch"
+msgstr ""
+
+#: .\templates\accounts\signup_country.html:283
+msgid "Japanisch"
+msgstr ""
+
+#: .\templates\accounts\signup_country.html:284
+msgid "Portugiesisch"
+msgstr ""
+
+#: .\templates\accounts\signup_country.html:287
+msgid "Chinesisch"
+msgstr ""
+
+#: .\templates\accounts\signup_country_new.html:8
+#: .\templates\accounts\signup_details.html:8
+#: .\templates\accounts\signup_steps.html:8
+#, fuzzy
+#| msgid "Create Account"
+msgid "Create Account - ICICI Bank"
+msgstr "Konto erstellen"
+
+#: .\templates\accounts\signup_country_new.html:251
+msgid "Choose your country to continue"
+msgstr "Wählen Sie Ihr Land aus, um fortzufahren"
+
+#: .\templates\accounts\signup_country_new.html:257
+msgid "Country"
+msgstr "Land"
+
+#: .\templates\accounts\signup_country_new.html:266
+#, fuzzy
+#| msgid "Select your country"
+msgid "Please select your country"
+msgstr "Wählen Sie Ihr Land aus"
+
+#: .\templates\accounts\signup_details.html:182
+#, fuzzy
+#| msgid "Create your PayPal account"
+msgid "Create your account"
+msgstr "Erstellen Sie Ihr PayPal-Konto"
+
+#: .\templates\accounts\signup_details.html:183
+#, python-format
+msgid "Fill in your details to complete your %(account_type)s account"
+msgstr ""
+
+#: .\templates\accounts\signup_details.html:229
+#: .\templates\accounts\signup_steps.html:244
+msgid "Phone number"
+msgstr ""
+
+#: .\templates\accounts\signup_details.html:240
+msgid "Date of birth (optional)"
+msgstr ""
+
+#: .\templates\accounts\signup_details.html:248
+msgid "Address (optional)"
+msgstr "Adresse (optional)"
+
+#: .\templates\accounts\signup_details.html:256
+#: .\templates\accounts\signup_steps.html:255
+msgid "Create a password"
+msgstr ""
+
+#: .\templates\accounts\signup_details.html:263
+msgid "Password requirements:"
+msgstr ""
+
+#: .\templates\accounts\signup_details.html:265
+msgid "At least 8 characters long"
+msgstr ""
+
+#: .\templates\accounts\signup_details.html:266
+msgid "Contains both letters and numbers"
+msgstr ""
+
+#: .\templates\accounts\signup_details.html:267
+msgid "Not your name or email"
+msgstr ""
+
+#: .\templates\accounts\signup_details.html:268
+msgid "Not a common password"
+msgstr ""
+
+#: .\templates\accounts\signup_details.html:274
+#: .\templates\accounts\signup_steps.html:263
+msgid "Confirm your password"
+msgstr ""
+
+#: .\templates\accounts\signup_details.html:281 .\templates\home\index.html:75
+msgid "Create Account"
+msgstr "Konto erstellen"
+
+#: .\templates\accounts\signup_email.html:206
+msgid "Erstellen Sie Ihr ICICI Bank-Konto"
+msgstr ""
+
+#: .\templates\accounts\signup_email.html:207
+msgid "Geben Sie Ihre E-Mail-Adresse ein, um zu beginnen"
+msgstr ""
+
+#: .\templates\accounts\signup_email.html:222
+msgid "E-Mail-Adresse"
+msgstr ""
+
+#: .\templates\accounts\signup_email.html:223
+msgid "Geben Sie Ihre E-Mail-Adresse ein"
+msgstr ""
+
+#: .\templates\accounts\signup_email.html:224
+msgid "Bitte geben Sie eine gültige E-Mail-Adresse ein"
+msgstr ""
+
+#: .\templates\accounts\signup_email.html:228
+msgid "E-Mail-Adresse bestätigen"
+msgstr ""
+
+#: .\templates\accounts\signup_email.html:229
+msgid "Bestätigen Sie Ihre E-Mail-Adresse"
+msgstr ""
+
+#: .\templates\accounts\signup_email.html:230
+msgid "Die E-Mail-Adressen stimmen nicht überein"
+msgstr ""
+
+#: .\templates\accounts\signup_email.html:244
+msgid "Haben Sie bereits ein Konto?"
+msgstr ""
+
+#: .\templates\accounts\signup_password.html:291
+msgid "Erstellen Sie ein sicheres Passwort"
+msgstr ""
+
+#: .\templates\accounts\signup_password.html:292
+msgid "Ihr Passwort muss mindestens 8 Zeichen lang sein"
+msgstr ""
+
+#: .\templates\accounts\signup_password.html:298
+msgid "Passwort"
+msgstr ""
+
+#: .\templates\accounts\signup_password.html:300
+msgid "Geben Sie Ihr Passwort ein"
+msgstr ""
+
+#: .\templates\accounts\signup_password.html:305
+msgid "Bitte geben Sie ein Passwort ein"
+msgstr ""
+
+#: .\templates\accounts\signup_password.html:309
+msgid "Passwort bestätigen"
+msgstr ""
+
+#: .\templates\accounts\signup_password.html:311
+msgid "Bestätigen Sie Ihr Passwort"
+msgstr ""
+
+#: .\templates\accounts\signup_password.html:316
+msgid "Bitte bestätigen Sie Ihr Passwort"
+msgstr ""
+
+#: .\templates\accounts\signup_password.html:320
+msgid "Ihr Passwort muss enthalten:"
+msgstr ""
+
+#: .\templates\accounts\signup_password.html:323
+msgid "Mindestens 8 Zeichen"
+msgstr ""
+
+#: .\templates\accounts\signup_password.html:327
+msgid "Mindestens ein Großbuchstabe"
+msgstr ""
+
+#: .\templates\accounts\signup_password.html:331
+msgid "Mindestens ein Kleinbuchstabe"
+msgstr ""
+
+#: .\templates\accounts\signup_password.html:335
+msgid "Mindestens eine Zahl"
+msgstr ""
+
+#: .\templates\accounts\signup_password.html:339
+msgid "Mindestens ein Sonderzeichen"
+msgstr ""
+
+#: .\templates\accounts\signup_password.html:347
+msgid "Sicherheit: Keine"
+msgstr ""
+
+#: .\templates\accounts\signup_password.html:400
+msgid "Keine"
+msgstr ""
+
+#: .\templates\accounts\signup_password.html:401
+msgid "Schwach"
+msgstr ""
+
+#: .\templates\accounts\signup_password.html:402
+msgid "Mittel"
+msgstr ""
+
+#: .\templates\accounts\signup_password.html:403
+msgid "Gut"
+msgstr ""
+
+#: .\templates\accounts\signup_password.html:404
+msgid "Stark"
+msgstr ""
+
+#: .\templates\accounts\signup_password.html:445
+#: .\templates\accounts\signup_password.html:449
+#: .\templates\accounts\signup_password.html:453
+#: .\templates\accounts\signup_password.html:457
+msgid "Sicherheit: "
+msgstr ""
+
+#: .\templates\accounts\signup_phone.html:322
+msgid "Fügen Sie Ihre Telefonnummer hinzu"
+msgstr ""
+
+#: .\templates\accounts\signup_phone.html:323
+msgid "Wir senden Ihnen einen Bestätigungscode zu"
+msgstr ""
+
+#: .\templates\accounts\signup_phone.html:329
+msgid "Telefonnummer"
+msgstr ""
+
+#: .\templates\accounts\signup_phone.html:344
+msgid "Telefonnummer eingeben"
+msgstr ""
+
+#: .\templates\accounts\signup_phone.html:346
+msgid "Bitte geben Sie eine gültige Telefonnummer ein"
+msgstr ""
+
+#: .\templates\accounts\signup_phone.html:415
+msgid "Enter phone number"
+msgstr ""
+
+#: .\templates\accounts\signup_phone.html:454
+#: .\templates\accounts\signup_phone.html:473
+msgid "Please enter a valid phone number"
+msgstr ""
+
+#: .\templates\accounts\signup_phone.html:467
+#, fuzzy
+#| msgid "Select your country"
+msgid "Please select a country"
+msgstr "Wählen Sie Ihr Land aus"
+
+#: .\templates\accounts\signup_profile_picture.html:8
+msgid "Add Profile Picture - PayPal"
+msgstr ""
+
+#: .\templates\accounts\signup_profile_picture.html:210
+msgid "Add Profile Picture"
+msgstr ""
+
+#: .\templates\accounts\signup_profile_picture.html:211
+msgid "Make your account more personal (optional)"
+msgstr ""
+
+#: .\templates\accounts\signup_profile_picture.html:229
+msgid "Step 8 of 8 - Almost done!"
+msgstr ""
+
+#: .\templates\accounts\signup_profile_picture.html:241
+msgid "Choose Photo"
+msgstr ""
+
+#: .\templates\accounts\signup_profile_picture.html:248
+msgid "Skip for now"
+msgstr ""
+
+#: .\templates\accounts\signup_profile_picture.html:260
+msgid "Complete Signup"
+msgstr ""
+
+#: .\templates\accounts\signup_profile_picture.html:266
+msgid "Tips for a great profile picture:"
+msgstr ""
+
+#: .\templates\accounts\signup_profile_picture.html:268
+msgid "Use a clear, well-lit photo"
+msgstr ""
+
+#: .\templates\accounts\signup_profile_picture.html:269
+msgid "Make sure your face is visible"
+msgstr ""
+
+#: .\templates\accounts\signup_profile_picture.html:270
+msgid "Keep it professional and friendly"
+msgstr ""
+
+#: .\templates\accounts\signup_profile_picture.html:271
+msgid "File size should be under 5MB"
+msgstr ""
+
+#: .\templates\accounts\signup_steps.html:190
+msgid "Account Info"
+msgstr ""
+
+#: .\templates\accounts\signup_steps.html:194
+msgid "Phone Verify"
+msgstr ""
+
+#: .\templates\accounts\signup_steps.html:198
+msgid "Complete"
+msgstr ""
+
+#: .\templates\admin\transactions\change_list_with_grouped_link.html:8
+msgid "Grouped by User"
+msgstr ""
+
+#: .\templates\admin\transactions\grouped_by_user.html:3
+msgid "Transactions Grouped by User"
+msgstr ""
+
+#: .\templates\admin\transactions\grouped_by_user.html:8
+msgid "Search"
+msgstr ""
+
+#: .\templates\admin\transactions\grouped_by_user.html:9
+#: .\venv\Lib\site-packages\django\forms\widgets.py:527
+msgid "Clear"
+msgstr ""
+
+#: .\templates\admin\transactions\grouped_by_user.html:16
+msgid "User"
+msgstr ""
+
+#: .\templates\admin\transactions\grouped_by_user.html:17
+msgid "Total"
+msgstr ""
+
+#: .\templates\admin\transactions\grouped_by_user.html:19
+#: .\templates\rewards\rewards_dashboard.html:242
+msgid "Completed"
+msgstr ""
+
+#: .\templates\admin\transactions\grouped_by_user.html:20
+#: .\templates\admin\transactions\grouped_by_user_detail.html:19
+msgid "Actions"
+msgstr ""
+
+#: .\transactions\admin.py:285
+msgid "Ihre Auszahlung über %(amount).2f€ wird bearbeitet. Wir benachrichtigen Sie, sobald sie abgeschlossen ist."
+msgstr "Ihre Auszahlung über %(amount).2f€ wird bearbeitet. Wir benachrichtigen Sie, sobald sie abgeschlossen ist."
+
+#: .\transactions\admin.py:291
+msgid "Auszahlung wird bearbeitet."
+msgstr "Auszahlung wird bearbeitet."
+
+#: .\transactions\admin.py:296
+msgid "Verarbeitungsbenachrichtigung an %(email)s gesendet"
+msgstr "Verarbeitungsbenachrichtigung an %(email)s gesendet"
+
+#: .\transactions\admin.py:302
+msgid "Fehler beim Senden der Verarbeitungsbenachrichtigung: %(error)s"
+msgstr "Fehler beim Senden der Verarbeitungsbenachrichtigung: %(error)s"
+
+#: .\transactions\admin.py:314
+msgid "Auszahlung erfolgreich abgeschlossen."
+msgstr "Auszahlung erfolgreich abgeschlossen."
+
+#: .\transactions\admin.py:318
+msgid "Auszahlung über %(amount).2f€ abgeschlossen"
+msgstr "Auszahlung über %(amount).2f€ abgeschlossen"
+
+#: .\transactions\admin.py:320
+msgid """
+            <h2>Auszahlung abgeschlossen</h2>
+            <p>Ihre Auszahlung über <strong>%(amount).2f€</strong> wurde erfolgreich bearbeitet.</p>
+            <p>Transaktions-ID: %(tx_id)s</p>
+            <p>Datum: %(date)s</p>
+            <p>Vielen Dank, dass Sie unseren Service nutzen!</p>
+            """
+msgstr """
+            <h2>Auszahlung abgeschlossen</h2>
+            <p>Ihre Auszahlung über <strong>%(amount).2f€</strong> wurde erfolgreich bearbeitet.</p>
+            <p>Transaktions-ID: %(tx_id)s</p>
+            <p>Datum: %(date)s</p>
+            <p>Vielen Dank, dass Sie unseren Service nutzen!</p>
+            """
+
+#: .\transactions\admin.py:343
+msgid "Abschlussbenachrichtigung an %(email)s gesendet"
+msgstr "Abschlussbenachrichtigung an %(email)s gesendet"
+
+#: .\transactions\admin.py:349
+msgid "Fehler beim Senden der Abschlussbenachrichtigung: %(error)s"
+msgstr "Fehler beim Senden der Abschlussbenachrichtigung: %(error)s"
+
+#: .\transactions\admin.py:354
+msgid "Mark selected as Processing"
+msgstr "Ausgewählte als In Bearbeitung markieren"
+
+#: .\transactions\admin.py:371
+msgid "Mark selected as Completed"
+msgstr "Ausgewählte als Abgeschlossen markieren"
+
+#: .\templates\admin\transactions\grouped_by_user.html:34
+msgid "View Transactions"
+msgstr ""
+
+#: .\templates\admin\transactions\grouped_by_user.html:38
+msgid "No results"
+msgstr ""
+
+#: .\templates\admin\transactions\grouped_by_user_detail.html:4
+msgid "Transactions for"
+msgstr ""
+
+#: .\templates\admin\transactions\grouped_by_user_detail.html:9
+msgid "Back to grouped list"
+msgstr ""
+
+#: .\templates\admin\transactions\grouped_by_user_detail.html:10
+msgid "All Transactions"
+msgstr ""
+
+#: .\templates\admin\transactions\grouped_by_user_detail.html:15
+#: .\templates\rewards\rewards_dashboard.html:231
+#: .\templates\transactions\history.html:189
+msgid "Amount"
+msgstr ""
+
+#: .\templates\admin\transactions\grouped_by_user_detail.html:16
+#: .\templates\rewards\rewards_dashboard.html:229
+msgid "Type"
+msgstr ""
+
+#: .\templates\admin\transactions\grouped_by_user_detail.html:17
+#: .\templates\rewards\rewards_dashboard.html:88
+#: .\templates\rewards\rewards_dashboard.html:228
+#: .\templates\transactions\history.html:179
+#: .\templates\transactions\history.html:238
+msgid "Status"
+msgstr ""
+
+#: .\templates\admin\transactions\grouped_by_user_detail.html:18
+#: .\templates\rewards\rewards_dashboard.html:227
+msgid "Date"
+msgstr ""
+
+#: .\templates\admin\transactions\grouped_by_user_detail.html:30
+msgid "View / Approve / Reject"
+msgstr ""
+
+#: .\templates\admin\transactions\grouped_by_user_detail.html:34
+msgid "No transactions"
+msgstr ""
+
+#: .\templates\home\accessibility.html:7 .\templates\home\accessibility.html:10
+msgid "Accessibility"
+msgstr ""
+
+#: .\templates\home\accessibility.html:11
+msgid "Our commitment to accessible experiences for everyone."
+msgstr ""
+
+#: .\templates\home\contact_us.html:8
+#, fuzzy
+#| msgid "Do more with ICICI Bank"
+msgid "Contact Us - ICICI Bank"
+msgstr "Mehr mit ICICI Bank erreichen"
+
+#: .\templates\home\contact_us.html:282 .\templates\home\contact_us.html:295
+msgid "Contact Us"
+msgstr ""
+
+#: .\templates\home\contact_us.html:296
+msgid "We're here to help you with any questions or concerns"
+msgstr ""
+
+#: .\templates\home\contact_us.html:308
+msgid "Email Support"
+msgstr ""
+
+#: .\templates\home\contact_us.html:309
+msgid ""
+"Send us a detailed message and we'll get back to you within 24 hours with a "
+"comprehensive response."
+msgstr ""
+
+#: .\templates\home\contact_us.html:311
+msgid "Send Email"
+msgstr ""
+
+#: .\templates\home\contact_us.html:319
+msgid "Live Chat"
+msgstr ""
+
+#: .\templates\home\contact_us.html:320
+msgid ""
+"Chat with our support agents in real-time for quick answers to your "
+"questions and immediate help."
+msgstr ""
+
+#: .\templates\home\contact_us.html:322 .\templates\home\contact_us.html:475
+msgid "Start Chat"
+msgstr ""
+
+#: .\templates\home\contact_us.html:329
+msgid "Send us a Message"
+msgstr ""
+
+#: .\templates\home\contact_us.html:335 .\templates\home\contact_us.html:456
+msgid "First Name"
+msgstr ""
+
+#: .\templates\home\contact_us.html:341 .\templates\home\contact_us.html:460
+msgid "Last Name"
+msgstr ""
+
+#: .\templates\home\contact_us.html:350
+msgid "Email Address"
+msgstr ""
+
+#: .\templates\home\contact_us.html:356
+msgid "Phone Number"
+msgstr ""
+
+#: .\templates\home\contact_us.html:363
+msgid "Subject"
+msgstr ""
+
+#: .\templates\home\contact_us.html:365
+msgid "Select a topic"
+msgstr ""
+
+#: .\templates\home\contact_us.html:366
+msgid "Account Issues"
+msgstr ""
+
+#: .\templates\home\contact_us.html:367
+msgid "Payment Problems"
+msgstr ""
+
+#: .\templates\home\contact_us.html:368
+msgid "Security Concerns"
+msgstr ""
+
+#: .\templates\home\contact_us.html:369
+msgid "Transaction Dispute"
+msgstr ""
+
+#: .\templates\home\contact_us.html:370
+msgid "Technical Support"
+msgstr ""
+
+#: .\templates\home\contact_us.html:371
+msgid "Other"
+msgstr ""
+
+#: .\templates\home\contact_us.html:376
+msgid "Message"
+msgstr ""
+
+#: .\templates\home\contact_us.html:377
+msgid "Please describe your issue in detail..."
+msgstr ""
+
+#: .\templates\home\contact_us.html:381
+msgid "Send Message"
+msgstr ""
+
+#: .\templates\home\contact_us.html:388
+msgid "Frequently Asked Questions"
+msgstr ""
+
+#: .\templates\home\contact_us.html:393
+msgid "How do I reset my password?"
+msgstr ""
+
+#: .\templates\home\contact_us.html:396
+msgid ""
+"Go to the login page and click 'Forgot Password'. Enter your email address "
+"and follow the instructions sent to your inbox to reset your password "
+"securely."
+msgstr ""
+
+#: .\templates\home\contact_us.html:403
+msgid "How long does it take to receive money?"
+msgstr ""
+
+#: .\templates\home\contact_us.html:406
+msgid ""
+"Money sent to other PayPal users is available immediately. Bank transfers "
+"typically take 1-3 business days depending on your bank's processing time."
+msgstr ""
+
+#: .\templates\home\contact_us.html:413
+msgid "How do I dispute a transaction?"
+msgstr ""
+
+#: .\templates\home\contact_us.html:416
+msgid ""
+"Go to your transaction history, find the transaction you want to dispute, "
+"and click 'Dispute Transaction'. Follow the prompts to start the resolution "
+"process."
+msgstr ""
+
+#: .\templates\home\contact_us.html:423
+msgid "Is my financial information secure?"
+msgstr ""
+
+#: .\templates\home\contact_us.html:426
+msgid ""
+"Yes, we use bank-level encryption and security measures to protect your "
+"financial information. We never share your data with third parties without "
+"your consent."
+msgstr ""
+
+#: .\templates\home\contact_us.html:433
+msgid "How do I close my account?"
+msgstr ""
+
+#: .\templates\home\contact_us.html:436
+msgid ""
+"To close your account, please contact our support team. Make sure to "
+"withdraw any remaining balance first, as this action cannot be undone."
+msgstr ""
+
+#: .\templates\home\contact_us.html:449
+msgid "Start Live Chat"
+msgstr ""
+
+#: .\templates\home\contact_us.html:464
+msgid "Email"
+msgstr ""
+
+#: .\templates\home\contact_us.html:468
+msgid "How can we help you?"
+msgstr ""
+
+#: .\templates\home\dispute_resolution.html:7
+#: .\templates\home\dispute_resolution.html:10
+msgid "Dispute Resolution"
+msgstr ""
+
+#: .\templates\home\dispute_resolution.html:11
+msgid "Resolve issues with transactions and payments."
+msgstr ""
+
+#: .\templates\home\help_center.html:8
+#, fuzzy
+#| msgid "Welcome to ICICI Bank"
+msgid "Help Center - ICICI Bank"
+msgstr "Willkommen bei der ICICI Bank"
+
+#: .\templates\home\help_center.html:262 .\templates\home\help_center.html:275
+msgid "Help Center"
+msgstr ""
+
+#: .\templates\home\help_center.html:276
+msgid "Find answers to your questions and get the support you need"
+msgstr ""
+
+#: .\templates\home\help_center.html:282
+msgid "How can we help you today?"
+msgstr ""
+
+#: .\templates\home\help_center.html:284
+msgid "Search for help articles..."
+msgstr ""
+
+#: .\templates\home\help_center.html:297
+msgid "Account & Profile"
+msgstr ""
+
+#: .\templates\home\help_center.html:298
+msgid ""
+"Manage your account settings, update profile information, and security "
+"preferences."
+msgstr ""
+
+#: .\templates\home\help_center.html:305
+msgid "Payments & Transfers"
+msgstr ""
+
+#: .\templates\home\help_center.html:306
+#, fuzzy
+#| msgid "Securely send, receive, and manage payments online."
+msgid "Send money, receive payments, and manage your payment methods."
+msgstr "Sicheres Senden, Empfangen und Verwalten von Zahlungen online."
+
+#: .\templates\home\help_center.html:313
+msgid "Security & Privacy"
+msgstr ""
+
+#: .\templates\home\help_center.html:314
+msgid "Keep your account secure and learn about our privacy practices."
+msgstr ""
+
+#: .\templates\home\help_center.html:321
+msgid "Business Solutions"
+msgstr ""
+
+#: .\templates\home\help_center.html:322
+msgid "Accept payments, manage invoices, and grow your business."
+msgstr ""
+
+#: .\templates\home\help_center.html:328
+msgid "Popular Articles"
+msgstr ""
+
+#: .\templates\home\help_center.html:332
+msgid "How to reset your password"
+msgstr ""
+
+#: .\templates\home\help_center.html:336
+msgid "Adding a payment method"
+msgstr ""
+
+#: .\templates\home\help_center.html:340
+msgid "Sending money to friends and family"
+msgstr ""
+
+#: .\templates\home\help_center.html:344
+msgid "Disputing a transaction"
+msgstr ""
+
+#: .\templates\home\help_center.html:348
+#, fuzzy
+#| msgid "Create your PayPal account"
+msgid "Closing your PayPal account"
+msgstr "Erstellen Sie Ihr PayPal-Konto"
+
+#: .\templates\home\help_center.html:355
+msgid "Still need help?"
+msgstr ""
+
+#: .\templates\home\help_center.html:356
+msgid "Our support team is here to assist you 24/7"
+msgstr ""
+
+#: .\templates\home\help_center.html:358
+msgid "Contact Support"
+msgstr ""
+
+#: .\templates\home\index.html:8 .\templates\partials\header.html:7
+#: .\templates\wallet\dashboard.html:570 .\templates\wallet\dashboard.html:618
+msgid "ICICI Bank"
+msgstr "ICICI Bank"
+
+#: .\templates\home\index.html:16
+msgid "Join millions banking with ICICI Bank — simple, secure, worldwide."
+msgstr ""
+"Schließen Sie sich Millionen an, die mit der ICICI Bank einfach, sicher und "
+"weltweit Bankgeschäfte tätigen."
+
+#: .\templates\home\index.html:22
+msgid "Welcome to ICICI Bank"
+msgstr "Willkommen bei der ICICI Bank"
+
+#: .\templates\home\index.html:23
+msgid "Securely send, receive, and manage payments online."
+msgstr "Sicheres Senden, Empfangen und Verwalten von Zahlungen online."
+
+#: .\templates\home\index.html:25
+msgid "Get Started"
+msgstr "Jetzt starten"
+
+#: .\templates\home\index.html:26
+msgid "Login"
+msgstr ""
+
+#: .\templates\home\index.html:33
+msgid "Do more with ICICI Bank"
+msgstr "Mehr mit ICICI Bank erreichen"
+
+#: .\templates\home\index.html:37
+msgid "Send & Receive"
+msgstr "Senden & Empfangen"
+
+#: .\templates\home\index.html:38
+msgid "Move money securely to friends, family, and businesses worldwide."
+msgstr ""
+"Sicheres Überweisen von Geld an Freunde, Familie und Unternehmen weltweit."
+
+#: .\templates\home\index.html:42
+msgid "Checkout Faster"
+msgstr "Schneller bezahlen"
+
+#: .\templates\home\index.html:43
+msgid ""
+"Pay quickly at millions of stores without sharing your full card details."
+msgstr ""
+"Bezahlen Sie schnell bei Millionen von Geschäften, ohne Ihre vollständigen "
+"Kartendaten preiszugeben."
+
+#: .\templates\home\index.html:47
+msgid "Buyer Protection"
+msgstr "Käuferschutz"
+
+#: .\templates\home\index.html:48
+msgid "Eligible purchases are covered when things don't go as planned."
+msgstr ""
+"Berechtigte Einkäufe sind abgesichert, wenn etwas nicht nach Plan läuft."
+
+#: .\templates\home\index.html:52
+msgid "Global Coverage"
+msgstr "Weltweite Abdeckung"
+
+#: .\templates\home\index.html:53
+msgid "Use PayPal across borders with multi-currency support."
+msgstr "Nutzen Sie PayPal grenzüberschreitend mit Multi-Währungsunterstützung."
+
+#: .\templates\home\index.html:61
+msgid "Trusted by leading networks"
+msgstr "Vertrauen führender Netzwerke"
+
+#: .\templates\home\index.html:72
+msgid "Ready to get started?"
+msgstr "Bereit loszulegen?"
+
+#: .\templates\home\index.html:73
+msgid "Create an account in minutes and start sending and receiving payments."
+msgstr ""
+"Erstellen Sie in wenigen Minuten ein Konto und beginnen Sie mit dem Senden "
+"und Empfangen von Zahlungen."
+
+#: .\templates\home\security_center.html:8
+#, fuzzy
+#| msgid "Welcome to ICICI Bank"
+msgid "Security Center - ICICI Bank"
+msgstr "Willkommen bei der ICICI Bank"
+
+#: .\templates\home\security_center.html:324
+#: .\templates\home\security_center.html:337
+msgid "Security Center"
+msgstr ""
+
+#: .\templates\home\security_center.html:328
+msgid "Home"
+msgstr ""
+
+#: .\templates\home\security_center.html:338
+msgid "Your account security is our top priority"
+msgstr "Die Sicherheit Ihres Kontos ist unser oberstes Ziel"
+
+#: .\templates\home\security_center.html:349
+msgid "Security Score: Excellent"
+msgstr ""
+
+#: .\templates\home\security_center.html:350
+msgid "Your account is well protected with multiple security layers"
+msgstr ""
+
+#: .\templates\home\security_center.html:353
+msgid ""
+"We continuously monitor your account for suspicious activity and use "
+"advanced encryption to protect your data."
+msgstr ""
+
+#: .\templates\home\security_center.html:362
+msgid "Bank-Level Encryption"
+msgstr ""
+
+#: .\templates\home\security_center.html:363
+msgid ""
+"All your financial data is protected with 256-bit SSL encryption, the same "
+"standard used by banks worldwide."
+msgstr ""
+
+#: .\templates\home\security_center.html:364
+msgid "Learn More"
+msgstr ""
+
+#: .\templates\home\security_center.html:371
+msgid "24/7 Fraud Monitoring"
+msgstr ""
+
+#: .\templates\home\security_center.html:372
+msgid ""
+"Our advanced AI systems monitor your account around the clock to detect and "
+"prevent fraudulent transactions."
+msgstr ""
+
+#: .\templates\home\security_center.html:373
+msgid "View Activity"
+msgstr ""
+
+#: .\templates\home\security_center.html:380
+msgid "Two-Factor Authentication"
+msgstr ""
+
+#: .\templates\home\security_center.html:381
+msgid ""
+"Add an extra layer of security with SMS codes, authenticator apps, or "
+"biometric verification."
+msgstr ""
+
+#: .\templates\home\security_center.html:382
+#: .\templates\home\security_center.html:448
+msgid "Enable 2FA"
+msgstr ""
+
+#: .\templates\home\security_center.html:389
+msgid "Privacy Protection"
+msgstr ""
+
+#: .\templates\home\security_center.html:390
+msgid ""
+"We never share your personal information with third parties without your "
+"explicit consent."
+msgstr ""
+
+#: .\templates\home\security_center.html:391
+msgid "Privacy Policy"
+msgstr ""
+
+#: .\templates\home\security_center.html:397
+msgid "Security Best Practices"
+msgstr ""
+
+#: .\templates\home\security_center.html:402
+msgid "Use Strong Passwords"
+msgstr ""
+
+#: .\templates\home\security_center.html:403
+msgid ""
+"Create unique passwords with a mix of letters, numbers, and symbols. Never "
+"reuse passwords across different accounts."
+msgstr ""
+
+#: .\templates\home\security_center.html:409
+msgid "Enable Two-Factor Authentication"
+msgstr ""
+
+#: .\templates\home\security_center.html:410
+msgid ""
+"Add an extra layer of security by requiring a second form of verification "
+"when logging in."
+msgstr ""
+
+#: .\templates\home\security_center.html:416
+msgid "Monitor Your Account Regularly"
+msgstr ""
+
+#: .\templates\home\security_center.html:417
+msgid ""
+"Check your transaction history frequently and report any suspicious activity "
+"immediately."
+msgstr ""
+
+#: .\templates\home\security_center.html:423
+msgid "Keep Your Contact Information Updated"
+msgstr ""
+
+#: .\templates\home\security_center.html:424
+msgid ""
+"Ensure we can reach you quickly if we detect unusual activity on your "
+"account."
+msgstr ""
+
+#: .\templates\home\security_center.html:430
+msgid "Be Wary of Phishing Attempts"
+msgstr ""
+
+#: .\templates\home\security_center.html:431
+msgid ""
+"Never click on suspicious links or provide personal information in response "
+"to unsolicited emails or calls."
+msgstr ""
+
+#: .\templates\home\security_center.html:439
+msgid "Take Action to Secure Your Account"
+msgstr ""
+
+#: .\templates\home\security_center.html:440
+msgid "Strengthen your account security with these quick actions"
+msgstr ""
+
+#: .\templates\home\security_center.html:444
+msgid "Change Password"
+msgstr ""
+
+#: .\templates\home\security_center.html:452
+msgid "Security Alerts"
+msgstr ""
+
+#: .\templates\home\security_center.html:456
+msgid "Login History"
+msgstr ""
+
+#: .\templates\includes\footer.html:6
+msgid "Über uns"
+msgstr ""
+
+#: .\templates\includes\footer.html:7
+msgid "ICICI Bank - Ihre vertrauenswürdige Bank für alle Finanzbedürfnisse."
+msgstr ""
+
+#: .\templates\includes\footer.html:10
+msgid "Links"
+msgstr ""
+
+#: .\templates\includes\footer.html:12
+msgid "Hilfe & Kontakt"
+msgstr ""
+
+#: .\templates\includes\footer.html:13
+msgid "AGB"
+msgstr ""
+
+#: .\templates\includes\footer.html:14
+msgid "Datenschutz"
+msgstr ""
+
+#: .\templates\includes\footer.html:15
+msgid "Impressum"
+msgstr ""
+
+#: .\templates\includes\footer.html:19
+msgid "Kontakt"
+msgstr ""
+
+#: .\templates\includes\footer.html:21
+msgid "E-Mail: icicibankweb@gmail.com"
+msgstr ""
+
+#: .\templates\includes\footer.html:26
+msgid "Alle Rechte vorbehalten."
+msgstr ""
+
+#: .\templates\includes\header.html:18
+msgid "Einzahlen"
+msgstr ""
+
+#: .\templates\includes\header.html:28
+msgid "Profil"
+msgstr ""
+
+#: .\templates\includes\header.html:30
+msgid "Abmelden"
+msgstr ""
+
+#: .\templates\includes\header.html:38
+msgid "Registrieren"
+msgstr ""
+
+#: .\templates\notifications\notifications.html:8
+msgid "Benachrichtigungen - PayPal"
+msgstr ""
+
+#: .\templates\notifications\notifications.html:181
+#: .\templates\notifications\notifications.html:194
+msgid "Benachrichtigungen"
+msgstr ""
+
+#: .\templates\notifications\notifications.html:195
+msgid "Bleiben Sie über Ihre Kontobewegungen informiert"
+msgstr ""
+
+#: .\templates\notifications\notifications.html:201
+msgid "Alle als gelesen markieren"
+msgstr ""
+
+#: .\templates\notifications\notifications.html:203
+msgid "Sie haben"
+msgstr ""
+
+#: .\templates\notifications\notifications.html:203
+msgid "ungelesene Benachrichtigungen"
+msgstr ""
+
+#: .\templates\notifications\notifications.html:210
+msgid "Noch keine Benachrichtigungen"
+msgstr ""
+
+#: .\templates\notifications\notifications.html:211
+msgid "Ihre Benachrichtigungen werden hier angezeigt"
+msgstr ""
+
+#: .\templates\notifications\notifications.html:230
+msgid "Keine Benachrichtigungen"
+msgstr ""
+
+#: .\templates\notifications\notifications.html:231
+msgid ""
+"Sie sind auf dem neuesten Stand! Neue Benachrichtigungen werden hier "
+"erscheinen."
+msgstr ""
+
+#: .\templates\notifications\notifications.html:261
+msgid "Mark as Read"
+msgstr ""
+
+#: .\templates\notifications\notifications.html:276
+msgid "Error Loading Notifications"
+msgstr ""
+
+#: .\templates\notifications\notifications.html:277
+msgid "Please try refreshing the page."
+msgstr ""
+
+#: .\templates\partials\header.html:23
+msgid "Send Money"
+msgstr ""
+
+#: .\templates\partials\header.html:28
+msgid "Withdraw"
+msgstr ""
+
+#: .\templates\partials\header.html:33
+msgid "History"
+msgstr ""
+
+#: .\templates\partials\header.html:47
+#: .\templates\partials\notifications.html:14
+msgid "Notifications"
+msgstr ""
+
+#: .\templates\partials\header.html:52
+msgid "No new notifications"
+msgstr ""
+
+#: .\templates\partials\header.html:93
+msgid "My Wallet"
+msgstr ""
+
+#: .\templates\partials\header.html:98
+msgid "Settings"
+msgstr ""
+
+#: .\templates\partials\header.html:103
+msgid "Security"
+msgstr ""
+
+#: .\templates\partials\header.html:108
+msgid "Help"
+msgstr ""
+
+#: .\templates\partials\header.html:114
+msgid "Logout"
+msgstr ""
+
+#: .\templates\partials\notifications.html:15
+msgid "Mark all as read"
+msgstr ""
+
+#: .\templates\partials\notifications.html:37
+msgid "ago"
+msgstr ""
+
+#: .\templates\partials\notifications.html:51
+msgid "No notifications"
+msgstr ""
+
+#: .\templates\partials\notifications.html:57
+msgid "View all notifications"
+msgstr ""
+
+#: .\templates\rewards\pending_conversion.html:9
+msgid "Conversion Pending"
+msgstr ""
+
+#: .\templates\rewards\pending_conversion.html:22
+msgid "Conversion Request Submitted"
+msgstr ""
+
+#: .\templates\rewards\pending_conversion.html:23
+msgid ""
+"An agent will confirm your payment receipt. Until then, this request remains "
+"pending."
+msgstr ""
+
+#: .\templates\rewards\pending_conversion.html:27
+#: .\templates\rewards\rewards_dashboard.html:232
+msgid "Details"
+msgstr ""
+
+#: .\templates\rewards\pending_conversion.html:31
+#: .\templates\rewards\rewards_dashboard.html:86
+#: .\templates\rewards\rewards_dashboard.html:230
+msgid "Points"
+msgstr ""
+
+#: .\templates\rewards\pending_conversion.html:32
+msgid "Blocks"
+msgstr ""
+
+#: .\templates\rewards\pending_conversion.html:33
+msgid "Payout"
+msgstr ""
+
+#: .\templates\rewards\pending_conversion.html:34
+msgid "Fee"
+msgstr ""
+
+#: .\templates\rewards\pending_conversion.html:39
+msgid "Payout Account"
+msgstr ""
+
+#: .\templates\rewards\pending_conversion.html:40
+msgid "Receipt Ref"
+msgstr ""
+
+#: .\templates\rewards\pending_conversion.html:42
+msgid "Receipt Image"
+msgstr ""
+
+#: .\templates\rewards\pending_conversion.html:50
+msgid "Pay Conversion Fee To"
+msgstr ""
+
+#: .\templates\rewards\pending_conversion.html:56
+msgid "Back to Rewards"
+msgstr ""
+
+#: .\templates\rewards\rewards.html:7 .\templates\rewards\rewards.html:31
+msgid "Ihre Prämien"
+msgstr ""
+
+#: .\templates\rewards\rewards.html:32
+#, python-format
+msgid "Sie haben derzeit <strong>%(reward_points)s</strong> Prämienpunkte!"
+msgstr ""
+
+#: .\templates\rewards\rewards.html:33
+msgid "Punkte einlösen"
+msgstr ""
+
+#: .\templates\rewards\rewards_dashboard.html:9
+msgid "Rewards"
+msgstr ""
+
+#: .\templates\rewards\rewards_dashboard.html:39
+msgid "Rewards Dashboard"
+msgstr ""
+
+#: .\templates\rewards\rewards_dashboard.html:40
+msgid ""
+"Convert your points to cash anytime. A conversion fee applies per block."
+msgstr ""
+
+#: .\templates\rewards\rewards_dashboard.html:46
+msgid "Current Points"
+msgstr ""
+
+#: .\templates\rewards\rewards_dashboard.html:52
+msgid "Fee per block"
+msgstr ""
+
+#: .\templates\rewards\rewards_dashboard.html:58
+msgid "Total Converted"
+msgstr ""
+
+#: .\templates\rewards\rewards_dashboard.html:70
+msgid "Conversion"
+msgstr ""
+
+#: .\templates\rewards\rewards_dashboard.html:72
+msgid ""
+"A conversion fee is required per block. Provide your payout account and "
+"receipt reference."
+msgstr ""
+
+#: .\templates\rewards\rewards_dashboard.html:74
+msgid "Pay fee to:"
+msgstr ""
+
+#: .\templates\rewards\rewards_dashboard.html:80
+msgid "Earn Activities"
+msgstr ""
+
+#: .\templates\rewards\rewards_dashboard.html:85
+msgid "Activity"
+msgstr ""
+
+#: .\templates\rewards\rewards_dashboard.html:87
+msgid "Frequency"
+msgstr ""
+
+#: .\templates\rewards\rewards_dashboard.html:89
+msgid "Action"
+msgstr ""
+
+#: .\templates\rewards\rewards_dashboard.html:101
+msgid "Once"
+msgstr ""
+
+#: .\templates\rewards\rewards_dashboard.html:101
+msgid "Daily"
+msgstr ""
+
+#: .\templates\rewards\rewards_dashboard.html:101
+msgid "Unlimited"
+msgstr ""
+
+#: .\templates\rewards\rewards_dashboard.html:105
+msgid "Auto"
+msgstr ""
+
+#: .\templates\rewards\rewards_dashboard.html:107
+msgid "Available"
+msgstr ""
+
+#: .\templates\rewards\rewards_dashboard.html:109
+msgid "Not available"
+msgstr ""
+
+#: .\templates\rewards\rewards_dashboard.html:118
+msgid "Claim"
+msgstr ""
+
+#: .\templates\rewards\rewards_dashboard.html:122
+msgid "Automatically awarded"
+msgstr ""
+
+#: .\templates\rewards\rewards_dashboard.html:134
+msgid "Convert Points"
+msgstr ""
+
+#: .\templates\rewards\rewards_dashboard.html:135
+msgid "Cash credits to your Reward balance"
+msgstr ""
+
+#: .\templates\rewards\rewards_dashboard.html:144
+msgid "Points to convert"
+msgstr ""
+
+#: .\templates\rewards\rewards_dashboard.html:155
+msgid "Payout account (email/account)"
+msgstr ""
+
+#: .\templates\rewards\rewards_dashboard.html:159
+msgid "Receipt reference"
+msgstr ""
+
+#: .\templates\rewards\rewards_dashboard.html:163
+msgid "Upload receipt image"
+msgstr ""
+
+#: .\templates\rewards\rewards_dashboard.html:170
+msgid "I have paid the conversion fee shown above."
+msgstr ""
+
+#: .\templates\rewards\rewards_dashboard.html:176
+msgid "Convert Now"
+msgstr ""
+
+#: .\templates\rewards\rewards_dashboard.html:222
+msgid "Reward Transactions"
+msgstr ""
+
+#: .\templates\rewards\rewards_dashboard.html:233
+msgid "Description"
+msgstr ""
+
+#: .\templates\rewards\rewards_dashboard.html:243
+msgid "Declined"
+msgstr ""
+
+#: .\templates\rewards\rewards_dashboard.html:247
+msgid "Earn"
+msgstr ""
+
+#: .\templates\rewards\rewards_dashboard.html:248
+msgid "Convert"
+msgstr ""
+
+#: .\templates\rewards\rewards_dashboard.html:249
+msgid "Activation"
+msgstr ""
+
+#: .\templates\rewards\rewards_dashboard.html:256
+msgid "Blocks:"
+msgstr ""
+
+#: .\templates\rewards\rewards_dashboard.html:256
+msgid "Fee:"
+msgstr ""
+
+#: .\templates\rewards\rewards_dashboard.html:256
+msgid "To:"
+msgstr ""
+
+#: .\templates\rewards\rewards_dashboard.html:262
+msgid "No reward activity yet."
+msgstr ""
+
+#: .\templates\transactions\deposit.html:44
+msgid "Bald verfügbar!"
+msgstr ""
+
+#: .\templates\transactions\deposit.html:46
+msgid ""
+"Wir arbeiten gerade daran, die Einzahlungsfunktion noch besser zu machen. "
+"Bitte schauen Sie später noch einmal vorbei!"
+msgstr ""
+
+#: .\templates\transactions\deposit.html:49
+#: .\templates\transactions\history.html:135
+msgid "Zurück zum Dashboard"
+msgstr ""
+
+#: .\templates\transactions\history.html:9
+msgid "Transaktionsverlauf - PayPal"
+msgstr ""
+
+#: .\templates\transactions\history.html:140
+msgid "Balance"
+msgstr ""
+
+#: .\templates\transactions\history.html:152
+msgid "Filter"
+msgstr ""
+
+#: .\templates\transactions\history.html:157
+msgid "Time Period"
+msgstr ""
+
+#: .\templates\transactions\history.html:159
+msgid "Alle Zeiten"
+msgstr ""
+
+#: .\templates\transactions\history.html:160
+msgid "Heute"
+msgstr ""
+
+#: .\templates\transactions\history.html:161
+msgid "Diese Woche"
+msgstr ""
+
+#: .\templates\transactions\history.html:162
+msgid "Diesen Monat"
+msgstr ""
+
+#: .\templates\transactions\history.html:163
+msgid "Dieses Jahr"
+msgstr ""
+
+#: .\templates\transactions\history.html:168
+msgid "Transaction Type"
+msgstr ""
+
+#: .\templates\transactions\history.html:170
+msgid "Alle Typen"
+msgstr ""
+
+#: .\templates\transactions\history.html:171
+#: .\templates\wallet\dashboard.html:716
+msgid "Geld senden"
+msgstr ""
+
+#: .\templates\transactions\history.html:172
+msgid "Geld empfangen"
+msgstr ""
+
+#: .\templates\transactions\history.html:173
+#: .\templates\wallet\dashboard.html:760
+msgid "Auszahlung"
+msgstr ""
+
+#: .\templates\transactions\history.html:174
+msgid "Einzahlung"
+msgstr ""
+
+#: .\templates\transactions\history.html:181
+msgid "Alle Status"
+msgstr ""
+
+#: .\templates\transactions\history.html:183
+#: .\templates\transactions\history.html:271
+msgid "Abgeschlossen"
+msgstr ""
+
+#: .\templates\transactions\history.html:184
+#: .\templates\transactions\history.html:275
+msgid "Abgelehnt"
+msgstr ""
+
+#: .\templates\transactions\history.html:192
+msgid "Min"
+msgstr ""
+
+#: .\templates\transactions\history.html:195
+msgid "Max"
+msgstr ""
+
+#: .\templates\transactions\history.html:201
+#: .\templates\transactions\history.html:202
+msgid "Filter anwenden"
+msgstr ""
+
+#: .\templates\transactions\history.html:205
+msgid "Filter zurücksetzen"
+msgstr ""
+
+#: .\templates\transactions\history.html:217
+#: .\templates\wallet\dashboard.html:728 .\templates\wallet\dashboard.html:729
+msgid "Transaktionsverlauf"
+msgstr ""
+
+#: .\templates\transactions\history.html:222
+msgid "Exportieren"
+msgstr ""
+
+#: .\templates\transactions\history.html:225
+msgid "Drucken"
+msgstr ""
+
+#: .\templates\transactions\history.html:235
+msgid "Datum"
+msgstr ""
+
+#: .\templates\transactions\history.html:236
+msgid "Transaktion"
+msgstr ""
+
+#: .\templates\transactions\history.html:237
+msgid "Betrag"
+msgstr ""
+
+#: .\templates\transactions\history.html:239
+msgid "Beschreibung"
+msgstr ""
+
+#: .\templates\transactions\history.html:240
+msgid "Aktionen"
+msgstr ""
+
+#: .\templates\transactions\history.html:288
+msgid "Details anzeigen"
+msgstr ""
+
+#: .\templates\transactions\history.html:292
+msgid "Anfrage annehmen"
+msgstr ""
+
+#: .\templates\transactions\history.html:292
+msgid "Anfrage annehmen?"
+msgstr ""
+
+#: .\templates\transactions\history.html:295
+msgid "Anfrage ablehnen"
+msgstr ""
+
+#: .\templates\transactions\history.html:295
+msgid "Anfrage ablehnen?"
+msgstr ""
+
+#: .\templates\transactions\history.html:309
+#: .\templates\wallet\dashboard.html:773
+msgid "Keine Transaktionen gefunden"
+msgstr ""
+
+#: .\templates\transactions\history.html:310
+msgid "No transactions have been made yet"
+msgstr ""
+
+#: .\templates\transactions\history.html:312
+msgid "Back to Dashboard"
+msgstr ""
+
+#: .\templates\transactions\history.html:327
+msgid "Transaktionsdetails"
+msgstr ""
+
+#: .\templates\transactions\history.html:334
+msgid "Wird geladen"
+msgstr ""
+
+#: .\templates\wallet\dashboard.html:9
+#, fuzzy
+#| msgid "ICICI Bank"
+msgid "ICICI Bank Übersicht"
+msgstr "ICICI Bank"
+
+#: .\templates\wallet\dashboard.html:710
+msgid "Schnellzugriff"
+msgstr ""
+
+#: .\templates\wallet\dashboard.html:722
+msgid "Geld anfordern"
+msgstr ""
+
+#: .\templates\wallet\dashboard.html:730
+msgid "Alle Transaktionen anzeigen"
+msgstr ""
+
+#: .\templates\wallet\dashboard.html:738
+msgid "Mitarbeiter zuweisen und Chats verwalten"
+msgstr ""
+
+#: .\templates\wallet\dashboard.html:746
+msgid "Letzte Transaktionen"
+msgstr ""
+
+#: .\templates\wallet\dashboard.html:747
+msgid "Alle anzeigen"
+msgstr ""
+
+#: .\templates\wallet\dashboard.html:758
+msgid "Gesendet"
+msgstr ""
+
+#: .\templates\wallet\dashboard.html:759
+msgid "Erhalten"
+msgstr ""
+
+#: .\transactions\admin.py:285
+#, python-format
+msgid ""
+"Ihre Auszahlung über %(amount).2f€ wird bearbeitet. Wir benachrichtigen Sie, "
+"sobald sie abgeschlossen ist."
+msgstr ""
+
+#: .\transactions\admin.py:291
+msgid "Auszahlung wird bearbeitet."
+msgstr ""
+
+#: .\transactions\admin.py:296
+#, python-format
+msgid "Verarbeitungsbenachrichtigung an %(email)s gesendet"
+msgstr ""
+
+#: .\transactions\admin.py:302
+#, python-format
+msgid "Fehler beim Senden der Verarbeitungsbenachrichtigung: %(error)s"
+msgstr ""
+
+#: .\transactions\admin.py:314
+msgid "Auszahlung erfolgreich abgeschlossen."
+msgstr ""
+
+#: .\transactions\admin.py:318
+#, python-format
+msgid "Auszahlung über %(amount).2f€ abgeschlossen"
+msgstr ""
+
+#: .\transactions\admin.py:319
+#, python-format
+msgid ""
+"\n"
+"            <h2>Auszahlung abgeschlossen</h2>\n"
+"            <p>Ihre Auszahlung über <strong>%(amount).2f€</strong> wurde "
+"erfolgreich bearbeitet.</p>\n"
+"            <p>Transaktions-ID: %(tx_id)s</p>\n"
+"            <p>Datum: %(date)s</p>\n"
+"            <p>Vielen Dank, dass Sie unseren Service nutzen!</p>\n"
+"            "
+msgstr ""
+
+#: .\transactions\admin.py:343
+#, python-format
+msgid "Abschlussbenachrichtigung an %(email)s gesendet"
+msgstr ""
+
+#: .\transactions\admin.py:349
+#, python-format
+msgid "Fehler beim Senden der Abschlussbenachrichtigung: %(error)s"
+msgstr ""
+
+#: .\transactions\admin.py:354
+msgid "Mark selected as Processing"
+msgstr ""
+
+#: .\transactions\admin.py:365
+#, python-format
+msgid "%(count)d Auszahlung als \"In Bearbeitung\" markiert."
+msgid_plural "%(count)d Auszahlungen als \"In Bearbeitung\" markiert."
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\transactions\admin.py:371
+msgid "Mark selected as Completed"
+msgstr ""
+
+#: .\transactions\admin.py:382
+#, python-format
+msgid "%(count)d Auszahlung als abgeschlossen markiert."
+msgid_plural "%(count)d Auszahlungen als abgeschlossen markiert."
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\transactions\views.py:322
+#, python-format
+msgid "Sie haben %(amount).2f€ von %(email)s erhalten."
+msgstr ""
+
+#: .\transactions\views.py:376
+#, python-format
+msgid ""
+"Ihre Auszahlungsanfrage über %(amount).2f€ wurde vom Administrator "
+"abgelehnt. Die Mittel wurden Ihrem PayPal-Guthaben gutgeschrieben."
+msgstr ""
+
+#: .\transactions\views.py:402
+#, python-format
+msgid ""
+"Ihre Auszahlungsanfrage über %(amount).2f€ wurde vom Administrator genehmigt "
+"und bearbeitet. Die Mittel sollten innerhalb von 1-3 Werktagen auf Ihrem "
+"Bankkonto eingehen."
+msgstr ""
+
+#: .\transactions\views.py:497
+#, python-format
+msgid "Money request to %(email)s: %(message)s"
+msgstr ""
+
+#: .\transactions\views.py:497
+#, python-format
+msgid "Money request to %(email)s"
+msgstr ""
+
+#: .\transactions\views.py:504
+#, python-format
+msgid ""
+"%(email)s hat %(amount).2f€ von Ihnen angefordert. %(message)s [request_tx:"
+"%(tx_id)d]"
+msgstr ""
+
+#: .\transactions\views.py:516
+#, python-format
+msgid "Money request sent to %(email)s for %(amount).2f€."
+msgstr ""
+
+#: .\transactions\views.py:643
+#, python-format
+msgid "%(email)s hat Ihre Geldanfrage über %(amount).2f€ angenommen."
+msgstr ""
+
+#: .\transactions\views.py:670
+#, python-format
+msgid "%(email)s hat Ihre Geldanfrage über %(amount).2f€ abgelehnt."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\contrib\messages\apps.py:16
+msgid "Messages"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\contrib\sitemaps\apps.py:8
+msgid "Site Maps"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\contrib\staticfiles\apps.py:9
+msgid "Static Files"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\contrib\syndication\apps.py:7
+msgid "Syndication"
+msgstr ""
+
+#. Translators: String used to replace omitted page numbers in elided page
+#. range generated by paginators, e.g. [1, 2, '…', 5, 6, 7, '…', 9, 10].
+#: .\venv\Lib\site-packages\django\core\paginator.py:30
+msgid "…"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\paginator.py:32
+msgid "That page number is not an integer"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\paginator.py:33
+msgid "That page number is less than 1"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\paginator.py:34
+msgid "That page contains no results"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:22
+msgid "Enter a valid value."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:70
+msgid "Enter a valid domain name."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:153
+#: .\venv\Lib\site-packages\django\forms\fields.py:775
+msgid "Enter a valid URL."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:200
+msgid "Enter a valid integer."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:211
+msgid "Enter a valid email address."
+msgstr ""
+
+#. Translators: "letters" means latin letters: a-z and A-Z.
+#: .\venv\Lib\site-packages\django\core\validators.py:289
+msgid ""
+"Enter a valid “slug” consisting of letters, numbers, underscores or hyphens."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:297
+msgid ""
+"Enter a valid “slug” consisting of Unicode letters, numbers, underscores, or "
+"hyphens."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:309
+#: .\venv\Lib\site-packages\django\core\validators.py:318
+#: .\venv\Lib\site-packages\django\core\validators.py:332
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2220
+#, python-format
+msgid "Enter a valid %(protocol)s address."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:311
+msgid "IPv4"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:320
+#: .\venv\Lib\site-packages\django\utils\ipv6.py:43
+msgid "IPv6"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:334
+msgid "IPv4 or IPv6"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:375
+msgid "Enter only digits separated by commas."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:381
+#, python-format
+msgid "Ensure this value is %(limit_value)s (it is %(show_value)s)."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:416
+#, python-format
+msgid "Ensure this value is less than or equal to %(limit_value)s."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:425
+#, python-format
+msgid "Ensure this value is greater than or equal to %(limit_value)s."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:434
+#, python-format
+msgid "Ensure this value is a multiple of step size %(limit_value)s."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:441
+#, python-format
+msgid ""
+"Ensure this value is a multiple of step size %(limit_value)s, starting from "
+"%(offset)s, e.g. %(offset)s, %(valid_value1)s, %(valid_value2)s, and so on."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:473
+#, python-format
+msgid ""
+"Ensure this value has at least %(limit_value)d character (it has "
+"%(show_value)d)."
+msgid_plural ""
+"Ensure this value has at least %(limit_value)d characters (it has "
+"%(show_value)d)."
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:491
+#, python-format
+msgid ""
+"Ensure this value has at most %(limit_value)d character (it has "
+"%(show_value)d)."
+msgid_plural ""
+"Ensure this value has at most %(limit_value)d characters (it has "
+"%(show_value)d)."
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:514
+#: .\venv\Lib\site-packages\django\forms\fields.py:366
+#: .\venv\Lib\site-packages\django\forms\fields.py:405
+msgid "Enter a number."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:516
+#, python-format
+msgid "Ensure that there are no more than %(max)s digit in total."
+msgid_plural "Ensure that there are no more than %(max)s digits in total."
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:521
+#, python-format
+msgid "Ensure that there are no more than %(max)s decimal place."
+msgid_plural "Ensure that there are no more than %(max)s decimal places."
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:526
+#, python-format
+msgid ""
+"Ensure that there are no more than %(max)s digit before the decimal point."
+msgid_plural ""
+"Ensure that there are no more than %(max)s digits before the decimal point."
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:597
+#, python-format
+msgid ""
+"File extension “%(extension)s” is not allowed. Allowed extensions are: "
+"%(allowed_extensions)s."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:659
+msgid "Null characters are not allowed."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\base.py:1600
+#: .\venv\Lib\site-packages\django\forms\models.py:908
+msgid "and"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\base.py:1602
+#, python-format
+msgid "%(model_name)s with this %(field_labels)s already exists."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\constraints.py:22
+#, python-format
+msgid "Constraint “%(name)s” is violated."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:134
+#, python-format
+msgid "Value %(value)r is not a valid choice."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:135
+msgid "This field cannot be null."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:136
+msgid "This field cannot be blank."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:137
+#, python-format
+msgid "%(model_name)s with this %(field_label)s already exists."
+msgstr ""
+
+#. Translators: The 'lookup_type' is one of 'date', 'year' or
+#. 'month'. Eg: "Title must be unique for pub_date year"
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:141
+#, python-format
+msgid ""
+"%(field_label)s must be unique for %(date_field_label)s %(lookup_type)s."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:180
+#, python-format
+msgid "Field of type: %(field_type)s"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1162
+#, python-format
+msgid "“%(value)s” value must be either True or False."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1163
+#, python-format
+msgid "“%(value)s” value must be either True, False, or None."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1165
+msgid "Boolean (Either True or False)"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1215
+#, python-format
+msgid "String (up to %(max_length)s)"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1217
+msgid "String (unlimited)"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1326
+msgid "Comma-separated integers"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1427
+#, python-format
+msgid ""
+"“%(value)s” value has an invalid date format. It must be in YYYY-MM-DD "
+"format."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1431
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1566
+#, python-format
+msgid ""
+"“%(value)s” value has the correct format (YYYY-MM-DD) but it is an invalid "
+"date."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1435
+msgid "Date (without time)"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1562
+#, python-format
+msgid ""
+"“%(value)s” value has an invalid format. It must be in YYYY-MM-DD "
+"HH:MM[:ss[.uuuuuu]][TZ] format."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1570
+#, python-format
+msgid ""
+"“%(value)s” value has the correct format (YYYY-MM-DD HH:MM[:ss[.uuuuuu]]"
+"[TZ]) but it is an invalid date/time."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1575
+msgid "Date (with time)"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1702
+#, python-format
+msgid "“%(value)s” value must be a decimal number."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1704
+msgid "Decimal number"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1864
+#, python-format
+msgid ""
+"“%(value)s” value has an invalid format. It must be in [DD] "
+"[[HH:]MM:]ss[.uuuuuu] format."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1868
+msgid "Duration"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1945
+msgid "File path"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2023
+#, python-format
+msgid "“%(value)s” value must be a float."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2025
+msgid "Floating point number"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2065
+#, python-format
+msgid "“%(value)s” value must be an integer."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2067
+msgid "Integer"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2163
+msgid "Big (8 byte) integer"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2180
+msgid "Small integer"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2188
+msgid "IPv4 address"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2219
+msgid "IP address"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2310
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2311
+#, python-format
+msgid "“%(value)s” value must be either None, True or False."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2313
+msgid "Boolean (Either True, False or None)"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2364
+msgid "Positive big integer"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2379
+msgid "Positive integer"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2394
+msgid "Positive small integer"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2410
+#, python-format
+msgid "Slug (up to %(max_length)s)"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2446
+msgid "Text"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2526
+#, python-format
+msgid ""
+"“%(value)s” value has an invalid format. It must be in HH:MM[:ss[.uuuuuu]] "
+"format."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2530
+#, python-format
+msgid ""
+"“%(value)s” value has the correct format (HH:MM[:ss[.uuuuuu]]) but it is an "
+"invalid time."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2534
+msgid "Time"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2642
+msgid "URL"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2666
+msgid "Raw binary data"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2731
+#, python-format
+msgid "“%(value)s” is not a valid UUID."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2733
+msgid "Universally unique identifier"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\files.py:244
+msgid "File"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\files.py:420
+msgid "Image"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\json.py:24
+msgid "A JSON object"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\json.py:26
+msgid "Value must be valid JSON."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\related.py:979
+#, python-format
+msgid "%(model)s instance with %(field)s %(value)r is not a valid choice."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\related.py:982
+msgid "Foreign Key (type determined by related field)"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\related.py:1276
+msgid "One-to-one relationship"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\related.py:1333
+#, python-format
+msgid "%(from)s-%(to)s relationship"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\related.py:1335
+#, python-format
+msgid "%(from)s-%(to)s relationships"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\related.py:1383
+msgid "Many-to-many relationship"
+msgstr ""
+
+#. Translators: If found as last label character, these punctuation
+#. characters will prevent the default label_suffix to be appended to the label
+#: .\venv\Lib\site-packages\django\forms\boundfield.py:185
+msgid ":?.!"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:95
+msgid "This field is required."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:315
+msgid "Enter a whole number."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:486
+#: .\venv\Lib\site-packages\django\forms\fields.py:1267
+msgid "Enter a valid date."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:509
+#: .\venv\Lib\site-packages\django\forms\fields.py:1268
+msgid "Enter a valid time."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:536
+msgid "Enter a valid date/time."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:570
+msgid "Enter a valid duration."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:571
+#, python-brace-format
+msgid "The number of days must be between {min_days} and {max_days}."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:640
+msgid "No file was submitted. Check the encoding type on the form."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:641
+msgid "No file was submitted."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:642
+msgid "The submitted file is empty."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:644
+#, python-format
+msgid "Ensure this filename has at most %(max)d character (it has %(length)d)."
+msgid_plural ""
+"Ensure this filename has at most %(max)d characters (it has %(length)d)."
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:649
+msgid "Please either submit a file or check the clear checkbox, not both."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:717
+msgid ""
+"Upload a valid image. The file you uploaded was either not an image or a "
+"corrupted image."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:889
+#: .\venv\Lib\site-packages\django\forms\fields.py:975
+#: .\venv\Lib\site-packages\django\forms\models.py:1592
+#, python-format
+msgid "Select a valid choice. %(value)s is not one of the available choices."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:977
+#: .\venv\Lib\site-packages\django\forms\fields.py:1096
+#: .\venv\Lib\site-packages\django\forms\models.py:1590
+msgid "Enter a list of values."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:1097
+msgid "Enter a complete value."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:1339
+msgid "Enter a valid UUID."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:1369
+msgid "Enter a valid JSON."
+msgstr ""
+
+#. Translators: This is the default suffix added to form field labels
+#: .\venv\Lib\site-packages\django\forms\forms.py:97
+msgid ":"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\forms.py:239
+#, python-format
+msgid "(Hidden field %(name)s) %(error)s"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\formsets.py:61
+#, python-format
+msgid ""
+"ManagementForm data is missing or has been tampered with. Missing fields: "
+"%(field_names)s. You may need to file a bug report if the issue persists."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\formsets.py:65
+#, python-format
+msgid "Please submit at most %(num)d form."
+msgid_plural "Please submit at most %(num)d forms."
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\venv\Lib\site-packages\django\forms\formsets.py:70
+#, python-format
+msgid "Please submit at least %(num)d form."
+msgid_plural "Please submit at least %(num)d forms."
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\venv\Lib\site-packages\django\forms\formsets.py:484
+#: .\venv\Lib\site-packages\django\forms\formsets.py:491
+msgid "Order"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\formsets.py:499
+msgid "Delete"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\models.py:901
+#, python-format
+msgid "Please correct the duplicate data for %(field)s."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\models.py:906
+#, python-format
+msgid "Please correct the duplicate data for %(field)s, which must be unique."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\models.py:913
+#, python-format
+msgid ""
+"Please correct the duplicate data for %(field_name)s which must be unique "
+"for the %(lookup)s in %(date_field)s."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\models.py:922
+msgid "Please correct the duplicate values below."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\models.py:1359
+msgid "The inline value did not match the parent instance."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\models.py:1450
+msgid "Select a valid choice. That choice is not one of the available choices."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\models.py:1594
+#, python-format
+msgid "“%(pk)s” is not a valid value."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\utils.py:229
+#, python-format
+msgid ""
+"%(datetime)s couldn’t be interpreted in time zone %(current_timezone)s; it "
+"may be ambiguous or it may not exist."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\widgets.py:528
+msgid "Currently"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\widgets.py:529
+msgid "Change"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\widgets.py:866
+msgid "Unknown"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\widgets.py:867
+msgid "Yes"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\widgets.py:868
+msgid "No"
+msgstr ""
+
+#. Translators: Please do not add spaces around commas.
+#: .\venv\Lib\site-packages\django\template\defaultfilters.py:873
+msgid "yes,no,maybe"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\template\defaultfilters.py:903
+#: .\venv\Lib\site-packages\django\template\defaultfilters.py:920
+#, python-format
+msgid "%(size)d byte"
+msgid_plural "%(size)d bytes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\venv\Lib\site-packages\django\template\defaultfilters.py:922
+#, python-format
+msgid "%s KB"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\template\defaultfilters.py:924
+#, python-format
+msgid "%s MB"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\template\defaultfilters.py:926
+#, python-format
+msgid "%s GB"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\template\defaultfilters.py:928
+#, python-format
+msgid "%s TB"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\template\defaultfilters.py:930
+#, python-format
+msgid "%s PB"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dateformat.py:74
+msgid "p.m."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dateformat.py:75
+msgid "a.m."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dateformat.py:80
+msgid "PM"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dateformat.py:81
+msgid "AM"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dateformat.py:153
+msgid "midnight"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dateformat.py:155
+msgid "noon"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:7
+msgid "Monday"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:8
+msgid "Tuesday"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:9
+msgid "Wednesday"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:10
+msgid "Thursday"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:11
+msgid "Friday"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:12
+msgid "Saturday"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:13
+msgid "Sunday"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:16
+msgid "Mon"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:17
+msgid "Tue"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:18
+msgid "Wed"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:19
+msgid "Thu"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:20
+msgid "Fri"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:21
+msgid "Sat"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:22
+msgid "Sun"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:25
+msgid "January"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:26
+msgid "February"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:27
+msgid "March"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:28
+msgid "April"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:29
+msgid "May"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:30
+msgid "June"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:31
+msgid "July"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:32
+msgid "August"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:33
+msgid "September"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:34
+msgid "October"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:35
+msgid "November"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:36
+msgid "December"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:39
+msgid "jan"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:40
+msgid "feb"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:41
+msgid "mar"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:42
+msgid "apr"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:43
+msgid "may"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:44
+msgid "jun"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:45
+msgid "jul"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:46
+msgid "aug"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:47
+msgid "sep"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:48
+msgid "oct"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:49
+msgid "nov"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:50
+msgid "dec"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:53
+msgctxt "abbrev. month"
+msgid "Jan."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:54
+msgctxt "abbrev. month"
+msgid "Feb."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:55
+msgctxt "abbrev. month"
+msgid "March"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:56
+msgctxt "abbrev. month"
+msgid "April"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:57
+msgctxt "abbrev. month"
+msgid "May"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:58
+msgctxt "abbrev. month"
+msgid "June"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:59
+msgctxt "abbrev. month"
+msgid "July"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:60
+msgctxt "abbrev. month"
+msgid "Aug."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:61
+msgctxt "abbrev. month"
+msgid "Sept."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:62
+msgctxt "abbrev. month"
+msgid "Oct."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:63
+msgctxt "abbrev. month"
+msgid "Nov."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:64
+msgctxt "abbrev. month"
+msgid "Dec."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:67
+msgctxt "alt. month"
+msgid "January"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:68
+msgctxt "alt. month"
+msgid "February"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:69
+msgctxt "alt. month"
+msgid "March"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:70
+msgctxt "alt. month"
+msgid "April"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:71
+msgctxt "alt. month"
+msgid "May"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:72
+msgctxt "alt. month"
+msgid "June"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:73
+msgctxt "alt. month"
+msgid "July"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:74
+msgctxt "alt. month"
+msgid "August"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:75
+msgctxt "alt. month"
+msgid "September"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:76
+msgctxt "alt. month"
+msgid "October"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:77
+msgctxt "alt. month"
+msgid "November"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:78
+msgctxt "alt. month"
+msgid "December"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\ipv6.py:20
+msgid "This is not a valid IPv6 address."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\text.py:76
+#, python-format
+msgctxt "String to return when truncating text"
+msgid "%(truncated_text)s…"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\text.py:287
+msgid "or"
+msgstr ""
+
+#. Translators: This string is used as a separator between list elements
+#: .\venv\Lib\site-packages\django\utils\text.py:306
+#: .\venv\Lib\site-packages\django\utils\timesince.py:135
+msgid ", "
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\timesince.py:8
+#, python-format
+msgid "%(num)d year"
+msgid_plural "%(num)d years"
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\venv\Lib\site-packages\django\utils\timesince.py:9
+#, python-format
+msgid "%(num)d month"
+msgid_plural "%(num)d months"
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\venv\Lib\site-packages\django\utils\timesince.py:10
+#, python-format
+msgid "%(num)d week"
+msgid_plural "%(num)d weeks"
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\venv\Lib\site-packages\django\utils\timesince.py:11
+#, python-format
+msgid "%(num)d day"
+msgid_plural "%(num)d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\venv\Lib\site-packages\django\utils\timesince.py:12
+#, python-format
+msgid "%(num)d hour"
+msgid_plural "%(num)d hours"
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\venv\Lib\site-packages\django\utils\timesince.py:13
+#, python-format
+msgid "%(num)d minute"
+msgid_plural "%(num)d minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\venv\Lib\site-packages\django\views\csrf.py:29
+msgid "Forbidden"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\csrf.py:30
+msgid "CSRF verification failed. Request aborted."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\csrf.py:34
+msgid ""
+"You are seeing this message because this HTTPS site requires a “Referer "
+"header” to be sent by your web browser, but none was sent. This header is "
+"required for security reasons, to ensure that your browser is not being "
+"hijacked by third parties."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\csrf.py:40
+msgid ""
+"If you have configured your browser to disable “Referer” headers, please re-"
+"enable them, at least for this site, or for HTTPS connections, or for “same-"
+"origin” requests."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\csrf.py:45
+msgid ""
+"If you are using the <meta name=\"referrer\" content=\"no-referrer\"> tag or "
+"including the “Referrer-Policy: no-referrer” header, please remove them. The "
+"CSRF protection requires the “Referer” header to do strict referer checking. "
+"If you’re concerned about privacy, use alternatives like <a "
+"rel=\"noreferrer\" …> for links to third-party sites."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\csrf.py:54
+msgid ""
+"You are seeing this message because this site requires a CSRF cookie when "
+"submitting forms. This cookie is required for security reasons, to ensure "
+"that your browser is not being hijacked by third parties."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\csrf.py:60
+msgid ""
+"If you have configured your browser to disable cookies, please re-enable "
+"them, at least for this site, or for “same-origin” requests."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\csrf.py:66
+msgid "More information is available with DEBUG=True."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\generic\dates.py:44
+msgid "No year specified"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\generic\dates.py:64
+#: .\venv\Lib\site-packages\django\views\generic\dates.py:115
+#: .\venv\Lib\site-packages\django\views\generic\dates.py:214
+msgid "Date out of range"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\generic\dates.py:94
+msgid "No month specified"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\generic\dates.py:147
+msgid "No day specified"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\generic\dates.py:194
+msgid "No week specified"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\generic\dates.py:353
+#: .\venv\Lib\site-packages\django\views\generic\dates.py:384
+#, python-format
+msgid "No %(verbose_name_plural)s available"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\generic\dates.py:680
+#, python-format
+msgid ""
+"Future %(verbose_name_plural)s not available because "
+"%(class_name)s.allow_future is False."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\generic\dates.py:720
+#, python-format
+msgid "Invalid date string “%(datestr)s” given format “%(format)s”"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\generic\detail.py:56
+#, python-format
+msgid "No %(verbose_name)s found matching the query"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\generic\list.py:70
+msgid "Page is not “last”, nor can it be converted to an int."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\generic\list.py:77
+#, python-format
+msgid "Invalid page (%(page_number)s): %(message)s"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\generic\list.py:173
+#, python-format
+msgid "Empty list and “%(class_name)s.allow_empty” is False."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\static.py:49
+msgid "Directory indexes are not allowed here."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\static.py:51
+#, python-format
+msgid "“%(path)s” does not exist"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\static.py:68
+#: .\venv\Lib\site-packages\django\views\templates\directory_index.html:8
+#: .\venv\Lib\site-packages\django\views\templates\directory_index.html:11
+#, python-format
+msgid "Index of %(directory)s"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\templates\default_urlconf.html:7
+#: .\venv\Lib\site-packages\django\views\templates\default_urlconf.html:204
+msgid "The install worked successfully! Congratulations!"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\templates\default_urlconf.html:206
+#, python-format
+msgid ""
+"View <a href=\"https://docs.djangoproject.com/en/%(version)s/releases/\" "
+"target=\"_blank\" rel=\"noopener\">release notes</a> for Django %(version)s"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\templates\default_urlconf.html:208
+#, python-format
+msgid ""
+"You are seeing this page because <a href=\"https://docs.djangoproject.com/en/"
+"%(version)s/ref/settings/#debug\" target=\"_blank\" "
+"rel=\"noopener\">DEBUG=True</a> is in your settings file and you have not "
+"configured any URLs."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\templates\default_urlconf.html:217
+msgid "Django Documentation"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\templates\default_urlconf.html:218
+msgid "Topics, references, &amp; how-to’s"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\templates\default_urlconf.html:226
+msgid "Tutorial: A Polling App"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\templates\default_urlconf.html:227
+msgid "Get started with Django"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\templates\default_urlconf.html:235
+msgid "Django Community"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\templates\default_urlconf.html:236
+msgid "Connect, get help, or contribute"
+msgstr ""
+
+#~ msgid "PayPal Sandbox"
+#~ msgstr "PayPal Sandbox"

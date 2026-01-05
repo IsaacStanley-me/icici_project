@@ -1,0 +1,915 @@
+{% load static %}
+{% load currency_filters %}
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% trans 'ICICI Bank Übersicht' %}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #fff8f2 0%, #ffe8d6 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, #cc5a00 0%, #ff7a00 100%);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+        
+        .welcome-section {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .welcome-title {
+            color: #cc5a00;
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .welcome-subtitle {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        .balance-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .balance-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .balance-card:hover {
+            transform: translateY(-4px);
+        }
+        
+        .balance-card.icici {
+            border-left: 4px solid #ff7a00;
+        }
+        
+        .balance-card.reward {
+            border-left: 4px solid #28a745;
+        }
+        
+        .balance-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .balance-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-right: 1rem;
+        }
+        
+        .balance-icon.icici {
+            background: linear-gradient(135deg, #ff7a00 0%, #cc5a00 100%);
+            color: white;
+        }
+        
+        .balance-icon.reward {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+        }
+        
+        .balance-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #333;
+            margin: 0;
+        }
+        
+        .balance-amount {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #cc5a00;
+            margin-bottom: 0.5rem;
+        }
+        
+        .balance-subtitle {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .quick-actions {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .quick-actions h3 {
+            color: #cc5a00;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+        
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        
+        .action-btn {
+            background: white;
+            border: 2px solid #e1e5e9;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .action-btn:hover {
+            border-color: #ff7a00;
+            box-shadow: 0 4px 12px rgba(255, 122, 0, 0.2);
+            transform: translateY(-2px);
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .action-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin: 0 auto 1rem;
+        }
+        
+        .action-btn.send .action-icon {
+            background: linear-gradient(135deg, #ff7a00 0%, #cc5a00 100%);
+            color: white;
+        }
+        
+        .action-btn.request .action-icon {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+        }
+        
+        .action-btn.withdraw .action-icon {
+            background: linear-gradient(135deg, #6f42c1 0%, #5a32a3 100%);
+            color: white;
+        }
+        
+        .action-btn.history .action-icon {
+            background: linear-gradient(135deg, #fd7e14 0%, #e55a00 100%);
+            color: white;
+        }
+        
+        .action-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        
+        .action-description {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .recent-transactions {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .recent-transactions h3 {
+            color: #cc5a00;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .transaction-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            transition: background-color 0.2s ease;
+        }
+        
+        .transaction-item:hover {
+            background: #f8f9fa;
+        }
+        
+        .transaction-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            margin-right: 1rem;
+        }
+        
+        .transaction-icon.send {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .transaction-icon.receive {
+            background: #fff3e0;
+            color: #e65100;
+        }
+        
+        .transaction-icon.withdraw {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .transaction-details {
+            flex: 1;
+        }
+        
+        .transaction-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.25rem;
+        }
+        
+        .transaction-date {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .transaction-amount {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .transaction-amount.positive {
+            color: #28a745;
+        }
+        
+        .transaction-amount.negative {
+            color: #dc3545;
+        }
+        
+        .linked-accounts {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .linked-accounts h3 {
+            color: #cc5a00;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+        
+        .account-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        
+        .account-card {
+            border: 2px solid #e1e5e9;
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .account-card:hover {
+            border-color: #ff7a00;
+            box-shadow: 0 4px 12px rgba(255, 122, 0, 0.2);
+        }
+        
+        .account-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .account-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-right: 1rem;
+        }
+        
+        .account-icon.card {
+            background: linear-gradient(135deg, #ff7a00 0%, #cc5a00 100%);
+            color: white;
+        }
+        
+        .account-icon.bank {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+        }
+        
+        .account-title {
+            font-weight: 600;
+            color: #333;
+            margin: 0;
+        }
+        
+        .account-details {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .account-status {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .account-status.verified {
+            background: #fff3e0;
+            color: #e65100;
+        }
+        
+        .account-status.pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+        }
+        
+        .empty-state i {
+            font-size: 3rem;
+            color: #ccc;
+            margin-bottom: 1rem;
+        }
+        
+        .notification-badge {
+            position: relative;
+        }
+        
+        .notification-badge.has-notifications::after {
+            content: '';
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 12px;
+            height: 12px;
+            background: #dc3545;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+        
+        /* Sidebar Styling */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -260px;
+            width: 250px;
+            height: 100%;
+            background-color: #cc5a00;
+            color: white;
+            padding-top: 60px;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 15px 25px;
+            transition: background 0.3s;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 25px;
+            cursor: pointer;
+            color: white;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            display: none;
+            z-index: 999;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+        /* Orange theme for outline primary buttons */
+        .btn-outline-primary {
+            border-color: #ff7a00;
+            color: #ff7a00;
+        }
+        .btn-outline-primary:hover,
+        .btn-outline-primary:focus {
+            background-color: #ff7a00;
+            border-color: #ff7a00;
+            color: #fff;
+        }
+        
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 1rem 0.5rem;
+            }
+            
+            .balance-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .account-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Profile Avatar Styles */
+        .profile-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .profile-initials {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+        
+        .dropdown-header .profile-avatar {
+            width: 40px;
+            height: 40px;
+        }
+        
+        .dropdown-header .profile-initials {
+            font-size: 1rem;
+        }
+    </style>
+    <style>
+        .navbar-center-logo {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+        }
+        /* Crisp white logo using mask based on the exact PNG */
+        .center-logo-mask {
+            height: 64px;
+            width: 180px; /* adjust if you want wider/narrower */
+            background-color: #fff;
+            -webkit-mask-image: url("{% static 'images/icici.png' %}?v=4");
+            mask-image: url("{% static 'images/icici.png' %}?v=4");
+            -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+            -webkit-mask-position: center;
+            mask-position: center;
+            -webkit-mask-size: contain;
+            mask-size: contain;
+        }
+        /* Centered logo in main dashboard content */
+        .dashboard-center-logo { display:flex; justify-content:center; margin: 1rem 0 2rem; }
+        .dashboard-center-logo img { width: 180px; max-width: 60vw; opacity: 0.95; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.15)); }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid position-relative">
+            <span class="hamburger" onclick="toggleMenu()" style="color: white; font-size: 1.5rem; cursor: pointer; margin-right: 1rem;">☰</span>
+            <a class="navbar-brand" href="{% url 'home' %}">{% trans 'ICICI Bank' %}</a>
+            <div class="navbar-nav ms-auto">
+                <div class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="languageDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fas fa-globe me-1"></i> Sprache
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="languageDropdown">
+                        <li><a class="dropdown-item active" href="#" data-lang="de">Deutsch</a></li>
+                        <li><a class="dropdown-item" href="#" data-lang="en">English</a></li>
+                        <li><a class="dropdown-item" href="#" data-lang="es">Español</a></li>
+                    </ul>
+                </div>
+                <div class="nav-item dropdown">
+                    <a class="nav-link" href="#" id="notificationsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fas fa-bell notification-icon"></i>
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-end notification-dropdown" aria-labelledby="notificationsDropdown">
+                        <h6 class="dropdown-header">Benachrichtigungen</h6>
+                        <div class="notification-list" id="notificationList">
+                            <div class="notification-item">
+                                <div class="notification-icon bg-primary">
+                                    <i class="fas fa-info-circle"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <div class="notification-text">Willkommen bei Ihrem neuen ICICI Bank Konto!</div>
+                                    <div class="notification-time">Gerade eben</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item text-center" href="{% url 'notifications_app:list' %}">Alle anzeigen</a>
+                    </div>
+                </div>
+                <div class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <span class="user-avatar">{{ user.first_name|first|upper }}{{ user.last_name|first|upper }}</span>
+                        <span class="d-none d-md-inline">{{ user.get_full_name|default:user.username }}</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                        <li><a class="dropdown-item" href="{% url 'accounts:settings' %}"><i class="fas fa-user me-2"></i>Profil</a></li>
+                        <li><a class="dropdown-item" href="{% url 'wallet:dashboard' %}"><i class="fas fa-wallet me-2"></i>Mein Geldbeutel</a></li>
+                        <li><a class="dropdown-item" href="{% url 'transactions:transaction_history' %}"><i class="fas fa-exchange-alt me-2"></i>Transaktionen</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="{% url 'accounts:logout' %}"><i class="fas fa-sign-out-alt me-2"></i>Abmelden</a></li>
+                    </ul>
+                </div>
+            </div>
+            <a class="navbar-brand" href="{% url 'wallet:dashboard' %}">
+                <i class="fas fa-building-columns me-2"></i>{% trans "ICICI Bank" %}
+            </a>
+            
+            <div class="navbar-nav ms-auto d-flex align-items-center gap-3">
+                <!-- Notifications -->
+                <div class="notification-badge">
+                    <i class="fas fa-bell bell" style="color: white; font-size: 1.2rem; cursor: pointer;"></i>
+                </div>
+                {% include 'partials/notifications_dropdown.html' %}
+                
+                <!-- User Menu -->
+                <div class="dropdown">
+                    <button class="btn btn-outline-light dropdown-toggle d-flex align-items-center" type="button" data-bs-toggle="dropdown">
+                        {% include 'partials/avatar.html' with user=user size=32 extra_class='me-2' %}
+                        <span class="d-none d-md-inline">{{ user.first_name|default:user.username|first|upper }}</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li>
+                            <div class="dropdown-header d-flex align-items-center">
+                                {% include 'partials/avatar.html' with user=user size=40 extra_class='me-2' %}
+                                <div>
+                                    <div class="fw-bold">{{ user.first_name }} {{ user.last_name }}</div>
+                                    <small class="text-muted">{{ user.email }}</small>
+                                </div>
+                            </div>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="{% url 'wallet:dashboard' %}"><i class="fas fa-wallet me-2"></i>Mein Geldbeutel</a></li>
+                        <li><a class="dropdown-item" href="{% url 'accounts:settings' %}"><i class="fas fa-cog me-2"></i>Einstellungen</a></li>
+                        <li><a class="dropdown-item" href="{% url 'accounts:security' %}"><i class="fas fa-shield-alt me-2"></i>Sicherheit</a></li>
+                        <li><a class="dropdown-item" href="#"><i class="fas fa-question-circle me-2"></i>Hilfe</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="{% url 'accounts:logout' %}"><i class="fas fa-sign-out-alt me-2"></i>Abmelden</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <span class="close-btn" onclick="toggleMenu()">×</span>
+        <a href="{% url 'wallet:dashboard' %}"><i class="fas fa-home me-2"></i>Startseite</a>
+        <a href="{% url 'wallet:wallet_dashboard' %}"><i class="fas fa-wallet me-2"></i>Geldbeutel</a>
+        <a href="{% url 'transactions:withdraw' %}"><i class="fas fa-university me-2"></i>Auszahlen</a>
+        <a href="/rewards/"><i class="fas fa-gift me-2"></i>Prämien</a>
+        <a href="{% url 'transactions:transaction_history' %}"><i class="fas fa-history me-2"></i>Transaktionen</a>
+        <a href="{% url 'accounts:chat_page' %}"><i class="fas fa-comments me-2"></i>Chats</a>
+        {% if request.user.is_staff %}
+        <a href="{% url 'accounts:admin_chat_management' %}"><i class="fas fa-headset me-2"></i>Chat-Verwaltung</a>
+        {% endif %}
+        <a href="{% url 'accounts:logout' %}"><i class="fas fa-sign-out-alt me-2"></i>Abmelden</a>
+    </div>
+    <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+    <div class="main-container">
+        <div class="dashboard-center-logo">
+            <img src="{% static 'images/icici.png' %}?v=4" alt="ICICI Bank">
+        </div>
+        <!-- Welcome Section -->
+        <div class="welcome-section">
+            <h1>Willkommen, {{ user.first_name|default:"Kunde" }}!</h1>
+            <p class="text-muted">Ihr Kontoumsatz</p>
+        </div>
+        
+        <!-- Balance Cards -->
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="card balance-card">
+                    <div class="card-body">
+                        <h5 class="card-title">Verfügbares Guthaben</h5>
+                        <h2 class="mb-4">{{ wallet.icici_balance|default:0|currency:current_currency }}</h2>
+                        <div class="d-flex justify-content-between">
+                            <a href="{% url 'transactions:deposit' %}" class="btn btn-primary">Einzahlen</a>
+                            <a href="{% url 'transactions:withdraw' %}" class="btn btn-outline-secondary">Auszahlen</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card rewards-card">
+                    <div class="card-body">
+                        <h5 class="card-title">Prämienpunkte</h5>
+                        <h2 class="mb-4">{{ wallet.reward_balance|default:0 }} <small class="text-muted">Punkte</small></h2>
+                        <a href="{% url 'rewards:dashboard' %}" class="btn btn-outline-success mt-2">Prämien einlösen</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <h3><i class="fas fa-bolt me-2"></i>{% trans 'Schnellzugriff' %}</h3>
+            <div class="action-grid">
+                <a href="{% url 'transactions:withdraw_user' %}" class="action-btn send">
+                    <div class="action-icon">
+                        <i class="fas fa-paper-plane"></i>
+                    </div>
+                    <span>{% trans 'Geld senden' %}</span>
+                </a>
+                <a href="{% url 'transactions:request_money' %}" class="action-btn request">
+                    <div class="action-icon">
+                        <i class="fas fa-hand-holding-usd"></i>
+                    </div>
+                    <span>{% trans 'Geld anfordern' %}</span>
+                </a>
+                <a href="{% url 'transactions:transaction_history' %}" class="action-btn history">
+                    <div class="action-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <span>{% trans 'Transaktionsverlauf' %}</span>
+                    <div class="action-title">{% trans 'Transaktionsverlauf' %}</div>
+                    <div class="action-description">{% trans 'Alle Transaktionen anzeigen' %}</div>
+                </a>
+                {% if request.user.is_staff %}
+                <a href="{% url 'accounts:admin_chat_management' %}" class="action-btn">
+                    <div class="action-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <div class="action-title">{% trans 'Chat-Verwaltung' %}</div>
+                    <div class="action-description">{% trans 'Mitarbeiter zuweisen und Chats verwalten' %}</div>
+                </a>
+                {% endif %}
+            </div>  <!-- Close action-grid -->
+        </div>  <!-- Close quick-actions -->
+        
+        <div class="recent-transactions">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h3><i class="fas fa-exchange-alt me-2"></i>{% trans 'Letzte Transaktionen' %}</h3>
+                <a href="{% url 'transactions:transaction_history' %}" class="btn btn-sm btn-outline-primary">{% trans 'Alle anzeigen' %}</a>
+            </div>
+            
+            {% if transactions %}
+                {% for tx in transactions %}
+                <a href="{% url 'transactions:transaction_detail' tx.id %}" class="transaction-item" style="text-decoration: none; color: inherit;">
+                    <div class="transaction-icon {% if tx.tx_type == 'SEND' %}send{% elif tx.tx_type == 'RECEIVE' %}receive{% else %}withdraw{% endif %}">
+                        <i class="fas fa-{% if tx.tx_type == 'SEND' %}arrow-up{% elif tx.tx_type == 'RECEIVE' %}arrow-down{% else %}minus{% endif %}"></i>
+                    </div>
+                    <div class="transaction-details">
+                        <div class="transaction-title">
+                            {% if tx.tx_type == 'SEND' %}{% trans 'Gesendet' %}
+                            {% elif tx.tx_type == 'RECEIVE' %}{% trans 'Erhalten' %}
+                            {% elif tx.tx_type == 'WITHDRAW' %}{% trans 'Auszahlung' %}
+                            {% else %}{{ tx.tx_type|title }}{% endif %}
+                        </div>
+                        <div class="transaction-date">{{ tx.created_at|date:"d.m.Y H:i" }}</div>
+                    </div>
+                    <div class="transaction-amount {% if tx.tx_type == 'SEND' or tx.tx_type == 'WITHDRAW' %}negative{% else %}positive{% endif %}">
+                        {% if tx.tx_type == 'SEND' or tx.tx_type == 'WITHDRAW' %}-{% else %}+{% endif %}{{ tx.amount|currency:current_currency }}
+                    </div>
+                </a>
+                {% endfor %}
+            {% else %}
+                <div class="empty-state">
+                    <i class="fas fa-exchange-alt fa-3x mb-3" style="color: #ddd;"></i>
+                    <p>{% trans 'Keine Transaktionen gefunden' %}</p>
+                </div>
+            {% endif %}
+        </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Funktion zum Ein- und Ausblenden des Menüs
+        function toggleMenu() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('overlay');
+            sidebar.classList.toggle('active');
+            overlay.style.display = overlay.style.display === 'block' ? 'none' : 'block';
+        }
+        
+        // Benachrichtigungen überprüfen und Badge anzeigen
+        document.addEventListener('DOMContentLoaded', function() {
+            // Sprache für Datumsformatierung einstellen
+            const userLang = 'de-DE';
+            
+            // Benachrichtigungen abrufen
+            fetch('/transactions/notifications/list/')
+                .then(response => response.json())
+                .then(data => {
+                    const unreadCount = data.notifications.filter(n => !n.is_read).length;
+                    const badge = document.querySelector('.notification-badge');
+                    const notificationList = document.getElementById('notificationList');
+                    
+                    // Unbenachrichtigte Benachrichtigungen markieren
+                    if (unreadCount > 0) {
+                        badge.classList.add('has-notifications');
+                        badge.setAttribute('data-count', unreadCount > 9 ? '9+' : unreadCount);
+                    }
+                    
+                    // Benachrichtigungsliste aktualisieren
+                    if (notificationList && data.notifications.length > 0) {
+                        notificationList.innerHTML = ''; // Bestehende Benachrichtigungen löschen
+                        
+                        data.notifications.slice(0, 5).forEach(notification => {
+                            const notificationDate = new Date(notification.timestamp);
+                            const timeAgo = formatTimeAgo(notificationDate);
+                            
+                            const notificationItem = document.createElement('div');
+                            notificationItem.className = `notification-item ${!notification.is_read ? 'unread' : ''}`;
+                            notificationItem.innerHTML = `
+                                <div class="notification-icon ${getNotificationIcon(notification.type)}">
+                                    <i class="${getNotificationIconClass(notification.type)}"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <div class="notification-text">${notification.message}</div>
+                                    <div class="notification-time">${timeAgo}</div>
+                                </div>
+                            `;
+                            notificationList.appendChild(notificationItem);
+                        });
+                    }
+                })
+                .catch(error => {
+                    console.error('Fehler beim Laden der Benachrichtigungen:', error);
+                });
+            
+            // Profilfarben anwenden
+            document.querySelectorAll('.profile-initials[data-avatar-color]').forEach(function(el) {
+                const color = el.getAttribute('data-avatar-color');
+                if (color) { 
+                    el.style.backgroundColor = color;
+                }
+            });
+            
+            // Event-Listener für den "Geld hinzufügen"-Button
+            const addBtn = document.getElementById('addMoneyBtn');
+            if (addBtn) {
+                addBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const proceed = confirm('Um Geld hinzuzufügen, müssen Sie mit dem Administrator sprechen. Klicken Sie auf OK, um den Chat zu öffnen.');
+                    if (proceed) {
+                        const chatUrl = "{% url 'accounts:chat_page' %}?topic=add_money";
+                        window.location.href = chatUrl;
+                    }
+                });
+            }
+            
+            // Hilfsfunktion zur Formatierung des Zeitstempels
+            function formatTimeAgo(date) {
+                const now = new Date();
+                const seconds = Math.floor((now - date) / 1000);
+                
+                const intervals = {
+                    Jahr: 31536000,
+                    Monat: 2592000,
+                    Woche: 604800,
+                    Tag: 86400,
+                    Stunde: 3600,
+                    Minute: 60,
+                    Sekunde: 1
+                };
+                
+                for (const [unit, secondsInUnit] of Object.entries(intervals)) {
+                    const interval = Math.floor(seconds / secondsInUnit);
+                    if (interval >= 1) {
+                        return `Vor ${interval} ${unit}${interval === 1 ? '' : 'n'}`;
+                    }
+                }
+                
+                return 'Gerade eben';
+            }
+            
+            // Hilfsfunktion für Benachrichtigungssymbole
+            function getNotificationIcon(type) {
+                const icons = {
+                    'success': 'success',
+                    'error': 'error',
+                    'info': 'info',
+                    'warning': 'warning'
+                };
+                return icons[type] || 'info';
+            }
+            
+            function getNotificationIconClass(type) {
+                const icons = {
+                    'success': 'fas fa-check-circle',
+                    'error': 'fas fa-exclamation-circle',
+                    'info': 'fas fa-info-circle',
+                    'warning': 'fas fa-exclamation-triangle'
+                };
+                return icons[type] || 'fas fa-info-circle';
+            }
+            
+            // Automatische Aktualisierung der Benachrichtigungen alle 2 Minuten
+            setInterval(() => {
+                // Hier könnte die Benachrichtigungsabfrage wiederholt werden
+                // Auskommentiert, um Serverlast zu vermeiden
+                // fetchNotifications();
+            }, 120000);
+        });
+    </script>
+    
+    <!-- Include Footer -->
+    {% include 'partials/footer.html' %}
+</html>

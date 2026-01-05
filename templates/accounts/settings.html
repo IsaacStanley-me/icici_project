@@ -1,0 +1,571 @@
+{% load static %}
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE|default:'en' }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontoeinstellungen - ICICI Bank</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f5f7fa;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, #cc5a00 0%, #ff7a00 100%);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .settings-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        
+        .settings-sidebar {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 0;
+            margin-bottom: 2rem;
+        }
+        
+        .settings-sidebar .nav-link {
+            color: #333;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #f0f0f0;
+            transition: all 0.3s ease;
+        }
+        
+        .settings-sidebar .nav-link:hover,
+        .settings-sidebar .nav-link.active {
+            background-color: #fff5ec;
+            color: #cc5a00;
+            border-left: 4px solid #ff7a00;
+        }
+        
+        .settings-content {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 2rem;
+        }
+        
+        .section-title {
+            color: #cc5a00;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-control {
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: #ff7a00;
+            box-shadow: 0 0 0 0.2rem rgba(255, 122, 0, 0.25);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #ff7a00 0%, #cc5a00 100%);
+            border: none;
+            border-radius: 8px;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 122, 0, 0.3);
+        }
+        
+        .security-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border: 1px solid #e1e5e9;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            background: #f9f9f9;
+        }
+        
+        .security-item .info h6 {
+            margin: 0;
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .security-item .info p {
+            margin: 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .status-verified {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .notification-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .notification-item:last-child {
+            border-bottom: none;
+        }
+        
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+        
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .slider {
+            background-color: #ff7a00;
+        }
+        
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+        
+        /* Profile Picture Styles */
+        .profile-avatar-large {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid #e1e5e9;
+        }
+        
+        .profile-img-large {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .profile-initials-large {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        
+        .profile-picture-section {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid #e1e5e9;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{% url 'wallet:dashboard' %}">
+                <i class="fas fa-arrow-left me-2"></i>
+Kontoeinstellungen
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="{% url 'wallet:dashboard' %}">
+                    <i class="fas fa-home me-1"></i> Dashboard
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="settings-container">
+        {% if messages %}
+        <div class="alert" role="alert" style="margin: 0 0 1rem; color: #0f5132; background: #d1e7dd; border: 1px solid #badbcc; border-radius: 8px; padding: 10px 12px;">
+          <ul style="margin: 0; padding-left: 18px;">
+            {% for message in messages %}
+              <li>{{ message }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3">
+                <div class="settings-sidebar">
+                    <ul class="nav nav-pills flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#profile" data-bs-toggle="tab">
+                                <i class="fas fa-user me-2"></i> Profil
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#security" data-bs-toggle="tab">
+                                <i class="fas fa-shield-alt me-2"></i> Sicherheit
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#notifications" data-bs-toggle="tab">
+                                <i class="fas fa-bell me-2"></i> Benachrichtigungen
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#privacy" data-bs-toggle="tab">
+                                <i class="fas fa-lock me-2"></i> Datenschutz
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#preferences" data-bs-toggle="tab">
+                                <i class="fas fa-cog me-2"></i> Einstellungen
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="col-md-9">
+                <div class="settings-content">
+                    <div class="tab-content">
+                        <!-- Profile Tab -->
+                        <div class="tab-pane fade show active" id="profile">
+                            <h3 class="section-title">Profilinformationen</h3>
+                            
+                            <!-- Profile Picture Section -->
+                            <div class="profile-picture-section mb-4">
+                                <h5><i class="fas fa-camera me-2"></i>Profilbild</h5>
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="profile-avatar-large">
+                                        {% if user.profile_picture %}
+                                            <img src="{{ user.profile_picture.url }}" alt="Profilbild" class="profile-img-large">
+                                        {% else %}
+                                            <div class="profile-initials-large" data-bg="{{ user.get_avatar_color }}">
+                                                {{ user.get_initials }}
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                    <div>
+                                        <button type="button" class="btn btn-outline-primary" onclick="document.getElementById('profilePictureInput').click()">
+                                            <i class="fas fa-camera me-2"></i>Foto ändern
+                                        </button>
+                                        <input type="file" id="profilePictureInput" name="profile_picture" accept="image/*" style="display: none;" onchange="previewProfilePicture(this)" form="settingsForm">
+                                        <p class="text-muted small mt-2">JPG, PNG oder GIF. Maximale Größe 5 MB.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <form method="POST" enctype="multipart/form-data" id="settingsForm">
+                                {% csrf_token %}
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label">Vorname</label>
+                                            <input type="text" class="form-control" name="first_name" value="{{ user.first_name }}">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label">Nachname</label>
+                                            <input type="text" class="form-control" name="last_name" value="{{ user.last_name }}">
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">E-Mail-Adresse</label>
+                                    <input type="email" class="form-control" value="{{ user.email }}" readonly>
+                                    <small class="text-muted">E-Mail kann nicht geändert werden</small>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Telefonnummer</label>
+                                    <input type="tel" class="form-control" name="phone" value="{{ user.phone }}">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Geburtsdatum</label>
+                                    <input type="date" class="form-control" name="date_of_birth" value="{{ user.profile.date_of_birth|date:'Y-m-d' }}">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Adresse</label>
+                                    <textarea class="form-control" name="address" rows="3">{{ user.profile.address }}</textarea>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save me-2"></i> Änderungen speichern
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Security Tab -->
+                        <div class="tab-pane fade" id="security">
+                            <h3 class="section-title">Sicherheitseinstellungen</h3>
+                            
+                            <div class="security-item">
+                                <div class="info">
+                                    <h6>Passwort</h6>
+                                    <p>Zuletzt geändert: Nie</p>
+                                </div>
+                                <button class="btn btn-outline-primary btn-sm">Ändern</button>
+                            </div>
+                            
+                            <div class="security-item">
+                                <div class="info">
+                                    <h6>Telefonverifizierung</h6>
+                                    <p>Telefon: {{ user.phone|default:"Nicht festgelegt" }}</p>
+                                </div>
+                                <span class="status-badge {% if user.phone_verified %}status-verified{% else %}status-pending{% endif %}">
+                                    {% if user.phone_verified %}Verifiziert{% else %}Ausstehend{% endif %}
+                                </span>
+                            </div>
+                            
+                            <div class="security-item">
+                                <div class="info">
+                                    <h6>Zwei-Faktor-Authentifizierung</h6>
+                                    <p>Fügen Sie eine zusätzliche Sicherheitsebene hinzu</p>
+                                </div>
+                                <button class="btn btn-outline-primary btn-sm">Aktivieren</button>
+                            </div>
+                            
+                            <div class="security-item">
+                                <div class="info">
+                                    <h6>Anmeldeaktivität</h6>
+                                    <p>Letzte Anmeldeversuche anzeigen</p>
+                                </div>
+                                <button class="btn btn-outline-primary btn-sm">Anzeigen</button>
+                            </div>
+                        </div>
+
+                        <!-- Notifications Tab -->
+                        <div class="tab-pane fade" id="notifications">
+                            <h3 class="section-title">Benachrichtigungseinstellungen</h3>
+                            
+                            <div class="notification-item">
+                                <div>
+                                    <h6>E-Mail-Benachrichtigungen</h6>
+                                    <p>E-Mail-Benachrichtigungen erhalten</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="notification-item">
+                                <div>
+                                    <h6>SMS-Benachrichtigungen</h6>
+                                    <p>SMS-Benachrichtigungen erhalten</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="notification-item">
+                                <div>
+                                    <h6>Transaktionsbenachrichtigungen</h6>
+                                    <p>Benachrichtigungen für Transaktionen erhalten</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="notification-item">
+                                <div>
+                                    <h6>Sicherheitsbenachrichtigungen</h6>
+                                    <p>Benachrichtigungen für Sicherheitsereignisse erhalten</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Privacy Tab -->
+                        <div class="tab-pane fade" id="privacy">
+                            <h3 class="section-title">Datenschutzeinstellungen</h3>
+                            
+                            <div class="notification-item">
+                                <div>
+                                    <h6>Profil-Sichtbarkeit</h6>
+                                    <p>Wer kann Ihr Profil sehen</p>
+                                </div>
+                                <select class="form-select" style="width: auto;">
+                                    <option>Öffentlich</option>
+                                    <option>Nur Freunde</option>
+                                    <option>Privat</option>
+                                </select>
+                            </div>
+                            
+                            <div class="notification-item">
+                                <div>
+                                    <h6>Datenfreigabe</h6>
+                                    <p>Steuern Sie die Freigabe Ihrer Daten</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="notification-item">
+                                <div>
+                                    <h6>Standortdienste</h6>
+                                    <p>Standortdienste aktivieren</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Preferences Tab -->
+                        <div class="tab-pane fade" id="preferences">
+                            <h3 class="section-title">Kontoeinstellungen</h3>
+                            <form method="post">
+                                {% csrf_token %}
+
+                                <div class="form-group">
+                                    <label class="form-label">Währung</label>
+                                    <select class="form-select" name="currency">
+                                        <option value="EUR" {% if current_currency == 'EUR' %}selected{% endif %}>Euro (€)</option>
+                                        <option value="USD" {% if current_currency == 'USD' %}selected{% endif %}>US-Dollar ($)</option>
+                                        <option value="GBP" {% if current_currency == 'GBP' %}selected{% endif %}>Britisches Pfund (£)</option>
+                                        <option value="CHF" {% if current_currency == 'CHF' %}selected{% endif %}>Schweizer Franken (CHF)</option>
+                                        <option value="JPY" {% if current_currency == 'JPY' %}selected{% endif %}>Japanischer Yen (¥)</option>
+                                        <option value="CAD" {% if current_currency == 'CAD' %}selected{% endif %}>Kanadischer Dollar (C$)</option>
+                                        <option value="AUD" {% if current_currency == 'AUD' %}selected{% endif %}>Australischer Dollar (A$)</option>
+                                        <option value="CNY" {% if current_currency == 'CNY' %}selected{% endif %}>Chinesischer Yuan (¥)</option>
+                                        <option value="INR" {% if current_currency == 'INR' %}selected{% endif %}>Indische Rupie (₹)</option>
+                                        <option value="SGD" {% if current_currency == 'SGD' %}selected{% endif %}>Singapur-Dollar (S$)</option>
+                                        <option value="NZD" {% if current_currency == 'NZD' %}selected{% endif %}>Neuseeland-Dollar (NZ$)</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Sprache</label>
+                                    <select class="form-select" name="language">
+                                        <option value="en">Englisch</option>
+                                        <option value="de" {% if user.preferred_language == 'de' %}selected{% endif %}>Deutsch</option>
+                                    </select>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save me-2"></i> Einstellungen speichern
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function previewProfilePicture(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    const avatarPreview = document.querySelector('.profile-avatar-large');
+                    avatarPreview.innerHTML = `<img src="${e.target.result}" alt="Profile Preview" class="profile-img-large">`;
+                    
+                    // File input is directly associated with the form via the 'form' attribute; no hidden input needed.
+                };
+                
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        // Apply background colors set via data-bg to avoid inline CSS template expressions
+        document.addEventListener('DOMContentLoaded', function(){
+            document.querySelectorAll('[data-bg]').forEach(function(el){
+                const color = el.getAttribute('data-bg');
+                if (color) {
+                    el.style.backgroundColor = color;
+                }
+            });
+        });
+    </script>
+    
+    <!-- Include Footer -->
+    {% include 'partials/footer.html' %}
+</body>
+</html>

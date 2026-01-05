@@ -1,0 +1,510 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konto erstellen - ICICI Bank</title>
+    <link rel="stylesheet" href="{% static 'css/signup.css' %}">
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f7f9fc;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .paypal-header {
+            background: linear-gradient(135deg, #cc5a00 0%, #ff7a00 100%);
+            padding: 1rem 0;
+            text-align: center;
+        }
+        
+        .paypal-logo img {
+            height: 40px;
+            width: auto;
+            filter: drop-shadow(0 1px 2px rgba(0,0,0,0.2));
+        }
+        
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .country-language-section {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .country-language-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .country-language-header h1 {
+            color: #cc5a00;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .country-language-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        .country-language-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 1rem;
+            background-color: white;
+            cursor: pointer;
+        }
+        
+        .form-group select:focus {
+            outline: none;
+            border-color: #ff7a00;
+            box-shadow: 0 0 0 3px rgba(255, 122, 0, 0.15);
+        }
+        
+        .account-type-section {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .account-type-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .account-type-header h2 {
+            color: #cc5a00;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .account-type-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .account-type-card {
+            border: 2px solid #e1e5e9;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .account-type-card:hover {
+            border-color: #ff7a00;
+            box-shadow: 0 4px 15px rgba(255, 122, 0, 0.2);
+        }
+        
+        .account-type-card.selected {
+            border-color: #ff7a00;
+            background-color: #fff5ec;
+        }
+        
+        .account-type-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .account-type-card h3 {
+            color: #cc5a00;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .account-type-card p {
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .account-type-features {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+            font-size: 0.85rem;
+        }
+        
+        .account-type-features li {
+            padding: 0.3rem 0;
+            color: #333;
+        }
+        
+        .account-type-features li:before {
+            content: "✓";
+            color: #4caf50;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+        
+        .continue-btn {
+            background: linear-gradient(135deg, #ff7a00 0%, #cc5a00 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            width: 100%;
+            max-width: 300px;
+            margin: 0 auto;
+            display: block;
+        }
+        
+        .continue-btn:hover {
+            box-shadow: 0 6px 16px rgba(204, 90, 0, 0.25);
+        }
+        
+        .continue-btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .login-link {
+            text-align: center;
+            margin-top: 2rem;
+        }
+        
+        .login-link a {
+            color: #ff7a00;
+            text-decoration: none;
+        }
+        
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+        
+        .language-preview {
+            background-color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="paypal-header">
+        <div class="paypal-logo">
+            <span class="pay">Pay</span><span class="pal">Pal</span>
+        </div>
+    </div>
+    
+    <div class="main-container">
+        <div class="country-language-section">
+            <div class="country-language-header">
+                <h1>Konto erstellen</h1>
+                <p>Wählen Sie Ihr Land und Ihre bevorzugte Sprache</p>
+            </div>
+            
+            <div class="country-language-grid">
+                <div class="form-group">
+                    <label for="country">{{ t.country_region }}</label>
+                    <select id="country" name="country" onchange="updateLanguage()">
+                        <option value="US">🇺🇸 United States</option>
+                        <option value="CA">🇨🇦 Canada</option>
+                        <option value="GB">🇬🇧 United Kingdom</option>
+                        <option value="DE">🇩🇪 Germany</option>
+                        <option value="FR">🇫🇷 France</option>
+                        <option value="ES">🇪🇸 Spain</option>
+                        <option value="IT">🇮🇹 Italy</option>
+                        <option value="AU">🇦🇺 Australia</option>
+                        <option value="JP">🇯🇵 Japan</option>
+                        <option value="BR">🇧🇷 Brazil</option>
+                        <option value="MX">🇲🇽 Mexico</option>
+                        <option value="IN">🇮🇳 India</option>
+                        <option value="CN">🇨🇳 China</option>
+                        <option value="NL">🇳🇱 Netherlands</option>
+                        <option value="BE">🇧🇪 Belgium</option>
+                        <option value="CH">🇨🇭 Switzerland</option>
+                        <option value="TW">🇹🇼 Taiwan</option>
+                        <option value="TH">🇹🇭 Thailand</option>
+                        <option value="MY">🇲🇾 Malaysia</option>
+                        <option value="ID">🇮🇩 Indonesien</option>
+                        <option value="PH">🇵🇭 Philippinen</option>
+                        <option value="VN">🇻🇳 Vietnam</option>
+                        <option value="AR">🇦🇷 Argentinien</option>
+                        <option value="CL">🇨🇱 Chile</option>
+                        <option value="CO">🇨🇴 Kolumbien</option>
+                        <option value="PE">🇵🇪 Peru</option>
+                        <option value="ZA">🇿🇦 Südafrika</option>
+                        <option value="EG">🇪🇬 Ägypten</option>
+                        <option value="NG">🇳🇬 Nigeria</option>
+                        <option value="KE">🇰🇪 Kenia</option>
+                        <option value="IL">🇮🇱 Israel</option>
+                        <option value="AE">🇦🇪 Vereinigte Arabische Emirate</option>
+                        <option value="SA">🇸🇦 Saudi-Arabien</option>
+                        <option value="TR">🇹🇷 Türkei</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="language-preview" id="languagePreview">
+                <strong>Ausgewählt:</strong> Vereinigte Staaten
+            </div>
+        </div>
+        
+        <div class="account-type-section">
+            <div class="account-type-header">
+                <h2>Kontotyp auswählen</h2>
+                <p>Wählen Sie das Konto, das Ihren Anforderungen entspricht</p>
+            </div>
+            
+            <form method="POST" id="accountTypeForm">
+                {% csrf_token %}
+                <div class="account-type-cards">
+                    <div class="account-type-card" data-type="personal" onclick="selectAccountType('personal')">
+                        <div class="account-type-icon">👤</div>
+                        <h3>Privates Konto</h3>
+                        <p>Zum Online-Shopping und zum Senden von Geld an Freunde und Familie</p>
+                        <ul class="account-type-features">
+                            <li>Weltweit online einkaufen</li>
+                            <li>Geld senden und empfangen</li>
+                            <li>Cashback-Prämien erhalten</li>
+                            <li>Bankkonten und Karten verknüpfen</li>
+                        </ul>
+                        <input type="radio" name="account_type" value="personal" style="display: none;">
+                    </div>
+                    
+                    <div class="account-type-card" data-type="business" onclick="selectAccountType('business')">
+                        <div class="account-type-icon">🏢</div>
+                        <h3>Geschäftskonto</h3>
+                        <p>Für Unternehmen, die Zahlungen annehmen und online verkaufen möchten</p>
+                        <ul class="account-type-features">
+                            <li>Kreditkarten und PayPal akzeptieren</li>
+                            <li>Weltweit Zahlungen erhalten</li>
+                            <li>Geschäftstools und Berichte</li>
+                            <li>Kundensupport</li>
+                        </ul>
+                        <input type="radio" name="account_type" value="business" style="display: none;">
+                    </div>
+                </div>
+                
+                <button type="submit" class="continue-btn" id="continueBtn" disabled>
+                    Fortfahren
+                </button>
+            </form>
+            
+            <div class="login-link">
+                <p>Sie haben bereits ein Konto? <a href="{% url 'login' %}">Hier anmelden</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const countryLanguageMap = {
+            'US': { language: 'Englisch', code: 'en' },
+            'GB': { language: 'Englisch (UK)', code: 'en_GB' },
+            'DE': { language: 'Deutsch', code: 'de' },
+            'AT': { language: 'Deutsch (Österreich)', code: 'de_AT' },
+            'CH': { language: 'Deutsch (Schweiz)', code: 'de_CH' },
+            'FR': { language: 'Französisch', code: 'fr' },
+            'ES': { language: 'Spanisch', code: 'es' },
+            'IT': { language: 'Italienisch', code: 'it' },
+            'JP': { language: 'Japanisch', code: 'ja' },
+            'CN': { language: 'Chinesisch', code: 'zh_CN' },
+            'IN': { language: 'Hindi', code: 'hi' }
+            'SE': { language: 'Svenska', code: 'sv' },
+            'NO': { language: 'Norsk', code: 'no' },
+            'DK': { language: 'Dansk', code: 'da' },
+            'FI': { language: 'Suomi', code: 'fi' },
+            'PL': { language: 'Polski', code: 'pl' },
+            'RU': { language: 'Русский', code: 'ru' },
+            'KR': { language: '한국어', code: 'ko' },
+            'SG': { language: 'English', code: 'en' },
+            'HK': { language: 'English', code: 'en' },
+            'TW': { language: '中文', code: 'zh' },
+            'TH': { language: 'ไทย', code: 'th' },
+            'MY': { language: 'English', code: 'en' },
+            'ID': { language: 'Bahasa Indonesia', code: 'id' },
+            'PH': { language: 'English', code: 'en' },
+            'VN': { language: 'Tiếng Việt', code: 'vi' },
+            'AR': { language: 'Español', code: 'es' },
+            'CL': { language: 'Español', code: 'es' },
+            'CO': { language: 'Español', code: 'es' },
+            'PE': { language: 'Español', code: 'es' },
+            'ZA': { language: 'English', code: 'en' },
+            'EG': { language: 'العربية', code: 'ar' },
+            'NG': { language: 'English', code: 'en' },
+            'KE': { language: 'English', code: 'en' },
+            'IL': { language: 'עברית', code: 'he' },
+            'AE': { language: 'العربية', code: 'ar' },
+            'SA': { language: 'العربية', code: 'ar' },
+            'TR': { language: 'Türkçe', code: 'tr' }
+        };
+        
+        const countryNames = {
+            'US': 'United States',
+            'CA': 'Canada',
+            'GB': 'United Kingdom',
+            'DE': 'Germany',
+            'FR': 'France',
+            'ES': 'Spain',
+            'IT': 'Italy',
+            'AU': 'Australia',
+            'JP': 'Japan',
+            'BR': 'Brazil',
+            'MX': 'Mexico',
+            'IN': 'India',
+            'CN': 'China',
+            'NL': 'Netherlands',
+            'BE': 'Belgium',
+            'CH': 'Switzerland',
+            'AT': 'Austria',
+            'SE': 'Sweden',
+            'NO': 'Norway',
+            'DK': 'Denmark',
+            'FI': 'Finland',
+            'PL': 'Poland',
+            'RU': 'Russia',
+            'KR': 'South Korea',
+            'SG': 'Singapore',
+            'HK': 'Hong Kong',
+            'TW': 'Taiwan',
+            'TH': 'Thailand',
+            'MY': 'Malaysia',
+            'ID': 'Indonesia',
+            'PH': 'Philippines',
+            'VN': 'Vietnam',
+            'AR': 'Argentina',
+            'CL': 'Chile',
+            'CO': 'Colombia',
+            'PE': 'Peru',
+            'ZA': 'South Africa',
+            'EG': 'Egypt',
+            'NG': 'Nigeria',
+            'KE': 'Kenya',
+            'IL': 'Israel',
+            'AE': 'UAE',
+            'SA': 'Saudi Arabia',
+            'TR': 'Turkey'
+        };
+        
+        function updateLanguage() {
+            const countrySelect = document.getElementById('country');
+            const languagePreview = document.getElementById('languagePreview');
+            const continueBtn = document.getElementById('continueBtn');
+            
+            const selectedCountry = countrySelect.value;
+            const languageInfo = countryLanguageMap[selectedCountry];
+            const countryName = countryNames[selectedCountry];
+            
+            // Update preview
+            languagePreview.innerHTML = `<strong>{{ t.selected }}:</strong> ${countryName}`;
+            
+            // Check if account type is also selected
+            const selectedRadio = document.querySelector('input[name="account_type"]:checked');
+            if (selectedRadio) {
+                continueBtn.disabled = false;
+            }
+        }
+        
+        function selectAccountType(type) {
+            const cards = document.querySelectorAll('.account-type-card');
+            const continueBtn = document.getElementById('continueBtn');
+            const countrySelect = document.getElementById('country');
+            
+            // Remove selected class from all cards
+            cards.forEach(c => c.classList.remove('selected'));
+            
+            // Add selected class to clicked card
+            const selectedCard = document.querySelector(`[data-type="${type}"]`);
+            selectedCard.classList.add('selected');
+            
+            // Check the radio button
+            const radio = selectedCard.querySelector('input[type="radio"]');
+            radio.checked = true;
+            
+            // Check if all required fields are filled
+            const country = countrySelect.value;
+            
+            if (country) {
+                continueBtn.disabled = false;
+            } else {
+                continueBtn.disabled = true;
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('accountTypeForm');
+            const continueBtn = document.getElementById('continueBtn');
+            const countrySelect = document.getElementById('country');
+            
+            // Handle form submission
+            form.addEventListener('submit', function(e) {
+                const selectedRadio = form.querySelector('input[name="account_type"]:checked');
+                const country = countrySelect.value;
+                
+                if (!selectedRadio) {
+                    e.preventDefault();
+                    alert('Please select an account type');
+                    return false;
+                }
+                
+                if (!country) {
+                    e.preventDefault();
+                    alert('Please select a country');
+                    return false;
+                }
+                
+                // Form is valid, let it submit naturally
+                console.log('Form submitting with:', { account_type: selectedRadio.value, country });
+            });
+            
+            // Enable continue button only when all fields are filled
+            function checkFormCompletion() {
+                const selectedRadio = form.querySelector('input[name="account_type"]:checked');
+                const country = countrySelect.value;
+                
+                if (selectedRadio && country) {
+                    continueBtn.disabled = false;
+                } else {
+                    continueBtn.disabled = true;
+                }
+            }
+            
+            // Check form completion on any change
+            form.addEventListener('change', checkFormCompletion);
+            countrySelect.addEventListener('change', checkFormCompletion);
+        });
+    </script>
+</body>
+</html>

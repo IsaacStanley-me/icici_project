@@ -1,0 +1,499 @@
+{% load static %}
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sicherheitszentrum - ICICI Bank</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f5f7fa;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, #cc5a00 0%, #ff7a00 100%);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .security-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        
+        .security-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+        
+        .security-header {
+            background: linear-gradient(135deg, #ff7a00 0%, #cc5a00 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .security-header h1 {
+            margin: 0;
+            font-size: 2rem;
+            font-weight: 600;
+        }
+        
+        .security-header p {
+            margin: 0.5rem 0 0 0;
+            opacity: 0.9;
+        }
+        
+        .security-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            border-bottom: 1px solid #f0f0f0;
+            transition: background-color 0.3s ease;
+        }
+        
+        .security-item:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .security-item:last-child {
+            border-bottom: none;
+        }
+        
+        .security-info h5 {
+            margin: 0 0 0.5rem 0;
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .security-info p {
+            margin: 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .security-status {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .status-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .status-enabled {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .status-disabled {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 30px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 30px;
+        }
+        
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .slider {
+            background-color: #ff7a00;
+        }
+        
+        input:checked + .slider:before {
+            transform: translateX(30px);
+        }
+        
+        .activity-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .activity-login {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .activity-logout {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        .activity-transaction {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        .activity-security {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .activity-info h6 {
+            margin: 0 0 0.25rem 0;
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .activity-info p {
+            margin: 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .activity-time {
+            margin-left: auto;
+            color: #999;
+            font-size: 0.8rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #ff7a00 0%, #cc5a00 100%);
+            border: none;
+            border-radius: 8px;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+        }
+        
+        .btn-outline-primary {
+            border-color: #ff7a00;
+            color: #ff7a00;
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: #ff7a00;
+            border-color: #ff7a00;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{% url 'wallet:dashboard' %}">
+                <i class="fas fa-arrow-left me-2"></i>
+Sicherheitszentrum
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="{% url 'wallet:dashboard' %}">
+                    <i class="fas fa-home me-1"></i> Dashboard
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="security-container">
+        <!-- Security Header -->
+        <div class="security-card">
+            <div class="security-header">
+                <h1><i class="fas fa-shield-alt me-2"></i>Sicherheitszentrum</h1>
+                <p>Verwalten Sie Ihre Kontosicherheitseinstellungen und überwachen Sie die Aktivitäten</p>
+            </div>
+        </div>
+
+        <!-- Security Settings -->
+        <div class="security-card">
+            <div class="card-header bg-light">
+                <h5 class="mb-0"><i class="fas fa-cog me-2"></i>Sicherheitseinstellungen</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="security-item">
+                    <div class="security-info">
+                        <h5>Passwort</h5>
+                        <p>Zuletzt geändert: Nie</p>
+                    </div>
+                    <div class="security-status">
+                        <span class="status-badge status-enabled">Sicher</span>
+                        <a class="btn btn-outline-primary btn-sm" href="{% url 'accounts:change_password' %}">Ändern</a>
+                    </div>
+                </div>
+                
+                <div class="security-item">
+                    <div class="security-info">
+                        <h5>Zwei-Faktor-Authentifizierung</h5>
+                        <p>Fügen Sie Ihrem Konto eine zusätzliche Sicherheitsebene hinzu</p>
+                    </div>
+                    <div class="security-status">
+                        <span id="twofaStatus" class="status-badge status-disabled">Deaktiviert</span>
+                        <button id="twofaToggle" class="btn btn-outline-primary btn-sm" type="button">Aktivieren</button>
+                    </div>
+                </div>
+                
+                <div class="security-item">
+                    <div class="security-info">
+                        <h5>Telefonverifizierung</h5>
+                        <p>Telefon: {{ user.phone|default:"Nicht festgelegt" }}</p>
+                    </div>
+                    <div class="security-status">
+                        <span class="status-badge {% if user.phone_verified %}status-enabled{% else %}status-pending{% endif %}">
+                            {% if user.phone_verified %}Verifiziert{% else %}Ausstehend{% endif %}
+                        </span>
+                        {% if not user.phone_verified %}
+                        <form action="{% url 'accounts:verify_phone_quick' %}" method="post" style="display:inline;">
+                            {% csrf_token %}
+                            <button class="btn btn-outline-primary btn-sm" type="submit">Verifizieren</button>
+                        </form>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div class="security-item">
+                    <div class="security-info">
+                        <h5>E-Mail-Benachrichtigungen</h5>
+                        <p>Benachrichtigungen zu Sicherheitsereignissen erhalten</p>
+                    </div>
+                    <div class="security-status">
+                        <span class="status-badge status-enabled">Enabled</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="security-item">
+                    <div class="security-info">
+                        <h5>SMS-Benachrichtigungen</h5>
+                        <p>Wichtige Ereignisse per SMS benachrichtigt werden</p>
+                    </div>
+                    <div class="security-status">
+                        <span class="status-badge status-enabled">Enabled</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="security-item">
+                    <div class="security-info">
+                        <h5>Anmeldebenachrichtigungen</h5>
+                        <p>Benachrichtigung bei Anmeldungen an Ihrem Konto erhalten</p>
+                    </div>
+                    <div class="security-status">
+                        <span class="status-badge status-enabled">Enabled</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="security-card">
+            <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fas fa-history me-2"></i>Letzte Aktivitäten</h5>
+                <a class="btn btn-outline-primary btn-sm" href="{% url 'accounts:security_activity' %}">Alle anzeigen</a>
+            </div>
+            <div class="card-body p-0">
+                <div class="activity-item">
+                    <div class="activity-icon activity-login">
+                        <i class="fas fa-sign-in-alt"></i>
+                    </div>
+                    <div class="activity-info">
+                        <h6>Erfolgreiche Anmeldung</h6>
+                        <p>Angemeldet von Chrome unter Windows</p>
+                    </div>
+                    <div class="activity-time">Vor 2 Minuten</div>
+                </div>
+                
+                <div class="activity-item">
+                    <div class="activity-icon activity-transaction">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="activity-info">
+                        <h6>Transaktion abgeschlossen</h6>
+                        <p>50,00 € an john@example.com gesendet</p>
+                    </div>
+                    <div class="activity-time">Vor 1 Stunde</div>
+                </div>
+                
+                <div class="activity-item">
+                    <div class="activity-icon activity-security">
+                        <i class="fas fa-key"></i>
+                    </div>
+                    <div class="activity-info">
+                        <h6>Passwort geändert</h6>
+                        <p>Passwort wurde erfolgreich aktualisiert</p>
+                    </div>
+                    <div class="activity-time">Vor 2 Tagen</div>
+                </div>
+                
+                <div class="activity-item">
+                    <div class="activity-icon activity-login">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div class="activity-info">
+                        <h6>Mobile Anmeldung</h6>
+                        <p>Angemeldet über die ICICI Mobile App</p>
+                    </div>
+                    <div class="activity-time">Vor 3 Tagen</div>
+                </div>
+                
+                <div class="activity-item">
+                    <div class="activity-icon activity-transaction">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <div class="activity-info">
+                        <h6>Karte hinzugefügt</h6>
+                        <p>Neue Visa-Karte, die auf 1234 endet, wurde hinzugefügt</p>
+                    </div>
+                    <div class="activity-time">Vor 1 Woche</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Security Tips -->
+        <div class="security-card">
+            <div class="card-header bg-light">
+                <h5 class="mb-0"><i class="fas fa-lightbulb me-2"></i>Sicherheitstipps</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="d-flex mb-3">
+                            <i class="fas fa-check-circle text-success me-3 mt-1"></i>
+                            <div>
+                                <h6>Verwenden Sie ein sicheres Passwort</h6>
+                                <p class="text-muted">Kombinieren Sie Buchstaben, Zahlen und Sonderzeichen für mehr Sicherheit.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex mb-3">
+                            <i class="fas fa-check-circle text-success me-3 mt-1"></i>
+                            <div>
+                                <h6>Aktivieren Sie die Zwei-Faktor-Authentifizierung</h6>
+                                <p class="text-muted">Fügen Sie Ihrem Konto eine zusätzliche Sicherheitsebene hinzu.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex mb-3">
+                            <i class="fas fa-check-circle text-success me-3 mt-1"></i>
+                            <div>
+                                <h6>Halten Sie Ihre Geräte auf dem neuesten Stand</h6>
+                                <p class="text-muted">Aktualisieren Sie regelmäßig Ihr Betriebssystem und Ihre Anwendungen.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="d-flex mb-3">
+                            <i class="fas fa-check-circle text-success me-3 mt-1"></i>
+                            <div>
+                                <h5>Benötigen Sie Hilfe?</h5>
+                                <p class="text-muted">Kontaktieren Sie unser Support-Team bei Sicherheitsbedenken.</p>
+                                <a href="{% url 'contact_us' %}" class="btn btn-outline-primary">Support kontaktieren</a>
+                                <h6>Abmelden nach Gebrauch</h6>
+                                <p class="text-muted mb-0">Melden Sie sich immer von gemeinsam genutzten Computern ab</p>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex mb-3">
+                            <i class="fas fa-check-circle text-success me-3 mt-1"></i>
+                            <div>
+                                <h6>Verdächtige Aktivitäten melden</h6>
+                                <p class="text-muted mb-0">Kontaktieren Sie uns sofort, wenn Sie etwas Ungewöhnliches bemerken</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function(){
+        var statusEl = document.getElementById('twofaStatus');
+        var toggleBtn = document.getElementById('twofaToggle');
+        if (!statusEl || !toggleBtn) return;
+        toggleBtn.addEventListener('click', function(){
+          var isEnabled = statusEl.classList.contains('status-enabled');
+          if (isEnabled) {
+            statusEl.classList.remove('status-enabled');
+            statusEl.classList.add('status-disabled');
+            statusEl.textContent = "Deaktiviert";
+            toggleBtn.textContent = "Aktivieren";
+          } else {
+            statusEl.classList.remove('status-disabled');
+            statusEl.classList.add('status-enabled');
+            statusEl.textContent = "Aktiviert";
+            toggleBtn.textContent = "Deaktivieren";
+          }
+        });
+      });
+    </script>
+    
+    <!-- Include Footer -->
+    {% include 'partials/footer.html' %}
+</body>
+</html>
+

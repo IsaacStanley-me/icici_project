@@ -1,0 +1,625 @@
+{% load static %} {% block content %}
+<style>
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg, #fff8f2 0%, #ffebd6 100%);
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+  }
+
+  .wallet-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 20px;
+  }
+
+  .wallet-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .wallet-header h1 {
+    color: #cc5a00;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .wallet-header p {
+    color: #666;
+    font-size: 1.1rem;
+  }
+
+  .balance-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 40px;
+  }
+
+  .balance-card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .balance-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(135deg, #ff7a00 0%, #cc5a00 100%);
+  }
+
+  .balance-card.reward::before {
+    background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+  }
+
+  .balance-card h3 {
+    color: #cc5a00;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .balance-card.reward h3 {
+    color: #ff6b35;
+  }
+
+  .balance-amount {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #111;
+    margin: 20px 0;
+  }
+
+  .balance-card.reward .balance-amount {
+    color: #ff6b35;
+  }
+
+  .balance-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #ff7a00 0%, #cc5a00 100%);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 122, 0, 0.35);
+    color: white;
+    text-decoration: none;
+  }
+
+  .btn-secondary {
+    background: #6c757d;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-secondary:hover {
+    background: #5a6268;
+    transform: translateY(-2px);
+    color: white;
+    text-decoration: none;
+  }
+
+  .cards-section {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    margin-bottom: 30px;
+  }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+  }
+
+  .section-header h2 {
+    color: #cc5a00;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  /* Card grid and boxes styled similar to Bank Accounts page */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+
+  .account-card {
+    border: 2px solid #e1e5e9;
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    background: #fff;
+  }
+
+  .account-card:hover {
+    border-color: #ff7a00;
+    box-shadow: 0 4px 12px rgba(0, 112, 186, 0.15);
+  }
+
+  .account-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+  }
+
+  .account-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    margin-right: 1rem;
+  }
+
+  .account-icon.card {
+    background: linear-gradient(135deg, #ff7a00 0%, #cc5a00 100%);
+    color: white;
+  }
+
+  .account-title {
+    font-weight: 600;
+    color: #333;
+    margin: 0;
+  }
+
+  .account-details {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+  }
+
+  .account-status {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background: #fff3e0;
+    color: #e65100;
+  }
+
+  .no-cards {
+    text-align: center;
+    padding: 40px;
+    color: #666;
+  }
+
+  .no-cards i {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    color: #ccc;
+  }
+
+  /* Popup Modal */
+  .modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+  }
+
+  .modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    width: 450px;
+    max-width: 90vw;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  }
+
+  .modal-content h3 {
+    color: #0070ba;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+  }
+
+  .close-btn {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #666;
+    transition: color 0.3s ease;
+  }
+
+  .close-btn:hover {
+    color: #333;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+    text-align: left;
+  }
+
+  .form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #333;
+    font-weight: 600;
+  }
+
+  input,
+  select {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 8px;
+    border: 2px solid #e1e5e9;
+    font-size: 16px;
+    transition: border-color 0.3s ease;
+  }
+
+  input:focus,
+  select:focus {
+    outline: none;
+    border-color: #ff7a00;
+    box-shadow: 0 0 0 3px rgba(255, 122, 0, 0.1);
+  }
+
+  @media (max-width: 768px) {
+    .wallet-container {
+      padding: 20px 15px;
+    }
+
+    .balance-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .balance-amount {
+      font-size: 2.5rem;
+    }
+
+    .balance-actions {
+      flex-direction: column;
+    }
+
+    .section-header {
+      flex-direction: column;
+      gap: 15px;
+      align-items: flex-start;
+    }
+  }
+</style>
+
+<!-- Ensure Font Awesome and Bootstrap are available for icons, modals, and responsive layout -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+  .navbar {
+    background: linear-gradient(135deg, #cc5a00 0%, #ff7a00 100%);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  }
+  .navbar .navbar-brand,
+  .navbar .nav-link {
+    color: #fff !important;
+  }
+  .navbar .navbar-brand {
+    font-weight: 700;
+    font-size: 1.25rem;
+    text-decoration: none;
+  }
+  .navbar .nav-link i { margin-right: 0.25rem; }
+  /* Layout helpers in case Bootstrap CSS isn't present here */
+  .navbar .container-fluid { display: flex; align-items: center; justify-content: space-between; padding: 0.5rem 1rem; }
+  .navbar .navbar-nav { display: flex; align-items: center; gap: 1rem; }
+  .navbar .nav-link { text-decoration: none; }
+</style>
+
+<!-- Navbar (match bank accounts header) -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="{% url 'wallet:dashboard' %}">
+      <i class="fas fa-arrow-left me-2"></i>
+      Geldbeutel
+    </a>
+    <div class="navbar-nav ms-auto">
+      <a class="nav-link" href="{% url 'wallet:dashboard' %}">
+        <i class="fas fa-home me-1"></i> Startseite
+      </a>
+      <a class="nav-link" href="{% url 'wallet:bank_accounts' %}">
+        <i class="fas fa-university me-1"></i> Bankkonten
+      </a>
+    </div>
+  </div>
+</nav>
+
+<div class="wallet-container">
+  <!-- WALLET HEADER -->
+  <div class="wallet-header">
+    <h1><i class="fas fa-wallet me-3"></i>Mein Geldbeutel</h1>
+    <p>Verwalten Sie Ihre Guthaben und Zahlungsmethoden</p>
+  </div>
+
+  <!-- BALANCE CARDS -->
+  <div class="balance-grid">
+    <div class="balance-card">
+      <h3><i class="fas fa-credit-card"></i>ICICI Bank Guthaben</h3>
+      <div class="balance-amount">${{ wallet.icici_balance|default:"0.00" }}</div>
+      <div class="balance-actions">
+        <a href="{% url 'transactions:withdraw_user' %}" class="btn-primary">
+          <i class="fas fa-paper-plane"></i>Geld senden
+        </a>
+        <button class="btn-secondary" id="addMoneyWalletBtn">
+          <i class="fas fa-plus"></i>Geld einzahlen
+        </button>
+      </div>
+    </div>
+
+    <div class="balance-card reward">
+      <h3><i class="fas fa-gift"></i>Prämienpunkte</h3>
+      <div class="balance-amount">${{ wallet.reward_balance|default:"0.00" }}</div>
+      <div class="balance-actions">
+        <a href="{% url 'transactions:withdraw_user' %}" class="btn-primary">
+          <i class="fas fa-paper-plane"></i>Geld senden
+        </a>
+        <a href="{% url 'rewards:dashboard' %}" class="btn-secondary">
+          <i class="fas fa-gift"></i>Prämien verdienen
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- LINKED CARDS SECTION -->
+  <div class="cards-section">
+    <div class="section-header">
+      <h2><i class="fas fa-credit-card me-2"></i>Verbundene Karten</h2>
+      <button class="btn-primary" id="openModalBtn">
+        <i class="fas fa-plus"></i>Neue Karte hinzufügen
+      </button>
+    </div>
+
+    {% if messages %}
+    <div class="mb-3">
+      {% for message in messages %}
+      <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if cards %}
+      <div class="card-grid">
+        {% for card in cards %}
+        <div class="account-card">
+          <div class="account-header">
+            <div class="account-icon card">
+              <i class="fas fa-credit-card"></i>
+            </div>
+            <h6 class="account-title">{{ card.card_type }}</h6>
+          </div>
+          <div class="account-details">
+            Ending in {{ card.masked_number }}<br>
+            Expires {{ card.expiry_date }}
+          </div>
+          <span class="account-status">Linked</span>
+          <div class="bank-actions" style="margin-top: 1rem; display:flex; gap:.5rem; flex-wrap:wrap;">
+            <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#viewCardModal-{{ card.id }}">
+              <i class="fas fa-eye me-1"></i> Details anzeigen
+            </button>
+            <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#editCardModal-{{ card.id }}">
+              <i class="fas fa-edit me-1"></i> Bearbeiten
+            </button>
+            <form method="post" action="{% url 'wallet:delete_card' card.pk %}" style="display:inline;">
+              {% csrf_token %}
+              <button class="btn btn-outline-danger btn-sm" onclick="return confirm('Diese Karte wirklich entfernen?');">
+                <i class="fas fa-trash me-1"></i> Entfernen
+              </button>
+            </form>
+          </div>
+
+          <!-- View Card Modal -->
+          <div class="modal fade" id="viewCardModal-{{ card.id }}" tabindex="-1">
+            <div class="modal-dialog">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h5 class="modal-title"><i class="fas fa-credit-card me-2"></i>Kartendetails</h5>
+                  <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Schließen"></button>
+                </div>
+                <div class="modal-body">
+                  <div class="mb-2"><strong>Typ:</strong> {{ card.card_type }}</div>
+                  <div class="mb-2"><strong>Nummer:</strong> {{ card.masked_number }}</div>
+                  <div class="mb-2"><strong>Ablaufdatum:</strong> {{ card.expiry_date }}</div>
+                  <div class="mb-2"><strong>Rechnungsadresse:</strong> {{ card.street|default:'-' }}</div>
+                  <div class="mb-2"><strong>Hinzugefügt am:</strong> {{ card.added_at|date:"d.m.Y H:i" }}</div>
+                </div>
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Schließen</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Edit Card Modal -->
+          <div class="modal fade" id="editCardModal-{{ card.id }}" tabindex="-1">
+            <div class="modal-dialog">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h5 class="modal-title"><i class="fas fa-edit me-2"></i>Karte bearbeiten</h5>
+                  <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Schließen"></button>
+                </div>
+                <form method="post" action="{% url 'wallet:upgrade_card' card.pk %}">
+                  {% csrf_token %}
+                  <div class="modal-body">
+                    <div class="mb-3">
+                      <label class="form-label">Ablaufdatum</label>
+                      <input type="text" class="form-control" name="expiry_date" value="{{ card.expiry_date }}" placeholder="MM/YY">
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label">Rechnungsadresse</label>
+                      <input type="text" class="form-control" name="street" value="{{ card.street }}">
+                    </div>
+                  </div>
+                  <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Abbrechen</button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-save me-1"></i> Änderungen speichern</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="no-cards">
+        <i class="fas fa-credit-card"></i>
+        <h4>Keine Karten verknüpft</h4>
+        <p>Fügen Sie eine Karte hinzu, um Zahlungen zu vereinfachen</p>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+<!-- MODAL POPUP -->
+<div class="modal" id="addCardModal">
+  <div class="modal-content">
+    <span class="close-btn" id="closeModalBtn">&times;</span>
+    <h3><i class="fas fa-credit-card me-2"></i>Neue Karte hinzufügen</h3>
+    <form method="POST" action="{% url 'wallet:add_card' %}">
+      {% csrf_token %}
+      <div class="form-group">
+        <label for="id_card_type">Kartentyp</label>
+        {{ form.card_type }}
+      </div>
+      <div class="form-group">
+        <label for="id_card_number">Kartennummer</label>
+        {{ form.card_number }}
+      </div>
+      <div class="form-group">
+        <label for="id_expiry_date">Ablaufdatum</label>
+        {{ form.expiry_date }}
+      </div>
+      <div class="form-group">
+        <label for="id_security_code" id="securityCodeLabel">Sicherheitscode (CVV/CVC)</label>
+        {{ form.security_code }}
+      </div>
+      <div class="form-group">
+        <label for="id_street">Rechnungsadresse</label>
+        {{ form.street }}
+      </div>
+      <button type="submit" class="btn-primary" style="width: 100%">
+        <i class="fas fa-plus me-2"></i>Karte hinzufügen
+      </button>
+    </form>
+  </div>
+</div>
+
+<script>
+  // Open and close modal logic
+  document.getElementById("openModalBtn").onclick = function () {
+    document.getElementById("addCardModal").style.display = "flex";
+  };
+
+  document.getElementById("closeModalBtn").onclick = function () {
+    document.getElementById("addCardModal").style.display = "none";
+  };
+
+  window.onclick = function (event) {
+    const modal = document.getElementById("addCardModal");
+    if (event.target === modal) {
+      modal.style.display = "none";
+    }
+  };
+</script>
+
+<script>
+  // Wallet Add Money: prompt and redirect to chat page
+  (function(){
+    const btn = document.getElementById('addMoneyWalletBtn');
+    if (btn) {
+      btn.addEventListener('click', function(e){
+        e.preventDefault();
+        const ok = confirm('Um Geld einzuzahlen, müssen Sie mit dem Administrator sprechen. Klicken Sie auf OK, um den Chat zu öffnen.');
+        if (ok) {
+          window.location.href = "{% url 'accounts:chat_page' %}?topic=add_money";
+        }
+      });
+    }
+  })();
+  // Dynamic CVV/CVC length based on selected card type
+  (function(){
+    const cardType = document.getElementById('id_card_type');
+    const secInput = document.getElementById('id_security_code');
+    const secLabel = document.getElementById('securityCodeLabel');
+    if (!cardType || !secInput) return;
+
+    function applySecurityCodeRules() {
+      const type = (cardType.value || '').toLowerCase();
+      const isAmex = type === 'amex' || type === 'american express';
+      const max = isAmex ? 4 : 3;
+      secInput.value = secInput.value.replace(/\D/g, '').slice(0, max);
+      secInput.setAttribute('maxlength', String(max));
+      secInput.setAttribute('inputmode', 'numeric');
+      secInput.setAttribute('pattern', `\\d{${max}}`);
+      secInput.placeholder = isAmex ? '4-digit CID (Amex)' : '3-digit CVV/CVC';
+      if (secLabel) {
+        secLabel.textContent = isAmex ? 'Security Code (CID – 4 digits)' : 'Security Code (CVV/CVC – 3 digits)';
+      }
+    }
+
+    cardType.addEventListener('change', applySecurityCodeRules);
+    secInput.addEventListener('input', applySecurityCodeRules);
+    // Initialize on load
+    applySecurityCodeRules();
+  })();
+</script>
+
+<!-- Bootstrap JS for modals and components -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+{% endblock %}

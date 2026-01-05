@@ -1,0 +1,409 @@
+{% load static %}
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% trans "Konto erstellen - ICICI Bank" %}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+        
+        .paypal-header {
+            background: linear-gradient(135deg, #cc5a00 0%, #ff7a00 100%);
+            padding: 1rem 0;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .paypal-logo img {
+            height: 42px;
+            width: auto;
+            filter: drop-shadow(0 1px 2px rgba(0,0,0,0.2));
+        }
+        
+        .main-container {
+            max-width: 500px;
+            margin: 1rem auto;
+            padding: 0 1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 0 0.5rem;
+                margin: 0.5rem auto;
+            }
+            
+            .signup-card {
+                padding: 2rem 1.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .main-container {
+                padding: 0 0.25rem;
+                margin: 0.25rem auto;
+            }
+            
+            .signup-card {
+                padding: 1.5rem 1rem;
+            }
+        }
+        
+        .signup-card {
+            background: white;
+            border-radius: 12px;
+            padding: 3rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .signup-header {
+            margin-bottom: 2rem;
+        }
+        
+        .signup-header h1 {
+            color: #cc5a00;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .signup-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #ff7a00;
+            box-shadow: 0 0 0 3px rgba(255, 122, 0, 0.15);
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .terms-checkbox {
+            display: flex;
+            align-items: flex-start;
+            margin: 2rem 0;
+            text-align: left;
+        }
+        
+        .terms-checkbox input[type="checkbox"] {
+            margin-right: 1rem;
+            margin-top: 0.2rem;
+            transform: scale(1.2);
+        }
+        
+        .terms-checkbox label {
+            color: #333;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        .terms-checkbox a {
+            color: #ff7a00;
+            text-decoration: none;
+        }
+        
+        .terms-checkbox a:hover {
+            text-decoration: underline;
+        }
+        
+        .continue-btn {
+            background: linear-gradient(135deg, #ff7a00 0%, #cc5a00 100%);
+            color: white;
+            border: none;
+            padding: 1rem 3rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        
+        .continue-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 122, 0, 0.3);
+        }
+        
+        .continue-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .back-btn {
+            background: transparent;
+            color: #ff7a00;
+            border: 2px solid #ff7a00;
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-right: 1rem;
+        }
+        
+        .back-btn:hover {
+            background: #ff7a00;
+            color: white;
+        }
+        
+        .login-link {
+            text-align: center;
+            margin-top: 2rem;
+        }
+        
+        .login-link a {
+            color: #ff7a00;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: #e1e5e9;
+            border-radius: 2px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #ff7a00 0%, #cc5a00 100%);
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+        
+        .error-message {
+            color: #d32f2f;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="paypal-header">
+        <div class="paypal-logo">
+            <img src="{% static 'images/icici.png' %}?v=5" alt="ICICI Bank" />
+        </div>
+    </div>
+    
+    <div class="main-container">
+        <div class="signup-card">
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 100%;"></div>
+            </div>
+            
+            <div class="signup-header">
+                <h1>{% trans "Geschäftsinformationen" %}</h1>
+                <p>{% trans "Erzählen Sie uns von Ihrem Unternehmen" %}</p>
+            </div>
+            
+            <form method="POST" id="businessInfoForm">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="business_name" class="form-label">{% trans "Firmenname" %}</label>
+                    <input type="text" id="business_name" name="business_name" class="form-control" placeholder="Geben Sie Ihren Firmennamen ein" required>
+                    <div class="error-message" id="businessNameError">{% trans "Bitte geben Sie Ihren Firmennamen ein" %}</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="business_type" class="form-label">{% trans "Unternehmensart" %}</label>
+                    <select id="business_type" name="business_type" class="form-control" required>
+                        <option value="">{% trans "Unternehmensart auswählen" %}</option>
+                        <option value="sole_proprietorship">{% trans "Einzelunternehmen" %}</option>
+                        <option value="partnership">{% trans "Personengesellschaft" %}</option>
+                        <option value="corporation">{% trans "Kapitalgesellschaft" %}</option>
+                        <option value="llc">{% trans "Gesellschaft mit beschränkter Haftung (GmbH)" %}</option>
+                        <option value="nonprofit">{% trans "Gemeinnützige Organisation" %}</option>
+                        <option value="other">{% trans "Andere" %}</option>
+                    </select>
+                    <div class="error-message" id="businessTypeError">{% trans "Bitte wählen Sie Ihre Unternehmensart" %}</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="business_location" class="form-label">{% trans "Geschäftsstandort" %}</label>
+                    <input type="text" id="business_location" name="business_location" class="form-control" placeholder="Stadt, Bundesland" required>
+                    <div class="error-message" id="businessLocationError">{% trans "Bitte geben Sie Ihren Geschäftsstandort ein" %}</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="business_address" class="form-label">{% trans "Geschäftsadresse" %}</label>
+                    <textarea id="business_address" name="business_address" class="form-control" rows="3" placeholder="Geben Sie Ihre Geschäftsadresse ein" required></textarea>
+                    <div class="error-message" id="businessAddressError">{% trans "Bitte geben Sie Ihre Geschäftsadresse ein" %}</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="business_website" class="form-label">{% trans "Unternehmenswebsite (optional)" %}</label>
+                    <input type="url" id="business_website" name="business_website" class="form-control" placeholder="https://www.ihre-firma.de">
+                </div>
+                
+                <div class="terms-checkbox">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms">
+                        {% trans "Ich stimme den" %} <a href="#" target="_blank">{% trans "Nutzungsbedingungen für PayPal Business-Konten" %}</a> {% trans "und der" %} <a href="#" target="_blank">{% trans "Datenschutzerklärung" %}</a> {% trans "zu." %}
+                        {% trans "Ich stimme außerdem zu, wichtige kontobezogene Mitteilungen per E-Mail und SMS zu erhalten." %}
+                    </label>
+                </div>
+                
+                <div style="display: flex; gap: 1rem;">
+                    <button type="button" class="back-btn" onclick="goBack()">
+                        <i class="fas fa-arrow-left me-1"></i> {% trans "Zurück" %}
+                    </button>
+                    <button type="submit" class="continue-btn" id="submitBtn">
+                        {% trans "Zustimmen und Konto erstellen" %} <i class="fas fa-check ms-1"></i>
+                    </button>
+                </div>
+            </form>
+            
+            <div class="login-link">
+                <p>{% trans "Bereits ein Konto?" %} <a href="{% url 'accounts:login' %}">{% trans "Anmelden" %}</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function goBack() {
+            window.history.back();
+        }
+        
+        function showError(fieldId, message) {
+            const errorElement = document.getElementById(fieldId);
+            errorElement.textContent = message;
+            errorElement.style.display = 'block';
+        }
+        
+        function hideError(fieldId) {
+            const errorElement = document.getElementById(fieldId);
+            errorElement.style.display = 'none';
+        }
+        
+        function validateForm() {
+            const businessName = document.getElementById('business_name').value.trim();
+            const businessType = document.getElementById('business_type').value;
+            const businessLocation = document.getElementById('business_location').value.trim();
+            const businessAddress = document.getElementById('business_address').value.trim();
+            const terms = document.getElementById('terms').checked;
+            
+            let isValid = true;
+            
+            // Validate business name
+            if (!businessName) {
+                showError('businessNameError', '{% trans "Please enter your business name" %}');
+                isValid = false;
+            } else {
+                hideError('businessNameError');
+            }
+            
+            // Validate business type
+            if (!businessType) {
+                showError('businessTypeError', '{% trans "Please select your business type" %}');
+                isValid = false;
+            } else {
+                hideError('businessTypeError');
+            }
+            
+            // Validate business location
+            if (!businessLocation) {
+                showError('businessLocationError', '{% trans "Please enter your business location" %}');
+                isValid = false;
+            } else {
+                hideError('businessLocationError');
+            }
+            
+            // Validate business address
+            if (!businessAddress) {
+                showError('businessAddressError', '{% trans "Please enter your business address" %}');
+                isValid = false;
+            } else {
+                hideError('businessAddressError');
+            }
+            
+            // Validate terms
+            if (!terms) {
+                alert('{% trans "Bitte stimmen Sie den Allgemeinen Geschäftsbedingungen zu, um fortzufahren" %}');
+                isValid = false;
+            }
+            
+            return isValid;
+        }
+        
+        document.getElementById('businessInfoForm').addEventListener('submit', function(e) {
+            if (!validateForm()) {
+                e.preventDefault();
+            }
+        });
+        
+        // Real-time validation
+        document.getElementById('business_name').addEventListener('input', function() {
+            if (this.value.trim()) {
+                hideError('businessNameError');
+            }
+        });
+        
+        document.getElementById('business_type').addEventListener('change', function() {
+            if (this.value) {
+                hideError('businessTypeError');
+            }
+        });
+        
+        document.getElementById('business_location').addEventListener('input', function() {
+            if (this.value.trim()) {
+                hideError('businessLocationError');
+            }
+        });
+        
+        document.getElementById('business_address').addEventListener('input', function() {
+            if (this.value.trim()) {
+                hideError('businessAddressError');
+            }
+        });
+    </script>
+</body>
+{% include 'partials/loader.html' %}
+</html>

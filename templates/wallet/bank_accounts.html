@@ -1,0 +1,501 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bankverbindungen - ICICI Bank</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f5f7fa;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, #cc5a00 0%, #ff7a00 100%);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .main-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        
+        .page-header {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .page-title {
+            color: #cc5a00;
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .page-subtitle {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        .bank-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-left: 4px solid #ff7a00;
+        }
+        
+        .bank-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .bank-info h5 {
+            color: #cc5a00;
+            margin: 0;
+            font-weight: 600;
+        }
+        
+        .bank-info p {
+            color: #666;
+            margin: 0.25rem 0 0 0;
+        }
+        
+        .bank-status {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .status-verified {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .bank-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .detail-label {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .detail-value {
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .bank-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn-outline-primary {
+            border-color: #ff7a00;
+            color: #ff7a00;
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: #ff7a00;
+            border-color: #ff7a00;
+        }
+        
+        .btn-outline-danger {
+            border-color: #dc3545;
+            color: #dc3545;
+        }
+        
+        .btn-outline-danger:hover {
+            background-color: #dc3545;
+            border-color: #dc3545;
+        }
+        
+        .add-bank-card {
+            background: white;
+            border: 2px dashed #ff7a00;
+            border-radius: 12px;
+            padding: 3rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .add-bank-card:hover {
+            background-color: #fff5ec;
+            border-color: #cc5a00;
+        }
+        
+        .add-bank-icon {
+            font-size: 3rem;
+            color: #ff7a00;
+            margin-bottom: 1rem;
+        }
+        
+        .add-bank-text {
+            color: #cc5a00;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .add-bank-subtext {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #666;
+        }
+        
+        .empty-state i {
+            font-size: 4rem;
+            color: #ccc;
+            margin-bottom: 1rem;
+        }
+        
+        .empty-state h4 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+        
+        .modal-content {
+            border-radius: 12px;
+            border: none;
+        }
+        
+        .modal-header {
+            background: linear-gradient(135deg, #cc5a00 0%, #ff7a00 100%);
+            color: white;
+            border-radius: 12px 12px 0 0;
+        }
+        
+        .form-control {
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: #ff7a00;
+            box-shadow: 0 0 0 0.2rem rgba(255, 122, 0, 0.25);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #ff7a00 0%, #cc5a00 100%);
+            border: none;
+            border-radius: 8px;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+        }
+        .btn-primary:hover,
+        .btn-primary:focus {
+            background: linear-gradient(135deg, #ff8f2b 0%, #d16714 100%);
+        }
+        .btn-outline-primary { border-color: #ff7a00; color: #ff7a00; }
+        .btn-outline-primary:hover, .btn-outline-primary:focus { background-color: #ff7a00; color: #fff; }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{% url 'wallet:dashboard' %}">
+                <i class="fas fa-arrow-left me-2"></i>
+                Bankverbindungen
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="{% url 'wallet:dashboard' %}">
+                    <i class="fas fa-home me-1"></i> Dashboard
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1 class="page-title">Bankverbindungen</h1>
+            <p class="page-subtitle">Verwalten Sie Ihre verknüpften Bankkonten für einfache Überweisungen und Zahlungen</p>
+        </div>
+
+        {% if messages %}
+        <div class="mb-3">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Add Bank Account Button -->
+        <div class="add-bank-card" data-bs-toggle="modal" data-bs-target="#addBankModal">
+            <div class="add-bank-icon">
+                <i class="fas fa-plus-circle"></i>
+            </div>
+            <div class="add-bank-text">Bankkonto hinzufügen</div>
+            <div class="add-bank-subtext">Verknüpfen Sie ein neues Bankkonto mit Ihrem ICICI Bank-Konto</div>
+        </div>
+
+        <!-- Bank Accounts List -->
+        {% if bank_accounts %}
+            {% for bank in bank_accounts %}
+            <div class="bank-card">
+                <div class="bank-header">
+                    <div class="bank-info">
+                        <h5>{{ bank.bank_name }}</h5>
+                        <p>Konto endet auf {{ bank.account_number|slice:"-4:" }}</p>
+                    </div>
+                    <span class="bank-status {% if bank.is_verified %}status-verified{% else %}status-pending{% endif %}">
+                        {% if bank.is_verified %}Verifiziert{% else %}Warte auf Verifizierung{% endif %}
+                    </span>
+                </div>
+                
+                <div class="bank-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Kontotyp</span>
+                        <span class="detail-value">{{ bank.account_type }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Kontonummer</span>
+                        <span class="detail-value">•••• {{ bank.account_number|slice:"-4:" }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Kontoinhaber</span>
+                        <span class="detail-value">{{ bank.account_holder_name }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">IBAN</span>
+                        <span class="detail-value">{{ bank.iban|default:"Nicht verfügbar" }}</span>
+                    </div>
+                </div>
+                
+                <div class="bank-actions">
+                    <button class="btn btn-outline-primary me-2" data-bs-toggle="modal" data-bs-target="#editBankModal-{{ bank.id }}">
+                        <i class="fas fa-edit me-1"></i> Bearbeiten
+                    </button>
+                    <button class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteBankModal-{{ bank.id }}">
+                        <i class="fas fa-trash-alt me-1"></i> Entfernen
+                    </button>
+                </div>
+
+                <div class="modal fade" id="viewBankModal-{{ bank.id }}" tabindex="-1">
+                  <div class="modal-dialog">
+                    <div class="modal-content">
+                      <div class="modal-header">
+                        <h5 class="modal-title"><i class="fas fa-plus-circle me-2"></i>Bankkonto-Details</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                      </div>
+                      <div class="modal-body">
+                        <div class="mb-2"><strong>Bank:</strong> {{ bank.bank_name }}</div>
+                        <div class="mb-2"><strong>Kontotyp:</strong> {{ bank.account_type }}</div>
+                        <div class="mb-2"><strong>Kontonummer:</strong> •••• {{ bank.account_number|slice:"-4:" }}</div>
+                        <div class="mb-2"><strong>Kontoinhaber:</strong> {{ bank.account_holder_name }}</div>
+                        <div class="mb-2"><strong>IBAN:</strong> {{ bank.iban|default:"Nicht verfügbar" }}</div>
+                        <div class="mb-2"><strong>Status:</strong> {% if bank.is_verified %}Verifiziert{% else %}Warte auf Verifizierung{% endif %}</div>
+                        <div class="mb-2"><strong>Hinzugefügt:</strong> {{ bank.created_at|date:"M d, Y H:i" }}</div>
+                        {% if bank.verified_at %}
+                        <div class="mb-2"><strong>Verifiziert am:</strong> {{ bank.verified_at|date:"M d, Y H:i" }}</div>
+                        {% endif %}
+                      </div>
+                      <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Schließen</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="modal fade" id="editBankModal-{{ bank.id }}" tabindex="-1">
+                  <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                      <div class="modal-header">
+                        <h5 class="modal-title"><i class="fas fa-edit me-2"></i>Bankkonto bearbeiten</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                      </div>
+                      <form method="post" action="{% url 'wallet:edit_bank_account' bank.id %}">
+                        {% csrf_token %}
+                        <div class="modal-body">
+                          <div class="row">
+                            <div class="col-md-6">
+                              <div class="mb-3">
+                                <label class="form-label">Bank Name</label>
+                                <input type="text" class="form-control" name="bank_name" value="{{ bank.bank_name }}" required>
+                              </div>
+                            </div>
+                            <div class="col-md-6">
+                              <div class="mb-3">
+                                <label class="form-label">Kontotyp</label>
+                                <select class="form-control" name="account_type" required>
+                                  <option value="checking" {% if bank.account_type == 'checking' %}selected{% endif %}>Girokonto</option>
+                                  <option value="savings" {% if bank.account_type == 'savings' %}selected{% endif %}>Sparkonto</option>
+                                </select>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="row">
+                            <div class="col-md-6">
+                              <div class="mb-3">
+                                <label class="form-label">Kontonummer</label>
+                                <input type="text" class="form-control" name="account_number" value="{{ bank.account_number }}" required>
+                              </div>
+                            </div>
+                            <div class="col-md-6">
+                              <div class="mb-3">
+                                <label class="form-label">IBAN</label>
+                                <input type="text" class="form-control" name="iban" value="{{ bank.iban }}" required>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="mb-3">
+                            <label class="form-label">Kontoinhaber</label>
+                            <input type="text" class="form-control" name="account_holder_name" value="{{ bank.account_holder_name }}" required>
+                          </div>
+                          <div class="mb-3">
+                            <label class="form-label">Adresse</label>
+                            <textarea class="form-control" name="address" rows="3">{{ bank.address }}</textarea>
+                          </div>
+                        </div>
+                        <div class="modal-footer">
+                          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Abbrechen</button>
+                          <button type="submit" class="btn btn-primary">Änderungen speichern</button>
+                        </div>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-state">
+                <i class="fas fa-university"></i>
+                <h4>Keine Bankverbindungen</h4>
+                <p>Sie haben noch keine Bankkonten verknüpft. Fügen Sie Ihr erstes Bankkonto hinzu, um Überweisungen durchzuführen.</p>
+                <button class="btn btn-primary mt-3" data-bs-toggle="modal" data-bs-target="#addBankModal">
+                    <i class="fas fa-plus-circle me-2"></i> Bankkonto hinzufügen
+                </button>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Add Bank Account Modal -->
+    <div class="modal fade" id="addBankModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-university me-2"></i>Bankkonto hinzufügen
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form method="POST" id="addBankForm" action="{% url 'wallet:add_bank_account' %}">
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Bank Name</label>
+                                    <input type="text" class="form-control" name="bank_name" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Kontotyp</label>
+                                    <select class="form-control" name="account_type" required>
+                                        <option value="">Kontotyp auswählen</option>
+                                        <option value="checking">Girokonto</option>
+                                        <option value="savings">Sparkonto</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Routing Number</label>
+                                    <input type="text" class="form-control" name="routing_number" maxlength="9" required>
+                                    <small class="text-muted">9-digit routing number</small>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Account Number</label>
+                                    <input type="text" class="form-control" name="account_number" required>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Account Holder Name</label>
+                            <input type="text" class="form-control" name="account_holder_name" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Address</label>
+                            <textarea class="form-control" name="address" rows="3"></textarea>
+                        </div>
+                        
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="termsCheck" required>
+                            <label class="form-check-label" for="termsCheck">
+                                I agree to the <a href="#" class="text-primary">Terms and Conditions</a> for linking bank accounts
+                            </label>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" form="addBankForm" class="btn btn-primary">
+                        <i class="fas fa-plus me-1"></i> Add Bank Account
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Format routing number input
+        document.querySelector('input[name="routing_number"]').addEventListener('input', function(e) {
+            this.value = this.value.replace(/\D/g, '').slice(0, 9);
+        });
+        
+        // Format account number input
+        document.querySelector('input[name="account_number"]').addEventListener('input', function(e) {
+            this.value = this.value.replace(/\D/g, '');
+        });
+    </script>
+</body>
+</html>

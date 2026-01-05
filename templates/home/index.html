@@ -1,0 +1,111 @@
+{% load static %}
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% trans "ICICI Bank" %}</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}?v=7">
+    <link rel="icon" type="image/png" href="{% static 'images/icici.png' %}?v=3">
+  </head>
+  <body>
+    <header class="top-logo">
+      <img src="{% static 'images/icici.png' %}?v=3" alt="ICICI Bank Logo" />
+      <div class="top-sub">
+        <p>{% trans "Schließen Sie sich Millionen an, die mit der ICICI Bank zusammenarbeiten – einfach, sicher, weltweit." %}</p>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-content">
+        <h1>{% trans "Willkommen bei der ICICI Bank" %}</h1>
+        <p>{% trans "Senden, empfangen und verwalten Sie Zahlungen sicher online." %}</p>
+        <div class="buttons">
+          <a href="{% url 'accounts:signup_step1' %}" class="btn btn-primary">{% trans "Jetzt starten" %}</a>
+          <a href="{% url 'accounts:login' %}" class="btn btn-outline">{% trans "Anmelden" %}</a>
+        </div>
+      </div>
+    </section>
+    <main>
+      <section class="section features">
+        <div class="container">
+          <h2>{% trans "Mehr mit der ICICI Bank erleben" %}</h2>
+          <div class="feature-grid">
+            <div class="feature-card">
+              <div class="icon">💸</div>
+              <h3>{% trans "Senden & Empfangen" %}</h3>
+              <p>{% trans "Überweisen Sie Geld sicher an Freunde, Familie und Unternehmen weltweit." %}</p>
+            </div>
+            <div class="feature-card">
+              <div class="icon">🛒</div>
+              <h3>{% trans "Schneller Bezahlen" %}</h3>
+              <p>{% trans "Zahlen Sie schnell bei Millionen von Händlern, ohne Ihre vollständigen Kartendaten preiszugeben." %}</p>
+            </div>
+            <div class="feature-card">
+              <div class="icon">🛡️</div>
+              <h3>{% trans "Käuferschutz" %}</h3>
+              <p>{% trans "Berechtigte Einkäufe sind abgesichert, falls etwas nicht wie geplant läuft." %}</p>
+            </div>
+            <div class="feature-card">
+              <div class="icon">🌍</div>
+              <h3>{% trans "Weltweite Abdeckung" %}</h3>
+              <p>{% trans "Nutzen Sie ICICI Bank grenzüberschreitend mit Mehrwährungsunterstützung." %}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section partners">
+        <div class="container">
+          <h2>{% trans "Vertrauen führender Netzwerke" %}</h2>
+          <div class="logos">
+            <img src="{% static 'images/visa.png' %}" alt="Visa" />
+            <img src="{% static 'images/mastercard.png' %}" alt="Mastercard" />
+            <img src="{% static 'images/icici.png' %}?v=3" alt="ICICI Bank" />
+          </div>
+        </div>
+      </section>
+
+      <section class="section cta">
+        <div class="container">
+          <h2>{% trans "Bereit loszulegen?" %}</h2>
+          <p>{% trans "Erstellen Sie in wenigen Minuten ein Konto und beginnen Sie mit dem Senden und Empfangen von Zahlungen." %}</p>
+          <div class="buttons">
+            <a href="{% url 'accounts:signup_step1' %}" class="btn btn-primary">{% trans "Konto erstellen" %}</a>
+            <a href="{% url 'accounts:login' %}" class="btn btn-outline">{% trans "Anmelden" %}</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- Sidebar menu -->
+    <div class="sidebar">
+      <ul>
+        <li><a href="/wallet/dashboard/">🏠 Dashboard</a></li>
+        <li><a href="/accounts/profile/">👤 Profil</a></li>
+        <li><a href="/wallet/">💰 Geldbörse</a></li>
+        <li><a href="/Reward/">🎁 Prämien</a></li>
+        <li><a href="/accounts/logout/">🚪 Abmelden</a></li>
+      </ul>
+    </div>
+
+    <!-- Overlay for when sidebar is open -->
+    <div class="overlay"></div>
+
+    <script>
+      const hamburger = document.querySelector(".hamburger");
+      const sidebar = document.querySelector(".sidebar");
+      const overlay = document.querySelector(".overlay");
+      if (hamburger && sidebar && overlay) {
+        hamburger.addEventListener("click", () => {
+          sidebar.classList.toggle("open");
+          overlay.classList.toggle("show");
+        });
+        overlay.addEventListener("click", () => {
+          sidebar.classList.remove("open");
+          overlay.classList.remove("show");
+        });
+      }
+    </script>
+  </body>
+</html>
